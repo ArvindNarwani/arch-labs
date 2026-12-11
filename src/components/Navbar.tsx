@@ -32,7 +32,7 @@ export default function Navbar() {
       )}
     >
       <div className="container-shell flex items-center justify-between gap-6">
-        <a href="#home" className="relative z-10 flex items-center gap-3 group" aria-label="Arch Labs home">
+        <a href="/" className="relative z-10 flex items-center gap-3 group" aria-label="Arch Labs home">
           <div className="relative h-10 w-10 overflow-hidden rounded-md bg-white/95 p-0.5 ring-1 ring-white/20 transition-transform duration-300 group-hover:scale-105">
             <Image src="/arch-logo.jpg" alt="Arch Labs logo" fill className="object-contain" priority />
           </div>
@@ -60,7 +60,7 @@ export default function Navbar() {
           <a href={brand.booking} className="font-display text-[12px] tracking-wide text-white/45 hover:text-white transition-colors">
             Book a call
           </a>
-          <a href="#contact" className="btn-primary !px-6 !py-3 !text-[13px]">
+          <a href="/#contact" className="btn-primary !px-6 !py-3 !text-[13px]">
             Start a project <ArrowUpRight className="h-4 w-4" />
           </a>
         </div>
@@ -97,7 +97,7 @@ export default function Navbar() {
               <ArrowUpRight className="h-4 w-4 text-white/30 transition-all group-hover:text-[var(--accent)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>
           ))}
-          <a href="#contact" onClick={() => setOpen(false)} className="btn-primary mt-5 justify-center">
+          <a href="/#contact" onClick={() => setOpen(false)} className="btn-primary mt-5 justify-center">
             Start a project <ArrowUpRight className="h-4 w-4" />
           </a>
         </nav>
