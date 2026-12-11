@@ -15,7 +15,7 @@ export const brand = {
     ),
   location: "Karachi, Pakistan • Working worldwide",
   domain: "arch-labs.studio",
-  formspreeEndpoint: "",
+  formspreeEndpoint: "https://formspree.io/f/xzegekpl",
   socials: {
     github: "https://github.com/ArvindNarwani",
     linkedin: "https://www.linkedin.com/in/arvind-narwani-058878267/",
