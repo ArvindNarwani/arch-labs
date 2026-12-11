@@ -1,0 +1,120 @@
+import Image from "next/image";
+import { ArrowUpRight, Github, Linkedin, Twitter } from "lucide-react";
+import { brand, nav } from "@/lib/data";
+
+export default function Footer() {
+  return (
+    <footer className="border-t border-white/10 bg-[#07080a]">
+      {/* Big CTA */}
+      <div className="container-shell py-16 sm:py-20">
+        <div className="flex flex-col gap-8 border-b border-white/10 pb-14 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <p className="label mb-6">Ready when you are</p>
+            <h2 className="headline text-[clamp(2.4rem,6vw,5rem)] text-white">
+              Let&apos;s make it
+              <br />
+              <span className="text-[var(--accent)]">real.</span>
+            </h2>
+          </div>
+          <a href={`mailto:${brand.email}`} className="group inline-flex items-center gap-4 self-start lg:self-end">
+            <span className="font-display text-lg text-white/70 transition-colors group-hover:text-white sm:text-xl">
+              {brand.email}
+            </span>
+            <span className="flex h-14 w-14 items-center justify-center rounded-full border border-[var(--accent)]/40 text-[var(--accent)] transition-all duration-300 group-hover:bg-[var(--accent)] group-hover:text-[#0a0a0a]">
+              <ArrowUpRight className="h-5 w-5" />
+            </span>
+          </a>
+        </div>
+
+        <div className="grid gap-12 pt-12 md:grid-cols-2 lg:grid-cols-[1.2fr_0.6fr_0.6fr_0.8fr]">
+          <div>
+            <div className="flex items-center gap-3">
+              <div className="relative h-10 w-10 overflow-hidden rounded-md bg-white/95 p-0.5 ring-1 ring-white/20">
+                <Image src="/arch-logo.jpg" alt="Arch Labs logo" fill className="object-contain" />
+              </div>
+              <div className="leading-none">
+                <span className="block font-display text-[15px] font-semibold tracking-[0.18em] text-white uppercase">
+                  Arch <span className="text-[var(--accent)]">Labs</span>
+                </span>
+                <span className="mt-1 block text-[9px] tracking-[0.28em] text-white/45 uppercase">Software Studio</span>
+              </div>
+            </div>
+            <p className="mt-6 max-w-[340px] text-[14px] leading-[1.9] text-[#a1a1a6]">
+              A specialized software studio building high-performance web products, driving SEO growth, and delivering precise data annotation for AI.
+            </p>
+            <div className="mt-6 flex items-center gap-3">
+              <Social href={brand.socials.github} label="GitHub"><Github className="h-4 w-4" /></Social>
+              <Social href={brand.socials.linkedin} label="LinkedIn"><Linkedin className="h-4 w-4" /></Social>
+              <Social href={brand.socials.twitter} label="Twitter"><Twitter className="h-4 w-4" /></Social>
+            </div>
+          </div>
+
+          <div>
+            <p className="font-display text-[11px] font-semibold tracking-[0.22em] text-white/40 uppercase">Navigate</p>
+            <ul className="mt-5 space-y-3">
+              {nav.map((n) => (
+                <li key={n.href}>
+                  <a href={n.href} className="text-[14px] text-white/65 transition-colors hover:text-[var(--accent)]">
+                    {n.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <p className="font-display text-[11px] font-semibold tracking-[0.22em] text-white/40 uppercase">Services</p>
+            <ul className="mt-5 space-y-3 text-[14px] text-white/65">
+              <li>Web Development</li>
+              <li>SEO &amp; Performance</li>
+              <li>Data Annotation</li>
+              <li>WordPress &amp; WooCommerce</li>
+              <li>Custom Web Apps</li>
+            </ul>
+          </div>
+
+          <div>
+            <p className="font-display text-[11px] font-semibold tracking-[0.22em] text-white/40 uppercase">Contact</p>
+            <ul className="mt-5 space-y-3 text-[14px] text-white/65">
+              <li>
+                <a href={`mailto:${brand.email}`} className="transition-colors hover:text-[var(--accent)] break-words">
+                  {brand.email}
+                </a>
+              </li>
+              <li>{brand.location}</li>
+              <li className="pt-2">
+                <span className="inline-flex items-center gap-2 rounded-full border border-[var(--accent)]/20 bg-[var(--accent)]/[0.05] px-3 py-1.5 text-[12px] text-[var(--accent)]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
+                  Available for projects
+                </span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="mt-14 flex flex-col gap-4 border-t border-white/10 pt-8 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-[13px] text-white/35">
+            © {new Date().getFullYear()} {brand.name}. Crafted by {brand.owner}.
+          </p>
+          <p className="font-display text-[11px] tracking-[0.2em] text-white/30 uppercase">
+            Build <span className="text-[var(--accent)]">•</span> Grow <span className="text-[var(--accent)]">•</span> Train
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+function Social({ href, label, children }: { href: string; label: string; children: React.ReactNode }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={label}
+      className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-white/55 transition-all hover:border-[var(--accent)]/40 hover:text-[var(--accent)] hover:-translate-y-0.5"
+    >
+      {children}
+    </a>
+  );
+}
