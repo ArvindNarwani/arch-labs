@@ -2,29 +2,57 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Mail, MapPin, Github, Linkedin, Twitter, Send } from "lucide-react";
+import { Mail, MapPin, Github, Linkedin, Twitter, Send, MessageCircle, Calendar, CheckCircle2, AlertCircle } from "lucide-react";
 import { brand, faqs } from "@/lib/data";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
+type FormState = { name: string; email: string; service: string; budget: string; message: string };
+
 export default function Contact() {
-  const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
-  const [form, setForm] = useState({ name: "", email: "", service: "Web Development", budget: "", message: "" });
+  const endpoint = process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT || brand.formspreeEndpoint;
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [error, setError] = useState<string>("");
+  const [form, setForm] = useState<FormState>({ name: "", email: "", service: "Web Development", budget: "", message: "" });
 
   const onChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     setForm((p) => ({ ...p, [e.target.name]: e.target.value }));
   };
 
-  const onSubmit = (e: React.FormEvent) => {
+  const openMailto = () => {
+    const subject = encodeURIComponent(`New project inquiry \u2014 ${form.service}`);
+    const body = encodeURIComponent(
+      `Name: ${form.name}\\nEmail: ${form.email}\\nService: ${form.service}\\nBudget: ${form.budget || "Not specified"}\\n\\nMessage:\\n${form.message}`
+    );
+    window.location.href = `mailto:${brand.email}?subject=${subject}&body=${body}`;
+  };
+
+  const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setStatus("sending");
-    const subject = encodeURIComponent(`New project inquiry — ${form.service}`);
-    const body = encodeURIComponent(
-      `Name: ${form.name}\nEmail: ${form.email}\nService: ${form.service}\nBudget: ${form.budget || "Not specified"}\n\nMessage:\n${form.message}`
-    );
-    // Real, no-backend fallback: opens the user's mail client addressed to Arch Labs.
-    window.location.href = `mailto:${brand.email}?subject=${subject}&body=${body}`;
-    setTimeout(() => setStatus("sent"), 600);
+    setError("");
+    try {
+      if (endpoint) {
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({ ...form, _subject: `New project inquiry \u2014 ${form.service}`, source: "arch-labs.studio" }),
+        });
+        if (!res.ok) {
+          const data = await res.json().catch(() => ({}));
+          throw new Error((data as { error?: string })?.error || "Could not send your message. Please try WhatsApp or email." );
+        }
+        setStatus("sent");
+        setForm({ name: "", email: "", service: "Web Development", budget: "", message: "" });
+        return;
+      }
+      // No endpoint configured: honest mailto fallback.
+      openMailto();
+      setTimeout(() => setStatus("sent"), 500);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Something went wrong. Please try WhatsApp or email." );
+      setStatus("error");
+    }
   };
 
   return (
@@ -64,6 +92,15 @@ export default function Contact() {
               within 24 hours with a clear next step.
             </motion.p>
 
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a href={brand.whatsapp} target="_blank" rel="noopener noreferrer" className="btn-primary !px-6 !py-3 !text-[13px]">
+                <MessageCircle className="h-4 w-4" /> Chat on WhatsApp
+              </a>
+              <a href={brand.booking} className="btn-outline !px-6 !py-3 !text-[13px]">
+                <Calendar className="h-4 w-4" /> Book a call
+              </a>
+            </div>
+
             <div className="mt-10 space-y-5">
               <a href={`mailto:${brand.email}`} className="group flex items-center gap-4 text-white/80 hover:text-white transition-colors">
                 <span className="flex h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] text-[var(--accent)]">
@@ -72,6 +109,15 @@ export default function Contact() {
                 <span>
                   <span className="block font-display text-[11px] tracking-[0.2em] text-white/40 uppercase">Email</span>
                   <span className="mt-1 block text-[15px]">{brand.email}</span>
+                </span>
+              </a>
+              <a href={brand.whatsapp} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-4 text-white/80 hover:text-white transition-colors">
+                <span className="flex h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] text-[var(--accent)]">
+                  <MessageCircle className="h-5 w-5" />
+                </span>
+                <span>
+                  <span className="block font-display text-[11px] tracking-[0.2em] text-white/40 uppercase">WhatsApp</span>
+                  <span className="mt-1 block text-[15px]">{brand.phone}</span>
                 </span>
               </a>
               <div className="flex items-center gap-4 text-white/80">
@@ -97,7 +143,6 @@ export default function Contact() {
               </a>
             </div>
 
-            {/* Mini FAQ */}
             <div className="mt-14 space-y-4">
               <p className="font-display text-[11px] font-semibold tracking-[0.25em] text-white/40 uppercase">Quick answers</p>
               {faqs.slice(0, 2).map((f) => (
@@ -135,7 +180,7 @@ export default function Contact() {
                     className="w-full rounded-xl border border-white/10 bg-[#0f1115] px-4 py-3.5 text-[15px] text-white outline-none transition-colors focus:border-[var(--accent)]/50"
                   >
                     <option>Web Development</option>
-                    <option>SEO & Performance</option>
+                    <option>SEO &amp; Performance</option>
                     <option>Data Annotation</option>
                     <option>Full Project (Build + Grow)</option>
                     <option>Other</option>
@@ -156,18 +201,42 @@ export default function Contact() {
                 />
               </label>
 
+              {status === "sent" && (
+                <div className="flex items-start gap-3 rounded-xl border border-[var(--accent)]/25 bg-[var(--accent)]/[0.06] px-4 py-3 text-[14px] text-white/85">
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent)]" />
+                  <span>{brand.formspreeEndpoint ? "Message sent. We?ll get back within 24 hours." : "Your email draft is ready in your mail app. Send it and we?ll reply within 24 hours."}</span>
+                </div>
+              )}
+              {status === "error" && (
+                <div className="flex items-start gap-3 rounded-xl border border-red-400/25 bg-red-400/[0.06] px-4 py-3 text-[14px] text-red-100">
+                  <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-300" />
+                  <span>{error} <a className="underline" href={brand.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp us</a> or email {brand.email}.</span>
+                </div>
+              )}
+
               <div className="flex flex-col gap-4 pt-2 sm:flex-row sm:items-center sm:justify-between">
-                <p className="text-[12px] leading-[1.7] text-white/35 max-w-[280px]">
-                  This opens your email app with the details pre-filled. No data is stored on a server.
+                <p className="text-[12px] leading-[1.7] text-white/35 max-w-[300px]">
+                  {brand.formspreeEndpoint
+                    ? "Your details are sent securely to Arch Labs. No spam, ever."
+                    : "No form endpoint connected yet \u2014 this opens your email app (or use WhatsApp for the fastest reply)."}
                 </p>
                 <button type="submit" className="btn-primary justify-center disabled:opacity-70" disabled={status === "sending"}>
-                  {status === "sent" ? "Email ready" : status === "sending" ? "Opening..." : "Send inquiry"}
+                  {status === "sending" ? "Sending..." : status === "sent" ? "Sent" : "Send inquiry"}
                   <Send className="h-4 w-4" />
                 </button>
               </div>
             </form>
 
-            <div className="mt-8 flex items-center gap-3 rounded-xl border border-[var(--accent)]/15 bg-[var(--accent)]/[0.04] px-5 py-4">
+            <div className="mt-6 grid gap-3 sm:grid-cols-2">
+              <a href={brand.whatsapp} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.02] px-4 py-3 font-display text-[13px] text-white/80 transition-all hover:border-[var(--accent)]/30 hover:text-[var(--accent)]">
+                <MessageCircle className="h-4 w-4" /> WhatsApp (fastest)
+              </a>
+              <a href={brand.booking} className="flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.02] px-4 py-3 font-display text-[13px] text-white/80 transition-all hover:border-[var(--accent)]/30 hover:text-[var(--accent)]">
+                <Calendar className="h-4 w-4" /> Book a call
+              </a>
+            </div>
+
+            <div className="mt-6 flex items-center gap-3 rounded-xl border border-[var(--accent)]/15 bg-[var(--accent)]/[0.04] px-5 py-4">
               <span className="inline-block h-2 w-2 rounded-full bg-[var(--accent)] animate-pulse" />
               <p className="text-[13px] text-white/70">
                 <span className="text-white">Available for new projects.</span> {brand.location}.
@@ -212,5 +281,3 @@ function Field({
     </label>
   );
 }
-
-

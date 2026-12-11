@@ -4,8 +4,18 @@ export const brand = {
   owner: "Arvind Narwani",
   role: "Founder & Lead Engineer",
   email: "arvindnarwani.pk@gmail.com",
+  phone: "+92 330 6725758",
+  whatsapp: "https://wa.me/923306725758?text=" + encodeURIComponent("Hi Arch Labs, I\u2019d like to discuss a project."),
+  booking:
+    "mailto:arvindnarwani.pk@gmail.com?subject=" +
+    encodeURIComponent("Book a call with Arch Labs") +
+    "&body=" +
+    encodeURIComponent(
+      "Hi Arvind,\n\nI\u2019d like to book a call to discuss a project.\n\nName:\nCompany:\nProject / goal:\nPreferred time (and timezone):\n"
+    ),
   location: "Karachi, Pakistan • Working worldwide",
   domain: "arch-labs.studio",
+  formspreeEndpoint: "",
   socials: {
     github: "https://github.com/ArvindNarwani",
     linkedin: "https://www.linkedin.com/in/arvind-narwani-058878267/",

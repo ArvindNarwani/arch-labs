@@ -16,14 +16,20 @@ export default function Footer() {
               <span className="text-[var(--accent)]">real.</span>
             </h2>
           </div>
-          <a href={`mailto:${brand.email}`} className="group inline-flex items-center gap-4 self-start lg:self-end">
-            <span className="font-display text-lg text-white/70 transition-colors group-hover:text-white sm:text-xl">
-              {brand.email}
-            </span>
-            <span className="flex h-14 w-14 items-center justify-center rounded-full border border-[var(--accent)]/40 text-[var(--accent)] transition-all duration-300 group-hover:bg-[var(--accent)] group-hover:text-[#0a0a0a]">
-              <ArrowUpRight className="h-5 w-5" />
-            </span>
-          </a>
+          <div className="flex flex-col items-start gap-4 lg:items-end">
+            <a href={`mailto:${brand.email}`} className="group inline-flex items-center gap-4">
+              <span className="font-display text-lg text-white/70 transition-colors group-hover:text-white sm:text-xl">
+                {brand.email}
+              </span>
+              <span className="flex h-14 w-14 items-center justify-center rounded-full border border-[var(--accent)]/40 text-[var(--accent)] transition-all duration-300 group-hover:bg-[var(--accent)] group-hover:text-[#0a0a0a] group-hover:-translate-y-1 group-hover:-rotate-12">
+                <ArrowUpRight className="h-6 w-6" />
+              </span>
+            </a>
+            <div className="flex flex-wrap gap-3">
+              <a href={brand.whatsapp} target="_blank" rel="noopener noreferrer" className="btn-outline !px-5 !py-3 !text-[12px]">WhatsApp</a>
+              <a href={brand.booking} className="btn-outline !px-5 !py-3 !text-[12px]">Book a call</a>
+            </div>
+          </div>
         </div>
 
         <div className="grid gap-12 pt-12 md:grid-cols-2 lg:grid-cols-[1.2fr_0.6fr_0.6fr_0.8fr]">
@@ -79,6 +85,11 @@ export default function Footer() {
               <li>
                 <a href={`mailto:${brand.email}`} className="transition-colors hover:text-[var(--accent)] break-words">
                   {brand.email}
+                </a>
+              </li>
+              <li>
+                <a href={brand.whatsapp} target="_blank" rel="noopener noreferrer" className="hover:text-[var(--accent)] transition-colors">
+                  WhatsApp: {brand.phone}
                 </a>
               </li>
               <li>{brand.location}</li>
