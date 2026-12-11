@@ -94,7 +94,7 @@ export default function Footer() {
 
         <div className="mt-14 flex flex-col gap-4 border-t border-white/10 pt-8 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-[13px] text-white/35">
-            © {new Date().getFullYear()} {brand.name}. Crafted by {brand.owner}.
+          © {new Date().getFullYear()} {brand.name}. Crafted by {brand.owner}.
           </p>
           <p className="font-display text-[11px] tracking-[0.2em] text-white/30 uppercase">
             Build <span className="text-[var(--accent)]">•</span> Grow <span className="text-[var(--accent)]">•</span> Train

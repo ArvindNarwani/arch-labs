@@ -1,4 +1,4 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import { Manrope, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 
@@ -15,9 +15,9 @@ const body = Manrope({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://archlabs.studio"),
+  metadataBase: new URL("https://arch-labs.studio"),
   title: {
-    default: "Arch Labs — Connect. Create. Conquer.",
+    default: "Arch Labs ? Connect. Create. Conquer.",
     template: "%s | Arch Labs",
   },
   description:
@@ -28,27 +28,39 @@ export const metadata: Metadata = {
     "web development agency",
     "SEO agency",
     "data annotation services",
-    "software house",
+    "software house Karachi",
     "Next.js development",
     "full-stack development",
   ],
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
-    title: "Arch Labs — Connect. Create. Conquer.",
+    title: "Arch Labs ? Connect. Create. Conquer.",
     description:
       "A specialized software studio building web products, driving organic growth, and powering AI with precise data annotation.",
-    url: "https://archlabs.studio",
+    url: "https://arch-labs.studio",
     siteName: "Arch Labs",
     locale: "en_US",
     type: "website",
+    images: [
+      {
+        url: "/arch-logo-original.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Arch Labs ? Connect. Create. Conquer.",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Arch Labs — Connect. Create. Conquer.",
+    title: "Arch Labs ? Connect. Create. Conquer.",
     description:
       "A specialized software studio building web products, driving organic growth, and powering AI with precise data annotation.",
+    images: ["/arch-logo-original.jpg"],
   },
   robots: { index: true, follow: true },
-  icons: { icon: "/arch-logo.jpg" },
+  icons: { icon: "/arch-logo.jpg", apple: "/arch-logo.jpg" },
 };
 
 export default function RootLayout({
@@ -62,5 +74,3 @@ export default function RootLayout({
     </html>
   );
 }
-
-

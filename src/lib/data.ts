@@ -1,11 +1,11 @@
-﻿export const brand = {
+export const brand = {
   name: "Arch Labs",
   tagline: "Connect. Create. Conquer.",
   owner: "Arvind Narwani",
   role: "Founder & Lead Engineer",
   email: "arvindnarwani.pk@gmail.com",
   location: "Karachi, Pakistan • Working worldwide",
-  domain: "archlabs.studio",
+  domain: "arch-labs.studio",
   socials: {
     github: "https://github.com/ArvindNarwani",
     linkedin: "https://www.linkedin.com/in/arvind-narwani-058878267/",
@@ -35,7 +35,7 @@ export const services = [
     number: "01",
     title: "Full-Stack Web Development",
     description:
-      "End-to-end websites and web applications engineered for speed, security, and scale. From company sites to custom portals and dashboards â€” built to perform.",
+      "End-to-end websites and web applications engineered for speed, security, and scale. From company sites to custom portals and dashboards — built to perform.",
     points: [
       "Custom web apps, portals & dashboards",
       "WordPress & WooCommerce engineering",
@@ -88,7 +88,7 @@ export const projects = [
     name: "Custom Business Platform",
     category: "Web App / Build",
     description:
-      "A custom CMS-driven platform with role-based access, RESTful APIs, and third-party integrations â€” engineered for real business operations.",
+      "A custom CMS-driven platform with role-based access, RESTful APIs, and third-party integrations — engineered for real business operations.",
     tags: ["Next.js", "REST API", "MySQL"],
     outcome: "End-to-end delivery",
     image:
@@ -98,7 +98,7 @@ export const projects = [
     name: "Performance & SEO Overhaul",
     category: "SEO / Grow",
     description:
-      "A full technical audit and optimization pass â€” faster load times, clean structure, and search-ready pages that actually convert.",
+      "A full technical audit and optimization pass — faster load times, clean structure, and search-ready pages that actually convert.",
     tags: ["Core Web Vitals", "Technical SEO", "Analytics"],
     outcome: "Speed & visibility lift",
     image:
@@ -115,7 +115,7 @@ export const process = [
   {
     step: "02",
     title: "Design & Plan",
-    text: "Architecture, UX, and a concrete plan â€” so what we build is exactly what you need.",
+    text: "Architecture, UX, and a concrete plan — so what we build is exactly what you need.",
   },
   {
     step: "03",
@@ -130,14 +130,14 @@ export const process = [
   {
     step: "05",
     title: "Launch & Support",
-    text: "Smooth deployment, handover, and support â€” so you keep growing after launch.",
+    text: "Smooth deployment, handover, and support — so you keep growing after launch.",
   },
 ];
 
 export const testimonials = [
   {
     quote:
-      "Arvind delivered exactly what we needed â€” a fast, professional store that just works. Communication was clear from day one.",
+      "Arvind delivered exactly what we needed — a fast, professional store that just works. Communication was clear from day one.",
     name: "E-Commerce Client",
     role: "Founder, Style By Sajda",
   },
@@ -170,9 +170,10 @@ export const faqs = [
   },
   {
     q: "What makes Arch Labs different?",
-    a: "You work directly with engineers who care about outcomes â€” not just deliverables. We focus on speed, quality, and measurable results, with honest communication at every step.",
+    a: "You work directly with engineers who care about outcomes — not just deliverables. We focus on speed, quality, and measurable results, with honest communication at every step.",
   },
 ];
+
 
 
 

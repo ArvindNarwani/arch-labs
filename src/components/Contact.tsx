@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState } from "react";
 import { motion } from "framer-motion";
@@ -18,7 +18,7 @@ export default function Contact() {
   const onSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setStatus("sending");
-    const subject = encodeURIComponent(`New project inquiry â€” ${form.service}`);
+    const subject = encodeURIComponent(`New project inquiry — ${form.service}`);
     const body = encodeURIComponent(
       `Name: ${form.name}\nEmail: ${form.email}\nService: ${form.service}\nBudget: ${form.budget || "Not specified"}\n\nMessage:\n${form.message}`
     );
@@ -170,7 +170,7 @@ export default function Contact() {
             <div className="mt-8 flex items-center gap-3 rounded-xl border border-[var(--accent)]/15 bg-[var(--accent)]/[0.04] px-5 py-4">
               <span className="inline-block h-2 w-2 rounded-full bg-[var(--accent)] animate-pulse" />
               <p className="text-[13px] text-white/70">
-                <span className="text-white">Available for new projects.</span> Based in Karachi, Pakistan, working worldwide.
+                <span className="text-white">Available for new projects.</span> {brand.location}.
               </p>
             </div>
           </motion.div>
