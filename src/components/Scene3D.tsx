@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useMemo } from "react";
+import { useRef, useMemo, useEffect, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Float, Environment, MeshDistortMaterial, Sparkles, PerspectiveCamera } from "@react-three/drei";
 import * as THREE from "three";
@@ -132,13 +132,28 @@ function Particles() {
   );
 }
 
+function useMedia(query: string) {
+  const [matches, setMatches] = useState(false);
+  useEffect(() => {
+    const m = window.matchMedia(query);
+    const onChange = () => setMatches(m.matches);
+    onChange();
+    m.addEventListener?.("change", onChange);
+    return () => m.removeEventListener?.("change", onChange);
+  }, [query]);
+  return matches;
+}
+
 export default function Scene3D() {
+  const reduced = useMedia("(prefers-reduced-motion: reduce)");
+  const coarse = useMedia("(pointer: coarse)");
   return (
     <div className="absolute inset-0 z-0" aria-hidden="true">
       <Canvas
-        dpr={[1, 1.75]}
-        gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
+        dpr={reduced ? [1, 1] : coarse ? [1, 1.25] : [1, 1.75]}
+        gl={{ antialias: !reduced, alpha: true, powerPreference: "high-performance" }}
         style={{ background: "transparent" }}
+        frameloop={reduced ? "demand" : "always"}
       >
         <PerspectiveCamera makeDefault position={[0, 0, 6.5]} fov={45} />
         <ambientLight intensity={0.45} />
@@ -147,8 +162,8 @@ export default function Scene3D() {
         <pointLight position={[4, -2, 2]} intensity={8} color="#7dd3fc" distance={10} />
         <spotLight position={[0, 6, 4]} intensity={12} angle={0.5} penumbra={1} color="#ffffff" />
         <ArchMonument />
-        <Particles />
-        <Sparkles count={60} scale={[10, 6, 6]} size={1.5} speed={0.25} color="#c8f06a" opacity={0.35} />
+        {!reduced && <Particles />}
+        {!reduced && <Sparkles count={coarse ? 24 : 60} scale={[10, 6, 6]} size={1.5} speed={0.25} color="#c8f06a" opacity={0.35} />}
         <Environment preset="city" />
       </Canvas>
       {/* soft vignette / blend */}
