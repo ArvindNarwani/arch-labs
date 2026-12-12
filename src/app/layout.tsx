@@ -17,7 +17,7 @@ const body = Manrope({
 export const metadata: Metadata = {
   metadataBase: new URL("https://arch-labs.studio"),
   title: {
-    default: "Arch Labs ? Connect. Create. Conquer.",
+    default: "Arch Labs — Connect. Create. Conquer.",
     template: "%s | Arch Labs",
   },
   description:
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   openGraph: {
-    title: "Arch Labs ? Connect. Create. Conquer.",
+    title: "Arch Labs — Connect. Create. Conquer.",
     description:
       "A specialized software studio building web products, driving organic growth, and powering AI with precise data annotation.",
     url: "https://arch-labs.studio",
@@ -48,13 +48,13 @@ export const metadata: Metadata = {
         url: "/arch-logo-original.jpg",
         width: 1200,
         height: 630,
-        alt: "Arch Labs ? Connect. Create. Conquer.",
+        alt: "Arch Labs — Connect. Create. Conquer.",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Arch Labs ? Connect. Create. Conquer.",
+    title: "Arch Labs — Connect. Create. Conquer.",
     description:
       "A specialized software studio building web products, driving organic growth, and powering AI with precise data annotation.",
     images: ["/arch-logo-original.jpg"],

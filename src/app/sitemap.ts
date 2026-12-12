@@ -5,6 +5,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
   const routes = [
     "",
+    "/work",
+    "/work/lifeinno",
+    "/work/style-by-sajda",
+    "/work/performance-seo-overhaul",
     "/services",
     "/services/web-development",
     "/services/seo",
@@ -16,6 +20,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${base}${route}`,
     lastModified: now,
     changeFrequency: route === "" ? "weekly" : "monthly",
-    priority: route === "" ? 1 : route === "/services" ? 0.9 : 0.7,
+    priority: route === "" ? 1 : route === "/services" || route === "/work" ? 0.9 : 0.7,
   }));
 }

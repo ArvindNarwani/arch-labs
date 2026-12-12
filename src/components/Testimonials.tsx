@@ -19,7 +19,7 @@ export default function Testimonials() {
               transition={{ duration: 0.7, ease }}
               className="label mb-6"
             >
-              Client words
+              How we work
             </motion.p>
             <motion.h2
               initial={{ opacity: 0, y: 28 }}
@@ -28,9 +28,9 @@ export default function Testimonials() {
               transition={{ duration: 0.8, delay: 0.05, ease }}
               className="headline text-[clamp(2.2rem,5.5vw,4.2rem)] text-white"
             >
-              Trusted for
+              Built on
               <br />
-              <span className="text-white/35">the work, not the talk.</span>
+              <span className="text-white/35">standards, not hype.</span>
             </motion.h2>
           </div>
           <motion.p
@@ -40,7 +40,7 @@ export default function Testimonials() {
             transition={{ duration: 0.8, delay: 0.1, ease }}
             className="body-lg max-w-[560px] lg:justify-self-end"
           >
-            We measure ourselves by the outcomes we deliver and the trust we earn. Here’s what clients say about working with Arch Labs.
+            No fake hype. Just the standards we bring to every project — the same ones we used to ship real products like LifeInno.pk.
           </motion.p>
         </div>
 

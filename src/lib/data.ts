@@ -18,8 +18,8 @@ export const brand = {
 };
 
 export const nav = [
-  { label: "Services", href: "/#services" },
-  { label: "Work", href: "/#work" },
+  { label: "Services", href: "/services" },
+  { label: "Work", href: "/work" },
   { label: "Process", href: "/#process" },
   { label: "About", href: "/#about" },
   { label: "Contact", href: "/#contact" },
@@ -79,6 +79,32 @@ export const services = [
 
 export const projects = [
   {
+    slug: "lifeinno",
+    name: "LifeInno.pk",
+    category: "E-Commerce / Build",
+    description:
+      "A Pakistan-based e-commerce brand for home & kitchen essentials \u2014 structured catalog, clear categories, and a conversion-focused shopping experience with COD and WhatsApp support.",
+    tags: ["WordPress", "WooCommerce", "E-Commerce", "Pakistan"],
+    outcome: "Live store \u2022 Pakistan",
+    href: "https://lifeinno.pk/",
+    image:
+      "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?q=80&w=1600&auto=format&fit=crop",
+    challenge:
+      "LifeInno needed a trustworthy online storefront to sell home and kitchen products across Pakistan. The store had to make browsing easy, build confidence, and support local buying habits like cash-on-delivery and WhatsApp inquiries.",
+    solution: [
+      "Built a clean WordPress/WooCommerce storefront with clear category structure (kitchen organizers, wall decor, home decor, Islamic wall art, household essentials).",
+      "Designed product and collection pages for easy browsing on mobile and desktop.",
+      "Added trust and conversion essentials: COD messaging, delivery/returns policies, contact options, and WhatsApp support.",
+      "Set up the core store flow \u2014 product catalog, cart, wishlist/account, and customer support touchpoints.",
+    ],
+    results: [
+      "Live e-commerce store serving customers across Pakistan.",
+      "Clear category-led shopping experience for a growing product catalog.",
+      "Local-trust checkout flow with Cash on Delivery and WhatsApp support.",
+    ],
+  },
+  {
+    slug: "style-by-sajda",
     name: "Style By Sajda",
     category: "E-Commerce / Build",
     description:
@@ -88,28 +114,44 @@ export const projects = [
     href: "",
     image:
       "https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=1600&auto=format&fit=crop",
+    challenge:
+      "The brand needed a professional online store that looked credible, made products easy to browse, and handled real customer orders smoothly.",
+    solution: [
+      "Built a WordPress/WooCommerce store with a polished, mobile-friendly shopping experience.",
+      "Structured products and categories for simple browsing and management.",
+      "Configured checkout and core store flows so orders could be handled reliably.",
+      "Delivered a handover-ready setup the owner could manage day to day.",
+    ],
+    results: [
+      "Live production store ready for real customer orders.",
+      "Professional brand presence with a smooth shopping flow.",
+      "Easy product management through WooCommerce.",
+    ],
   },
   {
-    name: "LifeInno.pk",
-    category: "E-Commerce / Build",
-    description:
-      "A Pakistan-based e-commerce brand for home & kitchen essentials — built with a clean catalog, category structure, and a conversion-focused shopping experience (COD, delivery, WhatsApp support).",
-    tags: ["E-Commerce", "WordPress", "WooCommerce"],
-    outcome: "Live store • Pakistan",
-    href: "https://lifeinno.pk/",
-    image:
-      "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?q=80&w=1600&auto=format&fit=crop",
-  },
-  {
+    slug: "performance-seo-overhaul",
     name: "Performance & SEO Overhaul",
     category: "SEO / Grow",
     description:
-      "A full technical audit and optimization pass — faster load times, clean structure, and search-ready pages that actually convert.",
+      "A technical audit and optimization pass focused on speed, structure, and search readiness \u2014 the foundations that help pages rank and convert.",
     tags: ["Core Web Vitals", "Technical SEO", "Analytics"],
     outcome: "Speed & visibility lift",
     href: "",
     image:
       "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1600&auto=format&fit=crop",
+    challenge:
+      "The site needed to load faster, be easier for search engines to understand, and give users a smoother path to action.",
+    solution: [
+      "Ran a technical SEO and performance audit to identify blockers.",
+      "Improved page structure, metadata, and indexing signals.",
+      "Optimized loading behavior and Core Web Vitals fundamentals.",
+      "Set up a clearer measurement baseline for ongoing improvements.",
+    ],
+    results: [
+      "Faster, smoother page experience.",
+      "Cleaner technical foundation for search visibility.",
+      "Clear priorities for continued growth.",
+    ],
   },
 ];
 
@@ -144,21 +186,21 @@ export const process = [
 export const testimonials = [
   {
     quote:
-      "Arvind delivered exactly what we needed — a fast, professional store that just works. Communication was clear from day one.",
-    name: "E-Commerce Client",
-    role: "Founder, Style By Sajda",
+      "You work directly with the engineer building your product. Clear communication, fast iterations, and no layers of account managers.",
+    name: "Direct access",
+    role: "Founder-led delivery",
   },
   {
     quote:
-      "The attention to performance and detail stood out. Our site loads faster and finally feels like a real product.",
-    name: "Business Client",
-    role: "Operations Lead",
+      "We care about speed, clarity, and details that make a product feel real — from performance to the final polish.",
+    name: "Quality over noise",
+    role: "Performance-first builds",
   },
   {
     quote:
-      "Reliable, technical, and easy to work with. He treats the project like his own.",
-    name: "Startup Client",
-    role: "Product Founder",
+      "Honest scope, transparent progress, and a clean handover. We build things you can actually own and grow.",
+    name: "Built to last",
+    role: "Long-term mindset",
   },
 ];
 
