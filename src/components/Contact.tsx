@@ -50,7 +50,7 @@ export default function Contact() {
       openMailto();
       setTimeout(() => setStatus("sent"), 500);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Something went wrong. Please try WhatsApp or email." );
+      setError(err instanceof Error ? err.message : "Something went wrong. Please try WhatsApp or email.");
       setStatus("error");
     }
   };
@@ -204,7 +204,7 @@ export default function Contact() {
               {status === "sent" && (
                 <div className="flex items-start gap-3 rounded-xl border border-[var(--accent)]/25 bg-[var(--accent)]/[0.06] px-4 py-3 text-[14px] text-white/85">
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent)]" />
-                  <span>{brand.formspreeEndpoint ? "Message sent. We’ll get back within 24 hours." : "Your email draft is ready in your mail app. Send it and we’ll reply within 24 hours."}</span>
+                  <span>{endpoint ? "Message sent. We’ll get back within 24 hours." : "Your email draft is ready in your mail app. Send it and we’ll reply within 24 hours."}</span>
                 </div>
               )}
               {status === "error" && (
@@ -216,7 +216,7 @@ export default function Contact() {
 
               <div className="flex flex-col gap-4 pt-2 sm:flex-row sm:items-center sm:justify-between">
                 <p className="text-[12px] leading-[1.7] text-white/35 max-w-[300px]">
-                  {brand.formspreeEndpoint
+                  {endpoint
                     ? "Your details are sent securely to Arch Labs. No spam, ever."
                     : "No form endpoint connected yet \u2014 this opens your email app (or use WhatsApp for the fastest reply)."}
                 </p>

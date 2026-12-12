@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { projects } from "@/lib/data";
@@ -55,7 +56,7 @@ export default function Work() {
               transition={{ duration: 0.8, delay: i * 0.08, ease }}
               className="group grid overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02] lg:grid-cols-[1.1fr_0.9fr]"
             >
-              <a href={`/work/${p.slug}`} className="relative min-h-[280px] overflow-hidden sm:min-h-[380px] block">
+              <Link href={`/work/${p.slug}`} className="relative min-h-[280px] overflow-hidden sm:min-h-[380px] block">
                 <Image
                   src={p.image}
                   alt={p.name}
@@ -69,14 +70,14 @@ export default function Work() {
                     {p.category}
                   </span>
                 </div>
-              </a>
+              </Link>
 
               <div className="flex flex-col justify-center p-8 sm:p-10 lg:p-12">
                 <p className="font-display text-[11px] tracking-[0.25em] text-[var(--accent)] uppercase">
                   {p.outcome}
                 </p>
                 <h3 className="mt-4 font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-                  <a href={`/work/${p.slug}`} className="hover:text-[var(--accent)] transition-colors">{p.name}</a>
+                  <Link href={`/work/${p.slug}`} className="hover:text-[var(--accent)] transition-colors">{p.name}</Link>
                 </h3>
                 <p className="mt-5 text-[15px] leading-[1.9] text-[#a8a8ad]">
                   {p.description}
@@ -96,9 +97,9 @@ export default function Work() {
                     <span className="h-px w-8 bg-[var(--accent)]/60" />
                     <span>Delivered by Arch Labs</span>
                   </span>
-                  <a href={`/work/${p.slug}`} className="inline-flex items-center gap-1.5 text-[var(--accent)] hover:underline">
+                  <Link href={`/work/${p.slug}`} className="inline-flex items-center gap-1.5 text-[var(--accent)] hover:underline">
                     Case study <ArrowUpRight className="h-4 w-4" />
-                  </a>
+                  </Link>
                   {p.href ? (
                     <a href={p.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-white/60 hover:text-white transition-colors">
                       Visit site <ArrowUpRight className="h-4 w-4" />

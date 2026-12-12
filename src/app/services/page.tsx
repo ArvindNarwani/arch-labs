@@ -27,7 +27,7 @@ export default function ServicesPage() {
             <span className="text-white/35">Built for real outcomes.</span>
           </h1>
           <p className="body-lg mt-6 max-w-[680px]">
-            We don?t do everything. We do three things exceptionally well ? build powerful web products, grow them with SEO, and train AI with precise data annotation.
+            We don’t do everything. We do three things exceptionally well — build powerful web products, grow them with SEO, and train AI with precise data annotation.
           </p>
 
           <div className="mt-14 grid gap-5 lg:grid-cols-3">
@@ -57,7 +57,7 @@ export default function ServicesPage() {
           <div className="mt-16 rounded-2xl border border-[var(--accent)]/20 bg-[var(--accent)]/[0.04] p-8 sm:p-10 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <h3 className="font-display text-2xl font-semibold text-white">Not sure what you need?</h3>
-              <p className="mt-2 text-[15px] text-[#b8b8bd]">Tell us your goal ? we?ll recommend the right path within 24 hours.</p>
+              <p className="mt-2 text-[15px] text-[#b8b8bd]">Tell us your goal — we’ll recommend the right path within 24 hours.</p>
             </div>
             <Link href="/#contact" className="btn-primary self-start">Start a project <ArrowUpRight className="h-4 w-4" /></Link>
           </div>

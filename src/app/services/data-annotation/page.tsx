@@ -7,7 +7,7 @@ import { brand } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Data Annotation for AI",
-  description: "High-quality, quality-controlled annotation for ML teams ? with structured workflows, clear guidelines, and confidentiality you can trust.",
+  description: "High-quality, quality-controlled annotation for ML teams — with structured workflows, clear guidelines, and confidentiality you can trust.",
   alternates: { canonical: "/services/data-annotation" },
 };
 
@@ -20,7 +20,7 @@ export default function Page() {
         <div className="container-shell">
           <p className="label mb-6">Train / Data Annotation for AI</p>
           <h1 className="headline max-w-[980px] text-[clamp(2.2rem,5.8vw,4.8rem)] text-white">Precise data labeling that trains smarter AI.</h1>
-          <p className="body-lg mt-6 max-w-[720px]">High-quality, quality-controlled annotation for ML teams ? with structured workflows, clear guidelines, and confidentiality you can trust.</p>
+          <p className="body-lg mt-6 max-w-[720px]">High-quality, quality-controlled annotation for ML teams — with structured workflows, clear guidelines, and confidentiality you can trust.</p>
           <div className="mt-10 flex flex-wrap gap-4">
             <Link href="/#contact" className="btn-primary">Start a project <ArrowUpRight className="h-4 w-4" /></Link>
             <a href={brand.whatsapp} target="_blank" rel="noopener noreferrer" className="btn-outline">Chat on WhatsApp</a>
@@ -54,21 +54,21 @@ export default function Page() {
             <p className="label mb-6">How it works</p>
             <h2 className="headline text-[clamp(1.8rem,4vw,3rem)] text-white">A clear process. <span className="text-white/35">No guesswork.</span></h2>
             <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-                <div key="Guidelines ? define labels, edge cases, and quality targets" className="rounded-2xl border border-white/10 bg-white/[0.02] p-6">
+                <div key="Guidelines — define labels, edge cases, and quality targets" className="rounded-2xl border border-white/10 bg-white/[0.02] p-6">
                   <p className="font-display text-xs tracking-[0.2em] text-[var(--accent)] uppercase">Step 01</p>
-                  <p className="mt-3 text-[15px] leading-[1.8] text-[#cfcfd3]">Guidelines ? define labels, edge cases, and quality targets</p>
+                  <p className="mt-3 text-[15px] leading-[1.8] text-[#cfcfd3]">Guidelines — define labels, edge cases, and quality targets</p>
                 </div>
-                <div key="Pilot batch ? calibrate quality before scaling" className="rounded-2xl border border-white/10 bg-white/[0.02] p-6">
+                <div key="Pilot batch — calibrate quality before scaling" className="rounded-2xl border border-white/10 bg-white/[0.02] p-6">
                   <p className="font-display text-xs tracking-[0.2em] text-[var(--accent)] uppercase">Step 02</p>
-                  <p className="mt-3 text-[15px] leading-[1.8] text-[#cfcfd3]">Pilot batch ? calibrate quality before scaling</p>
+                  <p className="mt-3 text-[15px] leading-[1.8] text-[#cfcfd3]">Pilot batch — calibrate quality before scaling</p>
                 </div>
-                <div key="Annotate & QA ? multi-pass review for consistency" className="rounded-2xl border border-white/10 bg-white/[0.02] p-6">
+                <div key="Annotate & QA — multi-pass review for consistency" className="rounded-2xl border border-white/10 bg-white/[0.02] p-6">
                   <p className="font-display text-xs tracking-[0.2em] text-[var(--accent)] uppercase">Step 03</p>
-                  <p className="mt-3 text-[15px] leading-[1.8] text-[#cfcfd3]">Annotate & QA ? multi-pass review for consistency</p>
+                  <p className="mt-3 text-[15px] leading-[1.8] text-[#cfcfd3]">Annotate & QA — multi-pass review for consistency</p>
                 </div>
-                <div key="Deliver ? structured, ready-to-train datasets" className="rounded-2xl border border-white/10 bg-white/[0.02] p-6">
+                <div key="Deliver — structured, ready-to-train datasets" className="rounded-2xl border border-white/10 bg-white/[0.02] p-6">
                   <p className="font-display text-xs tracking-[0.2em] text-[var(--accent)] uppercase">Step 04</p>
-                  <p className="mt-3 text-[15px] leading-[1.8] text-[#cfcfd3]">Deliver ? structured, ready-to-train datasets</p>
+                  <p className="mt-3 text-[15px] leading-[1.8] text-[#cfcfd3]">Deliver — structured, ready-to-train datasets</p>
                 </div>
             </div>
           </div>
@@ -76,7 +76,7 @@ export default function Page() {
           <div className="mt-16 rounded-2xl border border-[var(--accent)]/20 bg-[var(--accent)]/[0.04] p-8 sm:p-10 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <h3 className="font-display text-2xl font-semibold text-white">Ready to train?</h3>
-              <p className="mt-2 text-[15px] text-[#b8b8bd]">Tell us about your project. We?ll reply within 24 hours with a clear next step.</p>
+              <p className="mt-2 text-[15px] text-[#b8b8bd]">Tell us about your project. We’ll reply within 24 hours with a clear next step.</p>
             </div>
             <div className="flex flex-wrap gap-3">
               <Link href="/#contact" className="btn-primary">Get a quote <ArrowUpRight className="h-4 w-4" /></Link>

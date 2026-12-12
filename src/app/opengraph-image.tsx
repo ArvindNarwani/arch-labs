@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const runtime = "edge";
-export const alt = "Arch Labs ? Connect. Create. Conquer.";
+export const alt = "Arch Labs — Connect. Create. Conquer.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -37,7 +37,7 @@ export default async function Image() {
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 20, color: "#a1a1a6" }}>
           <div>arch-labs.studio</div>
           <div style={{ display: "flex", gap: 18, color: "#c8f06a", fontSize: 18, letterSpacing: 2 }}>
-            <span>BUILD</span><span style={{color:'#555'}}>?</span><span>GROW</span><span style={{color:'#555'}}>?</span><span>TRAIN</span>
+            <span>BUILD</span><span style={{color:'#555'}}>•</span><span>GROW</span><span style={{color:'#555'}}>•</span><span>TRAIN</span>
           </div>
         </div>
       </div>

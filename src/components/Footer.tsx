@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight, Github, Linkedin, Twitter } from "lucide-react";
 import { brand, nav } from "@/lib/data";
@@ -36,7 +37,7 @@ export default function Footer() {
           <div>
             <div className="flex items-center gap-3">
               <div className="relative h-10 w-10 overflow-hidden rounded-md bg-white/95 p-0.5 ring-1 ring-white/20">
-                <Image src="/arch-logo.jpg" alt="Arch Labs logo" fill className="object-contain" />
+                <Image src="/arch-logo.jpg" alt="Arch Labs logo" fill sizes="40px" className="object-contain" />
               </div>
               <div className="leading-none">
                 <span className="block font-display text-[15px] font-semibold tracking-[0.18em] text-white uppercase">
@@ -71,11 +72,11 @@ export default function Footer() {
           <div>
             <p className="font-display text-[11px] font-semibold tracking-[0.22em] text-white/40 uppercase">Services</p>
             <ul className="mt-5 space-y-3 text-[14px] text-white/65">
-              <li>Web Development</li>
-              <li>SEO &amp; Performance</li>
-              <li>Data Annotation</li>
-              <li>WordPress &amp; WooCommerce</li>
-              <li>Custom Web Apps</li>
+              <li><Link href="/services/web-development" className="transition-colors hover:text-[var(--accent)]">Web Development</Link></li>
+              <li><Link href="/services/seo" className="transition-colors hover:text-[var(--accent)]">SEO &amp; Performance</Link></li>
+              <li><Link href="/services/data-annotation" className="transition-colors hover:text-[var(--accent)]">Data Annotation</Link></li>
+              <li><Link href="/services/web-development" className="transition-colors hover:text-[var(--accent)]">WordPress &amp; WooCommerce</Link></li>
+              <li><Link href="/services/web-development" className="transition-colors hover:text-[var(--accent)]">Custom Web Apps</Link></li>
             </ul>
           </div>
 

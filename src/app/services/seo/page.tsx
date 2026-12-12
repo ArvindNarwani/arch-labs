@@ -7,7 +7,7 @@ import { brand } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "SEO & Performance",
-  description: "We fix what?s slow, strengthen what?s weak, and structure your site so search engines and real customers can understand it.",
+  description: "We fix what’s slow, strengthen what’s weak, and structure your site so search engines and real customers can understand it.",
   alternates: { canonical: "/services/seo" },
 };
 
@@ -20,7 +20,7 @@ export default function Page() {
         <div className="container-shell">
           <p className="label mb-6">Grow / SEO & Performance</p>
           <h1 className="headline max-w-[980px] text-[clamp(2.2rem,5.8vw,4.8rem)] text-white">Get found. Load fast. Turn traffic into growth.</h1>
-          <p className="body-lg mt-6 max-w-[720px]">We fix what?s slow, strengthen what?s weak, and structure your site so search engines and real customers can understand it.</p>
+          <p className="body-lg mt-6 max-w-[720px]">We fix what’s slow, strengthen what’s weak, and structure your site so search engines and real customers can understand it.</p>
           <div className="mt-10 flex flex-wrap gap-4">
             <Link href="/#contact" className="btn-primary">Start a project <ArrowUpRight className="h-4 w-4" /></Link>
             <a href={brand.whatsapp} target="_blank" rel="noopener noreferrer" className="btn-outline">Chat on WhatsApp</a>
@@ -54,21 +54,21 @@ export default function Page() {
             <p className="label mb-6">How it works</p>
             <h2 className="headline text-[clamp(1.8rem,4vw,3rem)] text-white">A clear process. <span className="text-white/35">No guesswork.</span></h2>
             <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-                <div key="Audit ? find the real technical and content blockers" className="rounded-2xl border border-white/10 bg-white/[0.02] p-6">
+                <div key="Audit — find the real technical and content blockers" className="rounded-2xl border border-white/10 bg-white/[0.02] p-6">
                   <p className="font-display text-xs tracking-[0.2em] text-[var(--accent)] uppercase">Step 01</p>
-                  <p className="mt-3 text-[15px] leading-[1.8] text-[#cfcfd3]">Audit ? find the real technical and content blockers</p>
+                  <p className="mt-3 text-[15px] leading-[1.8] text-[#cfcfd3]">Audit — find the real technical and content blockers</p>
                 </div>
-                <div key="Prioritize ? fix what moves the needle first" className="rounded-2xl border border-white/10 bg-white/[0.02] p-6">
+                <div key="Prioritize — fix what moves the needle first" className="rounded-2xl border border-white/10 bg-white/[0.02] p-6">
                   <p className="font-display text-xs tracking-[0.2em] text-[var(--accent)] uppercase">Step 02</p>
-                  <p className="mt-3 text-[15px] leading-[1.8] text-[#cfcfd3]">Prioritize ? fix what moves the needle first</p>
+                  <p className="mt-3 text-[15px] leading-[1.8] text-[#cfcfd3]">Prioritize — fix what moves the needle first</p>
                 </div>
-                <div key="Implement ? speed, structure, and on-page improvements" className="rounded-2xl border border-white/10 bg-white/[0.02] p-6">
+                <div key="Implement — speed, structure, and on-page improvements" className="rounded-2xl border border-white/10 bg-white/[0.02] p-6">
                   <p className="font-display text-xs tracking-[0.2em] text-[var(--accent)] uppercase">Step 03</p>
-                  <p className="mt-3 text-[15px] leading-[1.8] text-[#cfcfd3]">Implement ? speed, structure, and on-page improvements</p>
+                  <p className="mt-3 text-[15px] leading-[1.8] text-[#cfcfd3]">Implement — speed, structure, and on-page improvements</p>
                 </div>
-                <div key="Measure ? track rankings, traffic, and conversions" className="rounded-2xl border border-white/10 bg-white/[0.02] p-6">
+                <div key="Measure — track rankings, traffic, and conversions" className="rounded-2xl border border-white/10 bg-white/[0.02] p-6">
                   <p className="font-display text-xs tracking-[0.2em] text-[var(--accent)] uppercase">Step 04</p>
-                  <p className="mt-3 text-[15px] leading-[1.8] text-[#cfcfd3]">Measure ? track rankings, traffic, and conversions</p>
+                  <p className="mt-3 text-[15px] leading-[1.8] text-[#cfcfd3]">Measure — track rankings, traffic, and conversions</p>
                 </div>
             </div>
           </div>
@@ -76,7 +76,7 @@ export default function Page() {
           <div className="mt-16 rounded-2xl border border-[var(--accent)]/20 bg-[var(--accent)]/[0.04] p-8 sm:p-10 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <h3 className="font-display text-2xl font-semibold text-white">Ready to grow?</h3>
-              <p className="mt-2 text-[15px] text-[#b8b8bd]">Tell us about your project. We?ll reply within 24 hours with a clear next step.</p>
+              <p className="mt-2 text-[15px] text-[#b8b8bd]">Tell us about your project. We’ll reply within 24 hours with a clear next step.</p>
             </div>
             <div className="flex flex-wrap gap-3">
               <Link href="/#contact" className="btn-primary">Get a quote <ArrowUpRight className="h-4 w-4" /></Link>

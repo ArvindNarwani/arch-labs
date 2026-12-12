@@ -19,7 +19,7 @@ export default function NotFound() {
             <span className="text-white/35">went off-grid.</span>
           </h1>
           <p className="body-lg mx-auto mt-6 max-w-[520px]">
-            The page you?re looking for doesn?t exist or has moved. Let?s get you back on track.
+            The page you’re looking for doesn’t exist or has moved. Let’s get you back on track.
           </p>
           <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
             <Link href="/" className="btn-primary">Back to home</Link>

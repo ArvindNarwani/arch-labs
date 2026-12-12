@@ -32,7 +32,7 @@ export default function Process() {
             <br />
             <span className="text-white/35">No chaos, no surprises.</span>
           </motion.h2>
-          <motion.p
+                    <motion.p
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-80px" }}

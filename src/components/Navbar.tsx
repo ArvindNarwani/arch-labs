@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import Image from "next/image";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { brand, nav } from "@/lib/data";
@@ -32,9 +33,9 @@ export default function Navbar() {
       )}
     >
       <div className="container-shell flex items-center justify-between gap-6">
-        <a href="/" className="relative z-10 flex items-center gap-3 group" aria-label="Arch Labs home">
+        <Link href="/" className="relative z-10 flex items-center gap-3 group" aria-label="Arch Labs home">
           <div className="relative h-10 w-10 overflow-hidden rounded-md bg-white/95 p-0.5 ring-1 ring-white/20 transition-transform duration-300 group-hover:scale-105">
-            <Image src="/arch-logo.jpg" alt="Arch Labs logo" fill className="object-contain" priority />
+            <Image src="/arch-logo.jpg" alt="Arch Labs logo" fill sizes="40px" className="object-contain" priority />
           </div>
           <div className="leading-none">
             <span className="block font-display text-[15px] font-semibold tracking-[0.18em] text-white uppercase">
@@ -42,7 +43,7 @@ export default function Navbar() {
             </span>
             <span className="mt-1 block text-[9px] tracking-[0.28em] text-white/45 uppercase">Software Studio</span>
           </div>
-        </a>
+        </Link>
 
         <nav className="hidden lg:flex items-center gap-8" aria-label="Primary">
           {nav.map((item) => (
@@ -97,9 +98,14 @@ export default function Navbar() {
               <ArrowUpRight className="h-4 w-4 text-white/30 transition-all group-hover:text-[var(--accent)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>
           ))}
-          <a href="/#contact" onClick={() => setOpen(false)} className="btn-primary mt-5 justify-center">
-            Start a project <ArrowUpRight className="h-4 w-4" />
-          </a>
+          <div className="mt-5 grid gap-3">
+            <a href="/#contact" onClick={() => setOpen(false)} className="btn-primary justify-center">
+              Start a project <ArrowUpRight className="h-4 w-4" />
+            </a>
+            <a href={brand.whatsapp} target="_blank" rel="noopener noreferrer" className="btn-outline justify-center !py-3 !text-[13px]">
+              Chat on WhatsApp
+            </a>
+          </div>
         </nav>
       </div>
     </header>

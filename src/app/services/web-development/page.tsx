@@ -54,21 +54,21 @@ export default function Page() {
             <p className="label mb-6">How it works</p>
             <h2 className="headline text-[clamp(1.8rem,4vw,3rem)] text-white">A clear process. <span className="text-white/35">No guesswork.</span></h2>
             <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-                <div key="Discovery & scope ? goals, users, and success metrics" className="rounded-2xl border border-white/10 bg-white/[0.02] p-6">
+                <div key="Discovery & scope — goals, users, and success metrics" className="rounded-2xl border border-white/10 bg-white/[0.02] p-6">
                   <p className="font-display text-xs tracking-[0.2em] text-[var(--accent)] uppercase">Step 01</p>
-                  <p className="mt-3 text-[15px] leading-[1.8] text-[#cfcfd3]">Discovery & scope ? goals, users, and success metrics</p>
+                  <p className="mt-3 text-[15px] leading-[1.8] text-[#cfcfd3]">Discovery & scope — goals, users, and success metrics</p>
                 </div>
-                <div key="UX/UI & architecture ? clear structure before code" className="rounded-2xl border border-white/10 bg-white/[0.02] p-6">
+                <div key="UX/UI & architecture — clear structure before code" className="rounded-2xl border border-white/10 bg-white/[0.02] p-6">
                   <p className="font-display text-xs tracking-[0.2em] text-[var(--accent)] uppercase">Step 02</p>
-                  <p className="mt-3 text-[15px] leading-[1.8] text-[#cfcfd3]">UX/UI & architecture ? clear structure before code</p>
+                  <p className="mt-3 text-[15px] leading-[1.8] text-[#cfcfd3]">UX/UI & architecture — clear structure before code</p>
                 </div>
-                <div key="Build in fast iterations ? visible progress every week" className="rounded-2xl border border-white/10 bg-white/[0.02] p-6">
+                <div key="Build in fast iterations — visible progress every week" className="rounded-2xl border border-white/10 bg-white/[0.02] p-6">
                   <p className="font-display text-xs tracking-[0.2em] text-[var(--accent)] uppercase">Step 03</p>
-                  <p className="mt-3 text-[15px] leading-[1.8] text-[#cfcfd3]">Build in fast iterations ? visible progress every week</p>
+                  <p className="mt-3 text-[15px] leading-[1.8] text-[#cfcfd3]">Build in fast iterations — visible progress every week</p>
                 </div>
-                <div key="QA & launch ? performance, security, and a smooth handover" className="rounded-2xl border border-white/10 bg-white/[0.02] p-6">
+                <div key="QA & launch — performance, security, and a smooth handover" className="rounded-2xl border border-white/10 bg-white/[0.02] p-6">
                   <p className="font-display text-xs tracking-[0.2em] text-[var(--accent)] uppercase">Step 04</p>
-                  <p className="mt-3 text-[15px] leading-[1.8] text-[#cfcfd3]">QA & launch ? performance, security, and a smooth handover</p>
+                  <p className="mt-3 text-[15px] leading-[1.8] text-[#cfcfd3]">QA & launch — performance, security, and a smooth handover</p>
                 </div>
             </div>
           </div>
@@ -76,7 +76,7 @@ export default function Page() {
           <div className="mt-16 rounded-2xl border border-[var(--accent)]/20 bg-[var(--accent)]/[0.04] p-8 sm:p-10 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <h3 className="font-display text-2xl font-semibold text-white">Ready to build?</h3>
-              <p className="mt-2 text-[15px] text-[#b8b8bd]">Tell us about your project. We?ll reply within 24 hours with a clear next step.</p>
+              <p className="mt-2 text-[15px] text-[#b8b8bd]">Tell us about your project. We’ll reply within 24 hours with a clear next step.</p>
             </div>
             <div className="flex flex-wrap gap-3">
               <Link href="/#contact" className="btn-primary">Get a quote <ArrowUpRight className="h-4 w-4" /></Link>

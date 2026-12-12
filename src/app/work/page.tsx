@@ -8,7 +8,7 @@ import { projects } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Work",
-  description: "Selected work by Arch Labs ? real products built for performance, clarity, and growth.",
+  description: "Selected work by Arch Labs — real products built for performance, clarity, and growth.",
   alternates: { canonical: "/work" },
 };
 
@@ -25,7 +25,7 @@ export default function WorkPage() {
             <span className="text-white/35">Real outcomes.</span>
           </h1>
           <p className="body-lg mt-6 max-w-[680px]">
-            A look at the products we?ve built and improved ? focused on clarity, performance, and results that matter.
+            A look at the products we?ve built and improved — focused on clarity, performance, and results that matter.
           </p>
 
           <div className="mt-16 space-y-6">
