@@ -5,14 +5,13 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import { Float, Environment, MeshDistortMaterial, Sparkles, PerspectiveCamera } from "@react-three/drei";
 import * as THREE from "three";
 
-function ArchMonument({ reduced }: { reduced: boolean }) {
+function ArchMonument() {
   const group = useRef<THREE.Group>(null);
   const ring1 = useRef<THREE.Mesh>(null);
   const ring2 = useRef<THREE.Mesh>(null);
   const core = useRef<THREE.Mesh>(null);
 
   useFrame((state) => {
-    if (reduced) return;
     const t = state.clock.getElapsedTime();
     const { x, y } = state.pointer;
     if (group.current) {
@@ -64,10 +63,10 @@ function ArchMonument({ reduced }: { reduced: boolean }) {
       </mesh>
 
       {/* Architectural pillars */}
-      <Pillar x={-2.5} z={-0.8} height={2.6} delay={0} reduced={reduced} />
-      <Pillar x={-2.0} z={0.6} height={3.4} delay={0.4} reduced={reduced} />
-      <Pillar x={2.7} z={-0.4} height={2.2} delay={0.8} reduced={reduced} />
-      <Pillar x={2.2} z={0.9} height={1.8} delay={1.1} reduced={reduced} />
+      <Pillar x={-2.5} z={-0.8} height={2.6} delay={0} />
+      <Pillar x={-2.0} z={0.6} height={3.4} delay={0.4} />
+      <Pillar x={2.7} z={-0.4} height={2.2} delay={0.8} />
+      <Pillar x={2.2} z={0.9} height={1.8} delay={1.1} />
 
       {/* Floating slabs */}
       <Float speed={1.8} rotationIntensity={0.4} floatIntensity={0.8}>
@@ -92,10 +91,10 @@ function ArchMonument({ reduced }: { reduced: boolean }) {
   );
 }
 
-function Pillar({ x, z, height, delay, reduced }: { x: number; z: number; height: number; delay: number; reduced: boolean }) {
+function Pillar({ x, z, height, delay }: { x: number; z: number; height: number; delay: number }) {
   const ref = useRef<THREE.Mesh>(null);
   useFrame((state) => {
-    if (!ref.current || reduced) return;
+    if (!ref.current) return;
     const t = state.clock.getElapsedTime() + delay;
     ref.current.position.y = -1.2 + height / 2 + Math.sin(t * 0.7) * 0.08;
   });
@@ -133,8 +132,8 @@ function Particles() {
   );
 }
 
-function useMedia(query: string, defaultValue = false) {
-  const [matches, setMatches] = useState(defaultValue);
+function useMedia(query: string) {
+  const [matches, setMatches] = useState(false);
   useEffect(() => {
     const m = window.matchMedia(query);
     const onChange = () => setMatches(m.matches);
@@ -146,14 +145,15 @@ function useMedia(query: string, defaultValue = false) {
 }
 
 export default function Scene3D() {
-  const reduced = useMedia("(prefers-reduced-motion: reduce)", true);
+  const reduced = useMedia("(prefers-reduced-motion: reduce)");
   const coarse = useMedia("(pointer: coarse)");
   return (
     <div className="absolute inset-0 z-0" aria-hidden="true">
       <Canvas
         dpr={reduced ? [1, 1] : coarse ? [1, 1.25] : [1, 1.75]}
-        gl={{ antialias: !coarse && !reduced, alpha: true, powerPreference: "high-performance" }}
+        gl={{ antialias: !reduced, alpha: true, powerPreference: "high-performance" }}
         style={{ background: "transparent" }}
+        frameloop={reduced ? "demand" : "always"}
       >
         <PerspectiveCamera makeDefault position={[0, 0, 6.5]} fov={45} />
         <ambientLight intensity={0.45} />
@@ -161,8 +161,8 @@ export default function Scene3D() {
         <pointLight position={[-4, 2, 3]} intensity={18} color="#c8f06a" distance={12} />
         <pointLight position={[4, -2, 2]} intensity={8} color="#7dd3fc" distance={10} />
         <spotLight position={[0, 6, 4]} intensity={12} angle={0.5} penumbra={1} color="#ffffff" />
-        <ArchMonument reduced={reduced} />
-        {!reduced && !coarse && <Particles />}
+        <ArchMonument />
+        {!reduced && <Particles />}
         {!reduced && <Sparkles count={coarse ? 24 : 60} scale={[10, 6, 6]} size={1.5} speed={0.25} color="#c8f06a" opacity={0.35} />}
         <Environment preset="city" />
       </Canvas>

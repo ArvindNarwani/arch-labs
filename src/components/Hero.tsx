@@ -2,7 +2,6 @@
 
 import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
-import Link from "next/link";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { brand, stats } from "@/lib/data";
 
@@ -56,30 +55,29 @@ export default function Hero() {
             A Software Studio by {brand.owner}
           </motion.p>
 
-          <h1 className="headline text-[clamp(3rem,8.5vw,7.6rem)]">
-            <span className="block overflow-hidden">
-              <motion.span
-                custom={1}
-                variants={reveal}
-                initial="hidden"
-                animate="show"
-                className="block text-white"
-              >
-                We build<span className="text-[var(--accent)]">.</span>
-              </motion.span>
-            </span>
-            <span className="block overflow-hidden">
-              <motion.span
-                custom={2}
-                variants={reveal}
-                initial="hidden"
-                animate="show"
-                className="block text-white/35"
-              >
-                You grow<span className="text-[var(--accent)]">.</span>
-              </motion.span>
-            </span>
-          </h1>
+          <div className="overflow-hidden">
+            <motion.h1
+              custom={1}
+              variants={reveal}
+              initial="hidden"
+              animate="show"
+              className="headline text-[clamp(3rem,8.5vw,7.6rem)] text-white"
+            >
+              We build
+              <span className="text-[var(--accent)]">.</span>
+            </motion.h1>
+          </div>
+          <div className="overflow-hidden">
+            <motion.h1
+              custom={2}
+              variants={reveal}
+              initial="hidden"
+              animate="show"
+              className="headline text-[clamp(3rem,8.5vw,7.6rem)] text-white/35"
+            >
+              You grow<span className="text-[var(--accent)]">.</span>
+            </motion.h1>
+          </div>
 
           <motion.p
             custom={3}
@@ -106,9 +104,9 @@ export default function Hero() {
             <a href={brand.whatsapp} target="_blank" rel="noopener noreferrer" className="btn-outline">
               Chat on WhatsApp
             </a>
-            <Link href="/work" className="inline-flex items-center gap-2 font-display text-sm text-white/60 hover:text-white transition-colors ml-1">
+            <a href="/work" className="inline-flex items-center gap-2 font-display text-sm text-white/60 hover:text-white transition-colors ml-1">
               See our work <ArrowUpRight className="h-4 w-4" />
-            </Link>
+            </a>
           </motion.div>
 
           <motion.div
@@ -123,7 +121,7 @@ export default function Hero() {
             <span className="text-[var(--accent)]">Grow</span>
             <span className="h-px w-6 bg-white/20" />
             <span className="text-[var(--accent)]">Train</span>
-            <span className="ml-2 hidden sm:inline text-white/25 normal-case tracking-normal">&mdash; the Arch Labs way</span>
+            <span className="ml-2 hidden sm:inline text-white/25 normal-case tracking-normal">— the Arch Labs way</span>
           </motion.div>
         </div>
 
