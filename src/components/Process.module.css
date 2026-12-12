@@ -1,0 +1,357 @@
+/* Process — a faithful port of the Relay template's sticky scroll story. */
+
+.story {
+  position: relative;
+  height: 420vh;
+  height: 420svh;
+  background: var(--bg);
+}
+
+.sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  padding: 104px 6% 32px;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(
+      120% 80% at 50% 58%,
+      rgba(200, 240, 106, 0.055),
+      transparent 58%
+    ),
+    #0a0b0e;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.eyebrow {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 9px;
+  line-height: 1.5;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(245, 245, 242, 0.4);
+}
+
+.sectionTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.heading {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+  margin-top: 36px;
+}
+
+.heading h2 {
+  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(44px, 5.6vw, 84px);
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.055em;
+  color: var(--fg);
+  animation: chapterIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.heading h2 span {
+  color: rgba(245, 245, 242, 0.35);
+}
+
+.heading p {
+  max-width: 275px;
+  margin-bottom: 6px;
+  font-size: 12px;
+  line-height: 1.9;
+  color: var(--muted);
+  animation: chapterIn 0.65s 0.05s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes chapterIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.network {
+  position: absolute;
+  top: 29%;
+  left: 50%;
+  z-index: 1;
+  width: min(88%, 780px);
+  aspect-ratio: 2 / 1;
+  transform: translateX(-50%);
+}
+
+.bottom {
+  position: absolute;
+  right: 6%;
+  bottom: 32px;
+  left: 6%;
+  z-index: 3;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+.marks {
+  display: flex;
+  gap: 15px;
+}
+
+.mark {
+  width: 48px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(245, 245, 242, 0.22);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 8px;
+  letter-spacing: 0.12em;
+  color: rgba(245, 245, 242, 0.32);
+  transition:
+    color 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.mark[data-active="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.detail {
+  max-width: 340px;
+}
+
+.detailIn {
+  animation: detailIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes detailIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.detail strong {
+  display: block;
+  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.detail p {
+  margin-top: 7px;
+  font-size: 11px;
+  line-height: 1.85;
+  color: rgba(245, 245, 242, 0.5);
+}
+
+.hint {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 8px;
+  line-height: 1.6;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-align: right;
+  color: rgba(245, 245, 242, 0.32);
+}
+
+@media (max-width: 1100px) {
+  .hint {
+    display: none;
+  }
+
+  .detail {
+    max-width: 320px;
+  }
+}
+
+/* Tablet / narrow desktop: stack the heading and give the graph room. */
+@media (max-width: 1000px) {
+  .heading {
+    display: block;
+    margin-top: 28px;
+  }
+
+  .heading p {
+    max-width: 320px;
+    margin-top: 16px;
+    margin-bottom: 0;
+  }
+
+  .network {
+    top: 34%;
+  }
+}
+
+/* Short desktop windows: tighten every band so nothing is cut off. */
+@media (max-height: 760px) {
+  .sticky {
+    padding: 92px 6% 24px;
+  }
+
+  .heading {
+    margin-top: 18px;
+  }
+
+  .heading h2 {
+    font-size: clamp(32px, 4.6vw, 60px);
+  }
+
+  .heading p {
+    max-width: 300px;
+    margin-top: 14px;
+    margin-bottom: 0;
+    font-size: 11px;
+    line-height: 1.8;
+  }
+
+  .network {
+    top: 38%;
+    width: min(74%, 620px);
+  }
+
+  .bottom {
+    bottom: 20px;
+  }
+
+  .mark {
+    width: 45px;
+  }
+
+  .detail p {
+    font-size: 10px;
+  }
+}
+
+/* Very short viewports: drop the intro paragraph, keep the graph + detail. */
+@media (max-height: 660px) {
+  .heading p {
+    display: none;
+  }
+
+  .network {
+    top: 36%;
+    width: min(66%, 560px, calc((100svh - 330px) * 2));
+  }
+}
+
+/* Five chapter marks: tighten the row before it gets crowded. */
+@media (max-width: 900px) {
+  .marks {
+    gap: 12px;
+  }
+
+  .mark {
+    width: 40px;
+  }
+}
+
+/* Phones: the template's stacked bottom row, scaled to the screen. */
+@media (max-width: 640px) {
+  .sticky {
+    padding: 88px 7% 28px;
+  }
+
+  .sectionTop > :last-child {
+    display: none;
+  }
+
+  .heading {
+    display: block;
+    margin-top: 22px;
+  }
+
+  .heading h2 {
+    font-size: clamp(34px, 7.6vw, 52px);
+  }
+
+  .heading p {
+    max-width: 300px;
+    margin-top: 18px;
+    font-size: 11px;
+  }
+
+  .network {
+    top: 40%;
+    width: min(108%, calc((100svh - 300px) * 2));
+  }
+
+  .bottom {
+    right: 7%;
+    bottom: 28px;
+    left: 7%;
+    display: block;
+  }
+
+  .marks {
+    margin-bottom: 18px;
+  }
+
+  .mark {
+    width: 44px;
+    font-size: 7px;
+  }
+
+  .detail {
+    max-width: 100%;
+  }
+
+  .detail p {
+    font-size: 10px;
+  }
+
+  .hint {
+    display: block;
+    margin-top: 12px;
+    font-size: 7px;
+    text-align: left;
+  }
+}
+
+@media (max-width: 420px) {
+  .sticky {
+    padding-top: 80px;
+  }
+
+  .hint {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mark {
+    transition: none;
+  }
+
+  .heading h2,
+  .heading p {
+    animation: none;
+  }
+
+  .detailIn {
+    animation: none;
+  }
+}

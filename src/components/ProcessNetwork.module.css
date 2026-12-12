@@ -1,17 +1,30 @@
-.wrap {
+.root {
   position: relative;
   width: 100%;
+  height: 100%;
 }
 
 .svg {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
   overflow: visible;
 }
 
 .flow {
   animation: flow 7s linear infinite;
+}
+
+.node {
+  transition:
+    r 0.35s ease,
+    fill 0.35s ease,
+    stroke 0.35s ease;
+}
+
+.nodeGroup {
+  transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
 }
 
 .pulse {
@@ -28,6 +41,11 @@
   border-radius: 50%;
   background: transparent;
   cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    left 1s cubic-bezier(0.22, 1, 0.36, 1),
+    top 1s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .target:focus-visible {
@@ -52,7 +70,7 @@
   }
 }
 
-@media (max-width: 767px) {
+@media (max-width: 800px) {
   .target {
     width: 44px;
     height: 44px;
@@ -63,5 +81,17 @@
   .flow,
   .pulse {
     animation: none;
+  }
+
+  .node {
+    transition: none;
+  }
+
+  .nodeGroup {
+    transition: none;
+  }
+
+  .target {
+    transition: none;
   }
 }

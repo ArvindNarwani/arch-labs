@@ -1,89 +1,157 @@
 "use client";
 
-import { useState } from "react";
-import { motion } from "framer-motion";
-import { process } from "@/lib/data";
+import { useEffect, useRef, useState } from "react";
 import ProcessNetwork from "@/components/ProcessNetwork";
+import { process as processSteps } from "@/lib/data";
+import styles from "./Process.module.css";
 
-const ease = [0.22, 1, 0.36, 1] as const;
+const CHAPTERS = [
+  {
+    title: ["Discover.", "Outcome first."],
+    body: "Before anything gets built, we agree on what success looks like — and what we're deliberately leaving out.",
+  },
+  {
+    title: ["Design & plan.", "Clarity before code."],
+    body: "Architecture and experience are decided together, so the plan is buildable before a line of code is written.",
+  },
+  {
+    title: ["Build & execute.", "Progress you can see."],
+    body: "Short cycles, visible progress, and engineering you won't have to untangle later.",
+  },
+  {
+    title: ["Review & QA.", "Tested at every layer."],
+    body: "We test the edges — speed, security, accessibility, and the details that decide whether it feels finished.",
+  },
+  {
+    title: ["Launch & support.", "Built to keep growing."],
+    body: "A calm launch, a clean handover, and support that keeps the product moving after day one.",
+  },
+];
 
 export default function Process() {
-  const [active, setActive] = useState(0);
+  const sectionRef = useRef<HTMLElement>(null);
+  const [chapter, setChapter] = useState(0);
+  const [picked, setPicked] = useState<number | null>(null);
+
+  // Map scroll progress through the tall section onto the five story chapters.
+  useEffect(() => {
+    let frame = 0;
+    // Small dead zone at each chapter boundary so trackpad jitter can't make
+    // the story flicker between two steps while the page settles.
+    const HYSTERESIS = 0.03;
+
+    const update = () => {
+      frame = 0;
+      const section = sectionRef.current;
+      if (!section) return;
+
+      const rect = section.getBoundingClientRect();
+      const span = Math.max(1, rect.height - window.innerHeight);
+      const raw = (-rect.top / span) * CHAPTERS.length;
+      const next = Math.min(
+        CHAPTERS.length - 1,
+        Math.max(0, Math.floor(raw)),
+      );
+
+      setChapter((current) => {
+        if (next === current + 1 && raw < next + HYSTERESIS) return current;
+        if (next === current - 1 && raw > current - HYSTERESIS) return current;
+        return next;
+      });
+    };
+
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+
+    schedule();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
+  }, []);
+
+  // Each chapter follows its own step; inspecting a node holds until the story
+  // moves on, then the detail returns to the current step.
+  useEffect(() => {
+    setPicked(null);
+  }, [chapter]);
+
+  const current = CHAPTERS[chapter] ?? CHAPTERS[0];
+  const selected = picked ?? chapter;
+  const detail = processSteps[selected] ?? processSteps[0];
 
   return (
-    <section id="process" className="section-pad bg-[#07080a]">
-      <div className="container-shell">
-        <div className="mx-auto max-w-[760px] text-center">
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.7, ease }}
-            className="label mb-6 justify-center before:hidden"
-          >
-            <span className="inline-block h-px w-8 bg-[var(--accent)]" />
-            How we work
-            <span className="inline-block h-px w-8 bg-[var(--accent)]" />
-          </motion.p>
-          <motion.h2
-            initial={{ opacity: 0, y: 28 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.8, delay: 0.05, ease }}
-            className="headline text-[clamp(2.2rem,5.5vw,4.5rem)] text-white"
-          >
-            A clear process.
+    <section
+      ref={sectionRef}
+      id="process"
+      className={styles.story}
+      aria-label="How we work"
+    >
+      <div className={styles.sticky}>
+        <div className={styles.sectionTop}>
+          <span className={styles.eyebrow}>03 / How we work</span>
+          <span className={styles.eyebrow}>
+            Step {String(chapter + 1).padStart(2, "0")} /{" "}
+            {String(CHAPTERS.length).padStart(2, "0")}
+          </span>
+        </div>
+
+        <div className={styles.heading}>
+          <h2 key={`title-${chapter}`}>
+            {current.title[0]}
             <br />
-            <span className="text-white/35">No chaos, no surprises.</span>
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.8, delay: 0.1, ease }}
-            className="body-lg mx-auto mt-6 max-w-[600px]"
-          >
-            From first call to launch day — you always know what’s happening, what’s next, and what you’re getting.
-          </motion.p>
+            <span>{current.title[1]}</span>
+          </h2>
+          <p key={`body-${chapter}`}>{current.body}</p>
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.8, delay: 0.05, ease }}
-          className="mx-auto mt-14 max-w-[960px] rounded-2xl border border-white/10 bg-white/[0.015] p-4 sm:p-6"
-        >
-          <ProcessNetwork items={process} active={active} onSelect={setActive} />
-          <p className="mt-1 text-center font-display text-[10px] uppercase tracking-[0.24em] text-white/30">
-            Select a step to explore the process
-          </p>
-        </motion.div>
+        <div className={styles.network}>
+          <ProcessNetwork
+            chapter={chapter}
+            active={chapter}
+            selected={selected}
+            onSelect={setPicked}
+            items={processSteps}
+          />
+        </div>
 
-        <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-5">
-          {process.map((p, i) => (
-            <motion.div
-              key={p.step}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.7, delay: i * 0.08, ease }}
-              onMouseEnter={() => setActive(i)}
-              className={`relative rounded-2xl border p-7 transition-colors duration-300 ${
-                active === i
-                  ? "border-[var(--accent)]/50 bg-[var(--accent)]/[0.06]"
-                  : "border-white/10 bg-white/[0.02]"
-              }`}
-            >
-              <div className="flex items-center justify-between gap-4">
-                <span className="font-display text-3xl font-semibold text-[var(--accent)]/90">{p.step}</span>
-                <span className="h-px flex-1 bg-gradient-to-r from-[var(--accent)]/40 to-transparent" />
-              </div>
-              <h3 className="mt-8 font-display text-xl font-semibold tracking-tight text-white">{p.title}</h3>
-              <p className="mt-3 text-[14px] leading-[1.85] text-[#a8a8ad]">{p.text}</p>
-            </motion.div>
+        <div className={styles.bottom}>
+          <div className={styles.marks} aria-hidden="true">
+            {CHAPTERS.map((_, index) => (
+              <span
+                key={index}
+                className={styles.mark}
+                data-active={index === chapter}
+              >
+                {String(index + 1).padStart(2, "0")}
+              </span>
+            ))}
+          </div>
+
+          <div className={styles.detail} aria-live="polite">
+            <div key={`${detail.step}-${selected}`} className={styles.detailIn}>
+              <strong>
+                {detail.step} / {detail.title}
+              </strong>
+              <p>{detail.text}</p>
+            </div>
+          </div>
+
+          <div className={styles.hint}>Select a node to explore ↗</div>
+        </div>
+
+        <ol className="sr-only">
+          {processSteps.map((step) => (
+            <li key={step.step}>
+              {step.step} {step.title}: {step.text}
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );
