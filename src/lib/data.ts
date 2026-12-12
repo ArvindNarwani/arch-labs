@@ -85,18 +85,20 @@ export const projects = [
       "A production e-commerce store with product management, checkout integration, and a polished shopping experience built on WordPress & WooCommerce.",
     tags: ["WordPress", "WooCommerce", "Elementor"],
     outcome: "Live production store",
+    href: "",
     image:
       "https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=1600&auto=format&fit=crop",
   },
   {
-    name: "Custom Business Platform",
-    category: "Web App / Build",
+    name: "LifeInno.pk",
+    category: "E-Commerce / Build",
     description:
-      "A custom CMS-driven platform with role-based access, RESTful APIs, and third-party integrations — engineered for real business operations.",
-    tags: ["Next.js", "REST API", "MySQL"],
-    outcome: "End-to-end delivery",
+      "A Pakistan-based e-commerce brand for home & kitchen essentials — built with a clean catalog, category structure, and a conversion-focused shopping experience (COD, delivery, WhatsApp support).",
+    tags: ["E-Commerce", "WordPress", "WooCommerce"],
+    outcome: "Live store • Pakistan",
+    href: "https://lifeinno.pk/",
     image:
-      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1600&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?q=80&w=1600&auto=format&fit=crop",
   },
   {
     name: "Performance & SEO Overhaul",
@@ -105,6 +107,7 @@ export const projects = [
       "A full technical audit and optimization pass — faster load times, clean structure, and search-ready pages that actually convert.",
     tags: ["Core Web Vitals", "Technical SEO", "Analytics"],
     outcome: "Speed & visibility lift",
+    href: "",
     image:
       "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1600&auto=format&fit=crop",
   },

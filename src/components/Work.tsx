@@ -91,10 +91,16 @@ export default function Work() {
                     </span>
                   ))}
                 </div>
-                <div className="mt-10 flex items-center gap-2 font-display text-sm text-white/45">
-                  <span className="h-px w-8 bg-[var(--accent)]/60" />
-                  <span>Delivered by Arch Labs</span>
-                  <ArrowUpRight className="h-4 w-4 text-[var(--accent)]" />
+                <div className="mt-10 flex items-center gap-4 font-display text-sm text-white/45">
+                  <span className="flex items-center gap-2">
+                    <span className="h-px w-8 bg-[var(--accent)]/60" />
+                    <span>Delivered by Arch Labs</span>
+                  </span>
+                  {p.href ? (
+                    <a href={p.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-[var(--accent)] hover:underline">
+                      Visit site <ArrowUpRight className="h-4 w-4" />
+                    </a>
+                  ) : null}
                 </div>
               </div>
             </motion.article>
