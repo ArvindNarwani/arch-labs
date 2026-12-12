@@ -104,7 +104,7 @@ export default function Hero() {
             <a href={brand.whatsapp} target="_blank" rel="noopener noreferrer" className="btn-outline">
               Chat on WhatsApp
             </a>
-            <a href="#work" className="inline-flex items-center gap-2 font-display text-sm text-white/60 hover:text-white transition-colors ml-1">
+            <a href="/work" className="inline-flex items-center gap-2 font-display text-sm text-white/60 hover:text-white transition-colors ml-1">
               See our work <ArrowUpRight className="h-4 w-4" />
             </a>
           </motion.div>

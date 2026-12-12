@@ -43,21 +43,12 @@ export const metadata: Metadata = {
     siteName: "Arch Labs",
     locale: "en_US",
     type: "website",
-    images: [
-      {
-        url: "/arch-logo-original.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Arch Labs — Connect. Create. Conquer.",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Arch Labs — Connect. Create. Conquer.",
     description:
       "A specialized software studio building web products, driving organic growth, and powering AI with precise data annotation.",
-    images: ["/arch-logo-original.jpg"],
   },
   robots: { index: true, follow: true },
   icons: { icon: "/arch-logo.jpg", apple: "/arch-logo.jpg" },
@@ -70,7 +61,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${display.variable} ${body.variable}`}>
-      <body className="grain antialiased">{children}</body>
+      <body className="grain antialiased">
+        {children}
+        {process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN ? (
+          <script defer data-domain={process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN} src="https://plausible.io/js/script.js"></script>
+        ) : null}
+      </body>
     </html>
   );
 }
