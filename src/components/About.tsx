@@ -1,9 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Shield, Zap, Sparkles } from "lucide-react";
 import { brand } from "@/lib/data";
+import LogoMotion from "@/components/LogoMotion";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -38,7 +38,7 @@ export default function About() {
             transition={{ duration: 0.9, ease }}
             className="relative"
           >
-            <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-white/10 bg-[#111318]">
+            <div className="relative flex min-h-[440px] items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-[#111318] p-6 sm:p-8 lg:aspect-[4/5] lg:min-h-0">
               <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_30%,rgba(200,240,106,0.18),transparent_70%)]" />
               <div
                 className="absolute inset-0 opacity-[0.12]"
@@ -48,26 +48,11 @@ export default function About() {
                   backgroundSize: "56px 56px",
                 }}
               />
-              <div className="absolute inset-0 flex items-center justify-center p-10">
-                <div className="relative w-full max-w-[360px]">
-                  <div className="absolute -inset-8 rounded-full bg-[var(--accent)]/10 blur-3xl" />
-                  <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-white p-8 shadow-2xl">
-                    <Image
-                      src="/arch-logo-crop.jpg"
-                      alt="Arch Labs logo mark"
-                      width={800}
-                      height={1000}
-                      className="h-auto w-full object-contain"
-                      priority={false}
-                    />
-                  </div>
+              <div className="relative w-full max-w-[420px]">
+                <div className="absolute -inset-8 rounded-full bg-[var(--accent)]/10 blur-3xl" />
+                <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-white shadow-2xl">
+                  <LogoMotion />
                 </div>
-              </div>
-              {/* floating tag */}
-              <div className="absolute bottom-6 left-6 right-6 glass rounded-xl p-5">
-                <p className="font-display text-[10px] tracking-[0.25em] text-[var(--accent)] uppercase">The studio</p>
-                <p className="mt-2 font-display text-lg font-semibold text-white">Arch Labs</p>
-                <p className="mt-1 text-sm text-white/60">Connect. Create. Conquer.</p>
               </div>
             </div>
             {/* accent frame */}
