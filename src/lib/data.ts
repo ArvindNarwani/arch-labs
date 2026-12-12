@@ -6,13 +6,7 @@ export const brand = {
   email: "arvindnarwani.pk@gmail.com",
   phone: "+92 330 6725758",
   whatsapp: "https://wa.me/923306725758?text=" + encodeURIComponent("Hi Arch Labs, I\u2019d like to discuss a project."),
-  booking:
-    "mailto:arvindnarwani.pk@gmail.com?subject=" +
-    encodeURIComponent("Book a call with Arch Labs") +
-    "&body=" +
-    encodeURIComponent(
-      "Hi Arvind,\n\nI\u2019d like to book a call to discuss a project.\n\nName:\nCompany:\nProject / goal:\nPreferred time (and timezone):\n"
-    ),
+  booking: "https://cal.com/arvind-narwani-dkh9xq/30min",
   location: "Karachi, Pakistan • Working worldwide",
   domain: "arch-labs.studio",
   formspreeEndpoint: "https://formspree.io/f/xzegekpl",

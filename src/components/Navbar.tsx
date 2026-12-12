@@ -57,7 +57,7 @@ export default function Navbar() {
         </nav>
 
         <div className="hidden lg:flex items-center gap-5">
-          <a href={brand.booking} className="font-display text-[12px] tracking-wide text-white/45 hover:text-white transition-colors">
+          <a href={brand.booking} target="_blank" rel="noopener noreferrer" className="font-display text-[12px] tracking-wide text-white/45 hover:text-white transition-colors">
             Book a call
           </a>
           <a href="/#contact" className="btn-primary !px-6 !py-3 !text-[13px]">

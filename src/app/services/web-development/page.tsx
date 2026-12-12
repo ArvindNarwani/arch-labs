@@ -80,7 +80,7 @@ export default function Page() {
             </div>
             <div className="flex flex-wrap gap-3">
               <Link href="/#contact" className="btn-primary">Get a quote <ArrowUpRight className="h-4 w-4" /></Link>
-              <a href={brand.booking} className="btn-outline">Book a call</a>
+              <a href={brand.booking} target="_blank" rel="noopener noreferrer" className="btn-outline">Book a call</a>
             </div>
           </div>
 

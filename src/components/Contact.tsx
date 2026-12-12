@@ -96,7 +96,7 @@ export default function Contact() {
               <a href={brand.whatsapp} target="_blank" rel="noopener noreferrer" className="btn-primary !px-6 !py-3 !text-[13px]">
                 <MessageCircle className="h-4 w-4" /> Chat on WhatsApp
               </a>
-              <a href={brand.booking} className="btn-outline !px-6 !py-3 !text-[13px]">
+              <a href={brand.booking} target="_blank" rel="noopener noreferrer" className="btn-outline !px-6 !py-3 !text-[13px]">
                 <Calendar className="h-4 w-4" /> Book a call
               </a>
             </div>
@@ -231,7 +231,7 @@ export default function Contact() {
               <a href={brand.whatsapp} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.02] px-4 py-3 font-display text-[13px] text-white/80 transition-all hover:border-[var(--accent)]/30 hover:text-[var(--accent)]">
                 <MessageCircle className="h-4 w-4" /> WhatsApp (fastest)
               </a>
-              <a href={brand.booking} className="flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.02] px-4 py-3 font-display text-[13px] text-white/80 transition-all hover:border-[var(--accent)]/30 hover:text-[var(--accent)]">
+              <a href={brand.booking} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.02] px-4 py-3 font-display text-[13px] text-white/80 transition-all hover:border-[var(--accent)]/30 hover:text-[var(--accent)]">
                 <Calendar className="h-4 w-4" /> Book a call
               </a>
             </div>

@@ -27,7 +27,7 @@ export default function Footer() {
             </a>
             <div className="flex flex-wrap gap-3">
               <a href={brand.whatsapp} target="_blank" rel="noopener noreferrer" className="btn-outline !px-5 !py-3 !text-[12px]">WhatsApp</a>
-              <a href={brand.booking} className="btn-outline !px-5 !py-3 !text-[12px]">Book a call</a>
+              <a href={brand.booking} target="_blank" rel="noopener noreferrer" className="btn-outline !px-5 !py-3 !text-[12px]">Book a call</a>
             </div>
           </div>
         </div>
