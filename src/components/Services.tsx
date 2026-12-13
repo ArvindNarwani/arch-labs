@@ -3,13 +3,12 @@
 import { motion } from "framer-motion";
 import { ArrowUpRight, Code2, LineChart, BrainCircuit } from "lucide-react";
 import Link from "next/link";
-import { services } from "@/lib/data";
+import type { CmsService } from "@/lib/cms";
 
 const icons = [Code2, LineChart, BrainCircuit];
-const slugs = ["web-development", "seo", "data-annotation"];
 const ease = [0.22, 1, 0.36, 1] as const;
 
-export default function Services() {
+export default function Services({ items }: { items: CmsService[] }) {
   return (
     <section id="services" className="section-pad relative bg-[#07080a]">
       <div className="container-shell">
@@ -49,8 +48,8 @@ export default function Services() {
         </div>
 
         <div className="mt-16 grid gap-5 lg:grid-cols-3">
-          {services.map((s, i) => {
-            const Icon = icons[i];
+          {items.map((s, i) => {
+            const Icon = icons[i % icons.length];
             return (
               <motion.div
                 key={s.id}
@@ -59,14 +58,14 @@ export default function Services() {
                 viewport={{ once: true, margin: "-60px" }}
                 transition={{ duration: 0.75, delay: i * 0.12, ease }}
               >
-              <Link href={`/services/${slugs[i]}`} className="group relative block h-full overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-b from-white/[0.05] to-white/[0.015] p-8 sm:p-9 transition-all duration-500 hover:border-[var(--accent)]/30 hover:-translate-y-1">
+              <Link href={`/services/${s.slug}`} className="group relative block h-full overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-b from-white/[0.05] to-white/[0.015] p-8 sm:p-9 transition-all duration-500 hover:border-[var(--accent)]/30 hover:-translate-y-1">
                 <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-[var(--accent)]/0 blur-3xl transition-all duration-500 group-hover:bg-[var(--accent)]/10" />
 
                 <div className="flex items-start justify-between gap-4">
                   <div className="flex h-14 w-14 items-center justify-center rounded-xl border border-[var(--accent)]/20 bg-[var(--accent)]/[0.07] text-[var(--accent)]">
                     <Icon className="h-6 w-6" />
                   </div>
-                  <span className="font-display text-[12px] tracking-[0.2em] text-white/25">{s.number}</span>
+                  <span className="font-display text-[12px] tracking-[0.2em] text-white/25">{String(i + 1).padStart(2, "0")}</span>
                 </div>
 
                 <p className="mt-10 font-display text-[11px] font-semibold tracking-[0.28em] text-[var(--accent)] uppercase">
@@ -76,11 +75,11 @@ export default function Services() {
                   {s.title}
                 </h3>
                 <p className="mt-4 text-[15px] leading-[1.85] text-[#a8a8ad]">
-                  {s.description}
+                  {s.summary}
                 </p>
 
                 <ul className="mt-8 space-y-3">
-                  {s.points.map((p) => (
+                  {s.deliverables.map((p) => (
                     <li key={p} className="flex items-start gap-3 text-[14px] text-white/75">
                       <span className="mt-[9px] h-1 w-1 shrink-0 rounded-full bg-[var(--accent)]" />
                       <span className="leading-[1.7]">{p}</span>

@@ -3,6 +3,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Contact from "@/components/Contact";
 import JsonLd from "@/components/JsonLd";
+import { getFaqs } from "@/lib/cms";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -31,13 +32,14 @@ const contactSchema = {
   },
 };
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const faqs = await getFaqs();
   return (
     <main className="min-h-screen bg-[#07080a]">
       <JsonLd data={contactSchema} />
       <Navbar />
       <div className="pt-16 sm:pt-20">
-        <Contact />
+        <Contact faqs={faqs} />
       </div>
       <Footer />
     </main>

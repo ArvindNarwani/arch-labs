@@ -3,14 +3,14 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Mail, MapPin, Send, MessageCircle, CheckCircle2, AlertCircle } from "lucide-react";
-import { brand, faqs } from "@/lib/data";
+import { brand } from "@/lib/data";
 import { trackEvent } from "@/lib/analytics";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
 type FormState = { name: string; email: string; service: string; budget: string; message: string };
 
-export default function Contact() {
+export default function Contact({ faqs }: { faqs: { q: string; a: string }[] }) {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [error, setError] = useState<string>("");
   const [form, setForm] = useState<FormState>({ name: "", email: "", service: "Web Development", budget: "", message: "" });

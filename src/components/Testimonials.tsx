@@ -2,11 +2,12 @@
 
 import { motion } from "framer-motion";
 import { Quote } from "lucide-react";
-import { testimonials } from "@/lib/data";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
-export default function Testimonials() {
+type Item = { quote: string; name: string; role: string };
+
+export default function Testimonials({ items }: { items: Item[] }) {
   return (
     <section className="section-pad bg-[#07080a]">
       <div className="container-shell">
@@ -45,7 +46,7 @@ export default function Testimonials() {
         </div>
 
         <div className="mt-14 grid gap-5 md:grid-cols-3">
-          {testimonials.map((t, i) => (
+          {items.map((t, i) => (
             <motion.blockquote
               key={t.name + i}
               initial={{ opacity: 0, y: 30 }}

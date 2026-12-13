@@ -48,6 +48,7 @@ for (let i = 0; i < services.length; i++) {
       status: "published",
       excerpt: service.description,
       body: { text: service.description },
+      sort_order: i,
       published_at: new Date().toISOString(),
     })
     .select("id")
@@ -69,7 +70,9 @@ for (let i = 0; i < services.length; i++) {
 }
 
 // 2. Solution packages
+let solutionIndex = 0;
 for (const solution of solutions) {
+  const order = solutionIndex++;
   const existing = await findItem("solution", solution.slug);
   if (existing) {
     console.log(`skip   solution ${solution.slug} (exists)`);
@@ -93,6 +96,7 @@ for (const solution of solutions) {
       status: "published",
       excerpt: solution.description,
       body: { idealFor: solution.idealFor, faqs: solution.faqs },
+      sort_order: order,
       published_at: new Date().toISOString(),
     })
     .select("id")

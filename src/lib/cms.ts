@@ -1,7 +1,9 @@
 import { cache } from "react";
 import {
   blogPosts as fallbackPosts,
+  faqs as fallbackFaqs,
   solutions as fallbackSolutions,
+  testimonials as fallbackTestimonials,
   type BlogPost,
   type Solution,
 } from "@/lib/data";
@@ -210,5 +212,82 @@ export const getSolutions = cache(async (): Promise<Solution[]> => {
     });
   } catch {
     return fallbackSolutions;
+  }
+});
+
+export type CmsTestimonial = { quote: string; name: string; role: string };
+
+type TestimonialRow = {
+  title: string;
+  testimonials:
+    | { quote: string | null; person_name: string | null; person_role: string | null }
+    | { quote: string | null; person_name: string | null; person_role: string | null }[]
+    | null;
+};
+
+export const getTestimonials = cache(async (): Promise<CmsTestimonial[]> => {
+  const supabase = createPublicClient();
+  if (!supabase) return fallbackTestimonials;
+
+  try {
+    const { data, error } = await supabase
+      .from("content_items")
+      .select("title,testimonials(quote,person_name,person_role)")
+      .eq("type", "testimonial")
+      .eq("status", "published")
+      .order("sort_order", { ascending: true });
+
+    if (error || !data) return fallbackTestimonials;
+
+    return (data as unknown as TestimonialRow[])
+      .map((row) => {
+        const meta = Array.isArray(row.testimonials) ? row.testimonials[0] : row.testimonials;
+        return {
+          quote: meta?.quote ?? "",
+          name: meta?.person_name ?? row.title,
+          role: meta?.person_role ?? "",
+        };
+      })
+      .filter((item) => item.quote);
+  } catch {
+    return fallbackTestimonials;
+  }
+});
+
+export type CmsFaq = { q: string; a: string };
+
+type FaqRow = {
+  title: string;
+  faqs:
+    | { question: string | null; answer: string | null }
+    | { question: string | null; answer: string | null }[]
+    | null;
+};
+
+export const getFaqs = cache(async (): Promise<CmsFaq[]> => {
+  const supabase = createPublicClient();
+  if (!supabase) return fallbackFaqs;
+
+  try {
+    const { data, error } = await supabase
+      .from("content_items")
+      .select("title,faqs(question,answer)")
+      .eq("type", "faq")
+      .eq("status", "published")
+      .order("sort_order", { ascending: true });
+
+    if (error || !data) return fallbackFaqs;
+
+    return (data as unknown as FaqRow[])
+      .map((row) => {
+        const meta = Array.isArray(row.faqs) ? row.faqs[0] : row.faqs;
+        return {
+          q: meta?.question ?? row.title,
+          a: meta?.answer ?? "",
+        };
+      })
+      .filter((item) => item.a);
+  } catch {
+    return fallbackFaqs;
   }
 });
