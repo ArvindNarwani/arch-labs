@@ -3,6 +3,7 @@ export default function Robots() {
     rules: {
       userAgent: "*",
       allow: "/",
+      disallow: ["/api/", "/portal", "/staging"],
     },
     sitemap: "https://arch-labs.studio/sitemap.xml",
   };

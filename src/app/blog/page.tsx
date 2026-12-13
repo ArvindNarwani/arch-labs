@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   title: "Blog",
   description:
     "Notes from Arch Labs on building web products, SEO, performance, and data annotation for AI teams.",
-  alternates: { canonical: "/blog" },
+  alternates: { canonical: "/blog", types: { "application/rss+xml": "/rss.xml" } },
 };
 
 const schema = {

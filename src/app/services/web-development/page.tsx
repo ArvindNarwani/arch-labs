@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight, CheckCircle2 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import RelatedSolutions from "@/components/RelatedSolutions";
 import { brand } from "@/lib/data";
 
 export const metadata: Metadata = {
@@ -22,7 +23,7 @@ export default function Page() {
           <h1 className="headline max-w-[980px] text-[clamp(2.2rem,5.8vw,4.8rem)] text-white">Web products that are fast, polished, and built to last.</h1>
           <p className="body-lg mt-6 max-w-[720px]">From company websites to custom web apps and portals, we engineer products that load fast, feel premium, and scale with your business.</p>
           <div className="mt-10 flex flex-wrap gap-4">
-            <Link href="/#contact" className="btn-primary">Start a project <ArrowUpRight className="h-4 w-4" /></Link>
+            <Link href="/get-a-quote?service=Web%20Development" className="btn-primary">Start a project <ArrowUpRight className="h-4 w-4" /></Link>
             <a href={brand.whatsapp} target="_blank" rel="noopener noreferrer" className="btn-outline">Chat on WhatsApp</a>
           </div>
 
@@ -73,13 +74,15 @@ export default function Page() {
             </div>
           </div>
 
+          <RelatedSolutions service="build" />
+
           <div className="mt-16 rounded-2xl border border-[var(--accent)]/20 bg-[var(--accent)]/[0.04] p-8 sm:p-10 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <h3 className="font-display text-2xl font-semibold text-white">Ready to build?</h3>
               <p className="mt-2 text-[15px] text-[#b8b8bd]">Tell us about your project. We’ll reply within 24 hours with a clear next step.</p>
             </div>
             <div className="flex flex-wrap gap-3">
-              <Link href="/#contact" className="btn-primary">Get a quote <ArrowUpRight className="h-4 w-4" /></Link>
+              <Link href="/get-a-quote?service=Web%20Development" className="btn-primary">Get a quote <ArrowUpRight className="h-4 w-4" /></Link>
               <a href={brand.booking} target="_blank" rel="noopener noreferrer" className="btn-outline">Book a call</a>
             </div>
           </div>
