@@ -6,6 +6,11 @@ const nextConfig = {
     ],
   },
   transpilePackages: ["three"],
+  experimental: {
+    serverActions: {
+      bodySizeLimit: "10mb",
+    },
+  },
   async headers() {
     return [
       {
