@@ -21,7 +21,7 @@ const reveal = {
   show: (i: number) => ({
     opacity: 1,
     y: 0,
-    transition: { duration: 0.9, delay: 0.25 + i * 0.12, ease },
+    transition: { duration: 0.5, delay: 0.05 + i * 0.06, ease },
   }),
 };
 
@@ -126,7 +126,7 @@ export default function Hero() {
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 1, delay: 1.1 }}
+          transition={{ duration: 0.6, delay: 0.45 }}
           className="grid grid-cols-2 gap-px border-t border-white/10 pt-8 sm:grid-cols-4"
         >
           {stats.map((s) => (

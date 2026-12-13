@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Manrope, Space_Grotesk } from "next/font/google";
 import JsonLd from "@/components/JsonLd";
 import ConsentBanner from "@/components/ConsentBanner";
+import SmoothScroll from "@/components/SmoothScroll";
 import { brand } from "@/lib/data";
 import "./globals.css";
 
@@ -116,6 +117,7 @@ export default function RootLayout({
     <html lang="en" className={`${display.variable} ${body.variable}`}>
       <body className="grain antialiased">
         <JsonLd data={siteSchema} />
+        <SmoothScroll />
         {children}
         <ConsentBanner />
         {process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN ? (

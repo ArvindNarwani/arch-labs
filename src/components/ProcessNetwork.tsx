@@ -17,16 +17,17 @@ type Props = {
 type Point = [number, number];
 type Edge = [number, number];
 
-// One layout per process step: the graph opens up while the work is scoped,
-// runs on parallel tracks through design and build, tightens for review, and
-// lands in a single line at launch.
+// One layout per process step. The story starts as a single straight line,
+// opens into the network while the work is scoped and designed, runs on
+// parallel tracks through the build, tightens for review, and lands back in a
+// single line at launch.
 const LAYOUTS: Point[][] = [
   [
-    [90, 220],
-    [290, 80],
-    [290, 360],
-    [510, 220],
-    [720, 220],
+    [85, 220],
+    [265, 220],
+    [445, 220],
+    [625, 220],
+    [790, 220],
   ],
   [
     [85, 220],
