@@ -4,7 +4,6 @@ import { ArrowUpRight, CheckCircle2 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import RelatedSolutions from "@/components/RelatedSolutions";
-import { brand } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "SEO & Performance",
@@ -24,7 +23,6 @@ export default function Page() {
           <p className="body-lg mt-6 max-w-[720px]">We fix what’s slow, strengthen what’s weak, and structure your site so search engines and real customers can understand it.</p>
           <div className="mt-10 flex flex-wrap gap-4">
             <Link href="/get-a-quote?service=SEO%20%26%20Performance" className="btn-primary">Start a project <ArrowUpRight className="h-4 w-4" /></Link>
-            <a href={brand.whatsapp} target="_blank" rel="noopener noreferrer" className="btn-outline">Chat on WhatsApp</a>
           </div>
 
           <div className="mt-16 grid gap-6 lg:grid-cols-2">
@@ -83,7 +81,6 @@ export default function Page() {
             </div>
             <div className="flex flex-wrap gap-3">
               <Link href="/get-a-quote?service=SEO%20%26%20Performance" className="btn-primary">Get a quote <ArrowUpRight className="h-4 w-4" /></Link>
-              <a href={brand.booking} target="_blank" rel="noopener noreferrer" className="btn-outline">Book a call</a>
             </div>
           </div>
 

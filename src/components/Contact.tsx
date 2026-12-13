@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Mail, MapPin, Github, Linkedin, Twitter, Send, MessageCircle, Calendar, CheckCircle2, AlertCircle } from "lucide-react";
+import { Mail, MapPin, Send, MessageCircle, CheckCircle2, AlertCircle } from "lucide-react";
 import { brand, faqs } from "@/lib/data";
 import { trackEvent } from "@/lib/analytics";
 
@@ -87,15 +87,6 @@ export default function Contact() {
               within 24 hours with a clear next step.
             </motion.p>
 
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a href={brand.whatsapp} target="_blank" rel="noopener noreferrer" className="btn-primary !px-6 !py-3 !text-[13px]">
-                <MessageCircle className="h-4 w-4" /> Chat on WhatsApp
-              </a>
-              <a href={brand.booking} target="_blank" rel="noopener noreferrer" className="btn-outline !px-6 !py-3 !text-[13px]">
-                <Calendar className="h-4 w-4" /> Book a call
-              </a>
-            </div>
-
             <div className="mt-10 space-y-5">
               <a href={`mailto:${brand.email}`} className="group flex items-center gap-4 text-white/80 hover:text-white transition-colors">
                 <span className="flex h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] text-[var(--accent)]">
@@ -124,18 +115,6 @@ export default function Contact() {
                   <span className="mt-1 block text-[15px]">{brand.location}</span>
                 </span>
               </div>
-            </div>
-
-            <div className="mt-10 flex items-center gap-3">
-              <a href={brand.socials.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 text-white/60 transition-all hover:border-[var(--accent)]/40 hover:text-[var(--accent)] hover:-translate-y-0.5">
-                <Github className="h-4 w-4" />
-              </a>
-              <a href={brand.socials.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 text-white/60 transition-all hover:border-[var(--accent)]/40 hover:text-[var(--accent)] hover:-translate-y-0.5">
-                <Linkedin className="h-4 w-4" />
-              </a>
-              <a href={brand.socials.twitter} target="_blank" rel="noopener noreferrer" aria-label="Twitter" className="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 text-white/60 transition-all hover:border-[var(--accent)]/40 hover:text-[var(--accent)] hover:-translate-y-0.5">
-                <Twitter className="h-4 w-4" />
-              </a>
             </div>
 
             <div className="mt-14 space-y-4">
@@ -221,15 +200,6 @@ export default function Contact() {
                 </button>
               </div>
             </form>
-
-            <div className="mt-6 grid gap-3 sm:grid-cols-2">
-              <a href={brand.whatsapp} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.02] px-4 py-3 font-display text-[13px] text-white/80 transition-all hover:border-[var(--accent)]/30 hover:text-[var(--accent)]">
-                <MessageCircle className="h-4 w-4" /> WhatsApp (fastest)
-              </a>
-              <a href={brand.booking} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.02] px-4 py-3 font-display text-[13px] text-white/80 transition-all hover:border-[var(--accent)]/30 hover:text-[var(--accent)]">
-                <Calendar className="h-4 w-4" /> Book a call
-              </a>
-            </div>
 
             <div className="mt-6 flex items-center gap-3 rounded-xl border border-[var(--accent)]/15 bg-[var(--accent)]/[0.04] px-5 py-4">
               <span className="inline-block h-2 w-2 rounded-full bg-[var(--accent)] animate-pulse" />

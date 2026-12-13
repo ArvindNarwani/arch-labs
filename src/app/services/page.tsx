@@ -59,7 +59,7 @@ export default function ServicesPage() {
               <h3 className="font-display text-2xl font-semibold text-white">Not sure what you need?</h3>
               <p className="mt-2 text-[15px] text-[#b8b8bd]">Tell us your goal — we’ll recommend the right path within 24 hours.</p>
             </div>
-            <Link href="/#contact" className="btn-primary self-start">Start a project <ArrowUpRight className="h-4 w-4" /></Link>
+            <Link href="/get-a-quote" className="btn-primary self-start">Start a project <ArrowUpRight className="h-4 w-4" /></Link>
           </div>
         </div>
       </section>

@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
-import { AlertCircle, CheckCircle2, Send } from "lucide-react";
+import { AlertCircle, ArrowUpRight, CheckCircle2, Send } from "lucide-react";
 import {
   BUDGET_OPTIONS,
   PROJECT_TYPE_OPTIONS,
@@ -144,16 +145,14 @@ export default function InquiryForm({ defaultService }: { defaultService?: strin
         </h2>
         <p className="mt-3 max-w-[460px] text-[15px] leading-[1.8] text-[#b8b8bd]">
           Thanks{form.name ? `, ${form.name.split(" ")[0]}` : ""}. We&apos;ll reply
-          within 24 hours with a clear next step. Need it faster? WhatsApp us.
+          within 24 hours with a clear next step.
         </p>
-        <div className="mt-6 flex flex-wrap gap-3">
-          <a href={brand.whatsapp} target="_blank" rel="noopener noreferrer" className="btn-primary">
-            WhatsApp us
-          </a>
-          <a href={brand.booking} target="_blank" rel="noopener noreferrer" className="btn-outline">
-            Book a call
-          </a>
-        </div>
+        <Link
+          href="/process"
+          className="mt-6 inline-flex items-center gap-2 font-display text-sm text-[var(--accent)] transition-all hover:gap-3"
+        >
+          See what happens next <ArrowUpRight className="h-4 w-4" />
+        </Link>
       </motion.div>
     );
   }

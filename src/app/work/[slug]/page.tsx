@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { ArrowUpRight, CheckCircle2 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { projects, brand } from "@/lib/data";
+import { projects } from "@/lib/data";
 
 type Props = { params: { slug: string } };
 
@@ -43,7 +43,7 @@ export default function CaseStudy({ params }: Props) {
           <p className="body-lg mt-6 max-w-[760px]">{p.description}</p>
           <div className="mt-8 flex flex-wrap items-center gap-4">
             {p.href ? <a href={p.href} target="_blank" rel="noopener noreferrer" className="btn-primary">Visit live site <ArrowUpRight className="h-4 w-4" /></a> : null}
-            <Link href="/#contact" className="btn-outline">Build something like this</Link>
+            <Link href="/get-a-quote" className={p.href ? "btn-outline" : "btn-primary"}>Start a project <ArrowUpRight className="h-4 w-4" /></Link>
           </div>
 
           <div className="mt-12 overflow-hidden rounded-2xl border border-white/10">
@@ -97,8 +97,7 @@ export default function CaseStudy({ params }: Props) {
               <p className="mt-2 text-[15px] text-[#b8b8bd]">Tell us what you’re building. We’ll reply within 24 hours.</p>
             </div>
             <div className="flex flex-wrap gap-3">
-              <a href={brand.whatsapp} target="_blank" rel="noopener noreferrer" className="btn-primary">Chat on WhatsApp <ArrowUpRight className="h-4 w-4" /></a>
-              <a href={brand.booking} target="_blank" rel="noopener noreferrer" className="btn-outline">Book a call</a>
+              <Link href="/get-a-quote" className="btn-primary">Get a quote <ArrowUpRight className="h-4 w-4" /></Link>
             </div>
           </div>
 

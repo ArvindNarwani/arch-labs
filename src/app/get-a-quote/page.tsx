@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight, Calendar, CheckCircle2, Mail, MessageCircle } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, Mail, MessageCircle } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
@@ -97,9 +97,6 @@ export default function GetAQuotePage({
                   </a>
                   <a href={`mailto:${brand.email}`} className="flex items-center gap-3 text-[14px] text-white/75 transition-colors hover:text-[var(--accent)]">
                     <Mail className="h-4 w-4 text-[var(--accent)]" /> {brand.email}
-                  </a>
-                  <a href={brand.booking} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-[14px] text-white/75 transition-colors hover:text-[var(--accent)]">
-                    <Calendar className="h-4 w-4 text-[var(--accent)]" /> Book a 30-min call
                   </a>
                 </div>
               </div>

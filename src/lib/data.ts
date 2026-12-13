@@ -18,6 +18,7 @@ export const brand = {
 };
 
 export const nav = [
+  { label: "Home", href: "/" },
   { label: "Services", href: "/services" },
   { label: "Solutions", href: "/solutions" },
   { label: "Work", href: "/work" },
@@ -106,28 +107,29 @@ export const projects = [
     ],
   },
   {
-    slug: "style-by-sajda",
-    name: "Style By Sajda",
-    category: "E-Commerce / Build",
+    slug: "ai-data-annotation",
+    name: "AI Data Annotation",
+    category: "Data Annotation / Train",
     description:
-      "A production e-commerce store with product management, checkout integration, and a polished shopping experience built on WordPress & WooCommerce.",
-    tags: ["WordPress", "WooCommerce", "Elementor"],
-    outcome: "Live production store",
+      "Structured image and text annotation for an AI team \u2014 clear guidelines, multi-pass QA, and secure handling from pilot to delivery.",
+    tags: ["Image Annotation", "Text Annotation", "Multi-pass QA", "NDA-ready"],
+    outcome: "Pilot to production",
     href: "",
     image:
-      "https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=1600&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1677442136019-21780ecad995?q=80&w=1600&auto=format&fit=crop",
     challenge:
-      "The brand needed a professional online store that looked credible, made products easy to browse, and handled real customer orders smoothly.",
+      "The client needed consistent labeled data for model training, but early labels were inconsistent and edge cases were undefined. The data was sensitive and had to stay in a controlled workspace.",
     solution: [
-      "Built a WordPress/WooCommerce store with a polished, mobile-friendly shopping experience.",
-      "Structured products and categories for simple browsing and management.",
-      "Configured checkout and core store flows so orders could be handled reliably.",
-      "Delivered a handover-ready setup the owner could manage day to day.",
+      "Wrote annotation guidelines with the client: label definitions, edge cases, and examples of correct and incorrect work.",
+      "Ran a small pilot batch and measured agreement before scaling, so disagreements surfaced while they were cheap to fix.",
+      "Used multi-pass QA: annotators label, a second pass reviews, and disagreements go to a reviewer with a written resolution.",
+      "Kept data in private project storage with restricted access, an NDA, and deletion on request at the end.",
+      "Delivered structured datasets with an accuracy summary and an error breakdown by label and edge case.",
     ],
     results: [
-      "Live production store ready for real customer orders.",
-      "Professional brand presence with a smooth shopping flow.",
-      "Easy product management through WooCommerce.",
+      "A repeatable guideline and QA process the client can keep using.",
+      "Measured agreement before scaling, not after.",
+      "Confidential handling from pilot through delivery.",
     ],
   },
   {

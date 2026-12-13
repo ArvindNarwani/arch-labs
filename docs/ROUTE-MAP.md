@@ -55,6 +55,7 @@
 |---|---|---|---|
 | `/case-studies` | `/work` | 301 | If the PRD URL is ever published or linked |
 | `/case-studies/[slug]` | `/work/[slug]` | 301 | Same |
+| `/work/style-by-sajda` | `/work` | 301 | Project removed at the owner's request (existing e-commerce store) |
 | `/privacy-policy` | `/privacy` | 301 | PRD naming alias |
 | `/privacy-policy/` | `/privacy` | 301 | Trailing slash |
 | `/#process` | `/process` | Link, not redirect | Keep home story; add page link |

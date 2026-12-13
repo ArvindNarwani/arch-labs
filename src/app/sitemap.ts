@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { blogPosts, solutions } from "@/lib/data";
+import { blogPosts, projects, solutions } from "@/lib/data";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = "https://arch-labs.studio";
@@ -7,9 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
     "",
     "/work",
-    "/work/lifeinno",
-    "/work/style-by-sajda",
-    "/work/performance-seo-overhaul",
+    ...projects.map((p) => `/work/${p.slug}`),
     "/solutions",
     ...solutions.map((s) => `/solutions/${s.slug}`),
     "/blog",

@@ -5,8 +5,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import { brand, process as steps } from "@/lib/data";
-
+import { process as steps } from "@/lib/data";
 export const metadata: Metadata = {
   title: "Process",
   description:
@@ -61,7 +60,7 @@ export default function ProcessPage() {
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-4">
-            <Link href="/#contact" className="btn-primary">
+            <Link href="/get-a-quote" className="btn-primary">
               Start a project <ArrowUpRight className="h-4 w-4" />
             </Link>
             <Link
@@ -173,17 +172,9 @@ export default function ProcessPage() {
               </p>
             </div>
             <div className="flex flex-wrap gap-3">
-              <Link href="/#contact" className="btn-primary">
+              <Link href="/get-a-quote" className="btn-primary">
                 Start a project <ArrowUpRight className="h-4 w-4" />
               </Link>
-              <a
-                href={brand.booking}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-outline"
-              >
-                Book a call
-              </a>
             </div>
           </div>
         </div>

@@ -98,11 +98,8 @@ export default function Hero() {
             animate="show"
             className="mt-10 flex flex-wrap items-center gap-4"
           >
-            <a href="#contact" className="btn-primary">
+            <a href="/get-a-quote" className="btn-primary">
               Start a project <ArrowUpRight className="h-4 w-4" />
-            </a>
-            <a href={brand.whatsapp} target="_blank" rel="noopener noreferrer" className="btn-outline">
-              Chat on WhatsApp
             </a>
             <a href="/work" className="inline-flex items-center gap-2 font-display text-sm text-white/60 hover:text-white transition-colors ml-1">
               See our work <ArrowUpRight className="h-4 w-4" />
