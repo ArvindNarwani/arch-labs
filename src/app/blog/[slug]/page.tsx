@@ -7,6 +7,7 @@ import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { blogPosts, brand } from "@/lib/data";
+import { categorySlug } from "@/lib/blog";
 
 type Props = { params: { slug: string } };
 
@@ -77,7 +78,14 @@ export default function BlogPostPage({ params }: Props) {
       <section className="pt-32 pb-20 sm:pt-40">
         <div className="container-shell max-w-[900px]">
           <Breadcrumbs
-            items={[{ label: "Blog", href: "/blog" }, { label: post.title }]}
+            items={[
+              { label: "Blog", href: "/blog" },
+              {
+                label: post.category,
+                href: `/blog/category/${categorySlug(post.category)}`,
+              },
+              { label: post.title },
+            ]}
           />
           <div className="flex flex-wrap items-center gap-3 font-display text-[10px] uppercase tracking-[0.2em] text-white/40">
             {post.tags.map((tag) => (

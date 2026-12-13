@@ -544,6 +544,7 @@ export type BlogPost = {
   excerpt: string;
   date: string;
   readingTime: string;
+  category: string;
   tags: string[];
   sections: { title?: string; body?: string[]; bullets?: string[] }[];
 };
@@ -556,6 +557,7 @@ export const blogPosts: BlogPost[] = [
       "A clear process is not bureaucracy. It is how scope stays honest and quality survives the deadline.",
     date: "2026-12-12",
     readingTime: "4 min",
+    category: "Process",
     tags: ["Process", "Delivery"],
     sections: [
       {
@@ -590,6 +592,7 @@ export const blogPosts: BlogPost[] = [
       "LCP, INP, and CLS measure what users feel: does it load, does it respond, and does it stay still?",
     date: "2026-12-10",
     readingTime: "5 min",
+    category: "SEO",
     tags: ["SEO", "Performance"],
     sections: [
       {
@@ -633,6 +636,7 @@ export const blogPosts: BlogPost[] = [
       "Accuracy claims are cheap. Ask for the QA process, the error analysis, and the security model.",
     date: "2026-12-08",
     readingTime: "5 min",
+    category: "Data Annotation",
     tags: ["Data Annotation", "AI"],
     sections: [
       {

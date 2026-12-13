@@ -4,6 +4,7 @@ import { ArrowUpRight, CheckCircle2 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import RelatedSolutions from "@/components/RelatedSolutions";
+import ServiceFaq from "@/components/ServiceFaq";
 
 export const metadata: Metadata = {
   title: "Data Annotation for AI",
@@ -73,6 +74,23 @@ export default function Page() {
           </div>
 
           <RelatedSolutions service="train" />
+
+          <ServiceFaq
+            items={[
+              {
+                q: "What data types do you handle?",
+                a: "Image, text, and document annotation today. Video and audio are scoped case by case.",
+              },
+              {
+                q: "How is quality measured?",
+                a: "Multi-pass QA against an agreed sample, with an error breakdown by label and edge case.",
+              },
+              {
+                q: "How is our data protected?",
+                a: "NDA, private storage with restricted access, and deletion on request. See the Security page for details.",
+              },
+            ]}
+          />
 
           <div className="mt-16 rounded-2xl border border-[var(--accent)]/20 bg-[var(--accent)]/[0.04] p-8 sm:p-10 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
             <div>

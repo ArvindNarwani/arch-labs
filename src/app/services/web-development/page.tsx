@@ -4,6 +4,7 @@ import { ArrowUpRight, CheckCircle2 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import RelatedSolutions from "@/components/RelatedSolutions";
+import ServiceFaq from "@/components/ServiceFaq";
 
 export const metadata: Metadata = {
   title: "Web Development",
@@ -73,6 +74,23 @@ export default function Page() {
           </div>
 
           <RelatedSolutions service="build" />
+
+          <ServiceFaq
+            items={[
+              {
+                q: "How long does a project take?",
+                a: "A marketing site is usually 3–5 weeks. A custom web app or portal is 6–10 weeks. We confirm the timeline after Discovery.",
+              },
+              {
+                q: "Do you work with WordPress as well as custom code?",
+                a: "Yes. We build WordPress/WooCommerce when it fits and custom Next.js when you need performance or bespoke workflows.",
+              },
+              {
+                q: "Who owns the code and accounts?",
+                a: "You do. Source code, hosting, and domain accounts are handed over at launch.",
+              },
+            ]}
+          />
 
           <div className="mt-16 rounded-2xl border border-[var(--accent)]/20 bg-[var(--accent)]/[0.04] p-8 sm:p-10 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
             <div>

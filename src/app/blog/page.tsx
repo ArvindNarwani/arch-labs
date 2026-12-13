@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { blogPosts } from "@/lib/data";
+import { blogCategories } from "@/lib/blog";
 
 export const metadata: Metadata = {
   title: "Blog",
@@ -62,6 +63,18 @@ export default function BlogPage() {
             Practical notes on web products, SEO, performance, and data
             annotation. No fluff, no thought-leadership.
           </p>
+
+          <div className="mt-8 flex flex-wrap gap-2">
+            {blogCategories().map((category) => (
+              <Link
+                key={category.slug}
+                href={`/blog/category/${category.slug}`}
+                className="rounded-full border border-white/15 px-4 py-2 font-display text-[12px] text-white/60 transition-colors hover:border-[var(--accent)]/40 hover:text-[var(--accent)]"
+              >
+                {category.name} <span className="text-white/30">({category.count})</span>
+              </Link>
+            ))}
+          </div>
 
           {featured ? (
             <Link

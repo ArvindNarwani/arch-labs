@@ -4,6 +4,7 @@ import { ArrowUpRight, CheckCircle2 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import RelatedSolutions from "@/components/RelatedSolutions";
+import ServiceFaq from "@/components/ServiceFaq";
 
 export const metadata: Metadata = {
   title: "SEO & Performance",
@@ -73,6 +74,23 @@ export default function Page() {
           </div>
 
           <RelatedSolutions service="grow" />
+
+          <ServiceFaq
+            items={[
+              {
+                q: "How long until SEO shows results?",
+                a: "Technical fixes can show in weeks. Rankings and traffic usually take 3–6 months, depending on competition and content.",
+              },
+              {
+                q: "Do you guarantee page-one rankings?",
+                a: "No. Anyone who guarantees a position is guessing. We commit to the work, track leading indicators, and report the evidence.",
+              },
+              {
+                q: "Can you work with our developer?",
+                a: "Yes. We deliver a prioritized fix list, or implement the changes ourselves.",
+              },
+            ]}
+          />
 
           <div className="mt-16 rounded-2xl border border-[var(--accent)]/20 bg-[var(--accent)]/[0.04] p-8 sm:p-10 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
             <div>
