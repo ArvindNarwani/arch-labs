@@ -113,6 +113,7 @@ export default function Footer() {
             <Link href="/security" className="transition-colors hover:text-[var(--accent)]">Security</Link>
             <Link href="/cookie-policy" className="transition-colors hover:text-[var(--accent)]">Cookies</Link>
             <a href="/rss.xml" className="transition-colors hover:text-[var(--accent)]">RSS</a>
+            <a href="/portal" className="transition-colors hover:text-[var(--accent)]">Team login</a>
           </div>
           <p className="font-display text-[11px] tracking-[0.2em] text-white/30 uppercase">
             Build <span className="text-[var(--accent)]">•</span> Grow <span className="text-[var(--accent)]">•</span> Train
