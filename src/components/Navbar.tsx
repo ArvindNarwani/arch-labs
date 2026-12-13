@@ -45,7 +45,7 @@ export default function Navbar() {
           </div>
         </Link>
 
-        <nav className="hidden lg:flex items-center gap-8" aria-label="Primary">
+        <nav className="hidden lg:flex items-center gap-5 xl:gap-7" aria-label="Primary">
           {nav.map((item) => (
             <a
               key={item.href}
@@ -58,11 +58,11 @@ export default function Navbar() {
         </nav>
 
         <div className="hidden lg:flex items-center gap-5">
-          <a href={brand.booking} target="_blank" rel="noopener noreferrer" className="font-display text-[12px] tracking-wide text-white/45 hover:text-white transition-colors">
+          <a href={brand.booking} target="_blank" rel="noopener noreferrer" className="hidden xl:inline font-display text-[12px] tracking-wide text-white/45 hover:text-white transition-colors">
             Book a call
           </a>
-          <a href="/#contact" className="btn-primary !px-6 !py-3 !text-[13px]">
-            Start a project <ArrowUpRight className="h-4 w-4" />
+          <a href="/get-a-quote" className="btn-primary !px-6 !py-3 !text-[13px]">
+            Get a quote <ArrowUpRight className="h-4 w-4" />
           </a>
         </div>
 
@@ -99,8 +99,8 @@ export default function Navbar() {
             </a>
           ))}
           <div className="mt-5 grid gap-3">
-            <a href="/#contact" onClick={() => setOpen(false)} className="btn-primary justify-center">
-              Start a project <ArrowUpRight className="h-4 w-4" />
+            <a href="/get-a-quote" onClick={() => setOpen(false)} className="btn-primary justify-center">
+              Get a quote <ArrowUpRight className="h-4 w-4" />
             </a>
             <a href={brand.whatsapp} target="_blank" rel="noopener noreferrer" className="btn-outline justify-center !py-3 !text-[13px]">
               Chat on WhatsApp

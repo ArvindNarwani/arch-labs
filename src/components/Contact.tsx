@@ -4,13 +4,13 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { Mail, MapPin, Github, Linkedin, Twitter, Send, MessageCircle, Calendar, CheckCircle2, AlertCircle } from "lucide-react";
 import { brand, faqs } from "@/lib/data";
+import { trackEvent } from "@/lib/analytics";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
 type FormState = { name: string; email: string; service: string; budget: string; message: string };
 
 export default function Contact() {
-  const endpoint = process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT || brand.formspreeEndpoint;
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [error, setError] = useState<string>("");
   const [form, setForm] = useState<FormState>({ name: "", email: "", service: "Web Development", budget: "", message: "" });
@@ -19,36 +19,31 @@ export default function Contact() {
     setForm((p) => ({ ...p, [e.target.name]: e.target.value }));
   };
 
-  const openMailto = () => {
-    const subject = encodeURIComponent(`New project inquiry \u2014 ${form.service}`);
-    const body = encodeURIComponent(
-      `Name: ${form.name}\\nEmail: ${form.email}\\nService: ${form.service}\\nBudget: ${form.budget || "Not specified"}\\n\\nMessage:\\n${form.message}`
-    );
-    window.location.href = `mailto:${brand.email}?subject=${subject}&body=${body}`;
-  };
-
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setStatus("sending");
     setError("");
     try {
-      if (endpoint) {
-        const res = await fetch(endpoint, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({ ...form, _subject: `New project inquiry \u2014 ${form.service}`, source: "arch-labs.studio" }),
-        });
-        if (!res.ok) {
-          const data = await res.json().catch(() => ({}));
-          throw new Error((data as { error?: string })?.error || "Could not send your message. Please try WhatsApp or email." );
-        }
-        setStatus("sent");
-        setForm({ name: "", email: "", service: "Web Development", budget: "", message: "" });
-        return;
+      const res = await fetch("/api/inquiry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: form.name,
+          email: form.email,
+          services: [form.service],
+          budget: form.budget,
+          message: form.message,
+          consent: true,
+          source: "home-contact",
+        }),
+      });
+      if (!res.ok) {
+        const data = (await res.json().catch(() => ({}))) as { error?: string };
+        throw new Error(data?.error || "Could not send your message. Please try WhatsApp or email.");
       }
-      // No endpoint configured: honest mailto fallback.
-      openMailto();
-      setTimeout(() => setStatus("sent"), 500);
+      setStatus("sent");
+      trackEvent("generate_lead", { form: "home-contact" });
+      setForm({ name: "", email: "", service: "Web Development", budget: "", message: "" });
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong. Please try WhatsApp or email.");
       setStatus("error");
@@ -204,7 +199,7 @@ export default function Contact() {
               {status === "sent" && (
                 <div className="flex items-start gap-3 rounded-xl border border-[var(--accent)]/25 bg-[var(--accent)]/[0.06] px-4 py-3 text-[14px] text-white/85">
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent)]" />
-                  <span>{endpoint ? "Message sent. We’ll get back within 24 hours." : "Your email draft is ready in your mail app. Send it and we’ll reply within 24 hours."}</span>
+                  <span>Message sent. We’ll get back within 24 hours.</span>
                 </div>
               )}
               {status === "error" && (
@@ -216,9 +211,9 @@ export default function Contact() {
 
               <div className="flex flex-col gap-4 pt-2 sm:flex-row sm:items-center sm:justify-between">
                 <p className="text-[12px] leading-[1.7] text-white/35 max-w-[300px]">
-                  {endpoint
-                    ? "Your details are sent securely to Arch Labs. No spam, ever."
-                    : "No form endpoint connected yet \u2014 this opens your email app (or use WhatsApp for the fastest reply)."}
+                  By sending, you agree to our{" "}
+                  <a href="/privacy" className="underline hover:text-white/60">Privacy Policy</a>.
+                  No spam, ever.
                 </p>
                 <button type="submit" className="btn-primary justify-center disabled:opacity-70" disabled={status === "sending"}>
                   {status === "sending" ? "Sending..." : status === "sent" ? "Sent" : "Send inquiry"}

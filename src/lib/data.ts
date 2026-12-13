@@ -19,9 +19,11 @@ export const brand = {
 
 export const nav = [
   { label: "Services", href: "/services" },
+  { label: "Solutions", href: "/solutions" },
   { label: "Work", href: "/work" },
   { label: "Process", href: "/#process" },
   { label: "About", href: "/#about" },
+  { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/#contact" },
 ];
 
@@ -312,6 +314,363 @@ export const faqs = [
     a: "You work directly with engineers who care about outcomes — not just deliverables. We focus on speed, quality, and measurable results, with honest communication at every step.",
   },
 ];
+
+export type Solution = {
+  slug: string;
+  name: string;
+  service: "build" | "grow" | "train";
+  serviceLabel: string;
+  outcome: string;
+  description: string;
+  idealFor: string;
+  includes: string[];
+  timeline: string;
+  pricing: string;
+  faqs: { q: string; a: string }[];
+};
+
+export const solutions: Solution[] = [
+  {
+    slug: "website-launch",
+    name: "Website Launch",
+    service: "build",
+    serviceLabel: "Web Development",
+    outcome: "A credible site that turns visitors into inquiries.",
+    description:
+      "A fast, well-structured marketing site with the pages you need to sell, built on a stack you can grow.",
+    idealFor: "Small businesses and studios that need a professional web presence.",
+    includes: [
+      "Discovery, sitemap, and content structure",
+      "Custom design for 5–7 pages",
+      "Responsive build with CMS-ready content",
+      "Contact and quote forms with spam protection",
+      "SEO basics: metadata, sitemap, robots, schema",
+      "Analytics setup and 30 days of support",
+    ],
+    timeline: "3–5 weeks",
+    pricing: "From $1,500",
+    faqs: [
+      {
+        q: "Can I edit the content myself?",
+        a: "Yes. Content is structured so it can be managed from a CMS. In v1 we can wire a simple editor or manage updates for you.",
+      },
+      {
+        q: "Do you write the copy?",
+        a: "We structure and edit copy, and can write it as an add-on. You always approve the final text.",
+      },
+      {
+        q: "What do you need from me?",
+        a: "Brand assets, access to your domain, and one decision-maker for approvals.",
+      },
+    ],
+  },
+  {
+    slug: "web-app-mvp",
+    name: "Web App MVP",
+    service: "build",
+    serviceLabel: "Web Development",
+    outcome: "A working product you can put in front of users.",
+    description:
+      "A focused MVP with the smallest feature set that proves the idea: accounts, core workflow, and a clean foundation.",
+    idealFor: "Founders and teams validating a product idea.",
+    includes: [
+      "Product scoping and user flows",
+      "Design system and key screens",
+      "Authentication, roles, and database",
+      "Core feature build and API integrations",
+      "Staging, production deploy, and monitoring",
+      "Handover docs and 30 days of support",
+    ],
+    timeline: "6–10 weeks",
+    pricing: "From $5,000",
+    faqs: [
+      {
+        q: "What is not included?",
+        a: "Payments, complex integrations, and native mobile apps are scoped separately. We will tell you before you commit.",
+      },
+      {
+        q: "Who owns the code?",
+        a: "You do. Source code, accounts, and documentation are handed over at launch.",
+      },
+      {
+        q: "Can you keep working after the MVP?",
+        a: "Yes. We offer ongoing support and planned iterations after launch.",
+      },
+    ],
+  },
+  {
+    slug: "technical-seo-audit",
+    name: "Technical SEO Audit",
+    service: "grow",
+    serviceLabel: "SEO & Performance",
+    outcome: "Know exactly what is blocking growth.",
+    description:
+      "A hands-on audit of crawlability, indexation, speed, and structure, with a prioritized fix list.",
+    idealFor: "Sites with traffic potential but unclear technical problems.",
+    includes: [
+      "Full crawl and indexation review",
+      "Core Web Vitals and performance analysis",
+      "Metadata, headings, and internal linking review",
+      "Schema and search-console diagnostics",
+      "Prioritized fix backlog with effort/impact",
+      "90-minute walkthrough of the findings",
+    ],
+    timeline: "1–2 weeks",
+    pricing: "From $600",
+    faqs: [
+      {
+        q: "Do you implement the fixes?",
+        a: "Yes, as an add-on. The audit is standalone if you have a developer.",
+      },
+      {
+        q: "How do you measure impact?",
+        a: "We baseline Search Console and analytics before changes, then compare after.",
+      },
+      {
+        q: "Is this useful for a small site?",
+        a: "Yes. Small sites often have a few high-impact issues that are cheap to fix.",
+      },
+    ],
+  },
+  {
+    slug: "seo-growth-sprint",
+    name: "SEO Growth Sprint",
+    service: "grow",
+    serviceLabel: "SEO & Performance",
+    outcome: "Compound organic traffic, measured monthly.",
+    description:
+      "A 3-month sprint covering the fundamentals that compound: technical health, on-page, content plan, and reporting.",
+    idealFor: "Businesses that want steady organic growth, not vanity metrics.",
+    includes: [
+      "Keyword map tied to service pages",
+      "On-page optimization for priority pages",
+      "Content plan and briefs",
+      "Internal linking and schema improvements",
+      "Monthly measurement and reporting",
+      "90-day growth roadmap",
+    ],
+    timeline: "3 months",
+    pricing: "From $1,200 / month",
+    faqs: [
+      {
+        q: "How fast will I see results?",
+        a: "Technical fixes can show in weeks. Rankings and traffic usually take 3–6 months.",
+      },
+      {
+        q: "Do you guarantee rankings?",
+        a: "No. Anyone who guarantees a position is guessing. We commit to the work and report the evidence.",
+      },
+      {
+        q: "Who writes the content?",
+        a: "We can write it or work with your writer using our briefs.",
+      },
+    ],
+  },
+  {
+    slug: "annotation-pilot",
+    name: "Annotation Pilot",
+    service: "train",
+    serviceLabel: "Data Annotation",
+    outcome: "Quality evidence before you scale.",
+    description:
+      "A small, controlled pilot on one data type so you can judge accuracy, communication, and fit.",
+    idealFor: "AI teams that need consistent labels and a trustworthy partner.",
+    includes: [
+      "Annotation guidelines review",
+      "One data type and one task type",
+      "Multi-pass QA",
+      "Accuracy report with error analysis",
+      "Secure workspace and NDA",
+      "Scale-up plan and pricing",
+    ],
+    timeline: "1–2 weeks",
+    pricing: "From $800",
+    faqs: [
+      {
+        q: "What data types do you handle?",
+        a: "Image, text, and document annotation in the pilot. Video and audio are scoped case by case.",
+      },
+      {
+        q: "How is accuracy measured?",
+        a: "Against an agreed sample reviewed by a second annotator, with disagreements analyzed.",
+      },
+      {
+        q: "Is my data secure?",
+        a: "Yes. Private storage, restricted access, and deletion on request. We sign NDAs.",
+      },
+    ],
+  },
+  {
+    slug: "managed-annotation",
+    name: "Managed Annotation Team",
+    service: "train",
+    serviceLabel: "Data Annotation",
+    outcome: "Consistent labels at scale.",
+    description:
+      "A dedicated annotation workflow with QA, throughput commitments, and weekly reporting.",
+    idealFor: "Teams with recurring annotation volume and quality requirements.",
+    includes: [
+      "Dedicated annotators and reviewer",
+      "Guideline maintenance and calibration",
+      "Multi-pass QA and accuracy targets",
+      "Secure project workspace",
+      "Weekly throughput and quality reports",
+      "Flexible scale up or down",
+    ],
+    timeline: "Monthly",
+    pricing: "Custom quote",
+    faqs: [
+      {
+        q: "How is pricing calculated?",
+        a: "By task volume, complexity, and QA level. We quote after a short scoping call.",
+      },
+      {
+        q: "Can you work in our tools?",
+        a: "Often yes. Tell us the tool in the first call and we will confirm.",
+      },
+      {
+        q: "How do you handle confidentiality?",
+        a: "NDA, restricted workspace, access control, and deletion on request. See the Security page.",
+      },
+    ],
+  },
+];
+
+export type BlogPost = {
+  slug: string;
+  title: string;
+  excerpt: string;
+  date: string;
+  readingTime: string;
+  tags: string[];
+  sections: { title?: string; body?: string[]; bullets?: string[] }[];
+};
+
+export const blogPosts: BlogPost[] = [
+  {
+    slug: "five-step-process",
+    title: "Why we deliver in five steps",
+    excerpt:
+      "A clear process is not bureaucracy. It is how scope stays honest and quality survives the deadline.",
+    date: "2026-12-12",
+    readingTime: "4 min",
+    tags: ["Process", "Delivery"],
+    sections: [
+      {
+        body: [
+          "Most project pain comes from ambiguity, not from missing talent. When scope, ownership, and success metrics are vague, every decision becomes a negotiation.",
+          "Our five-step process exists to remove that ambiguity. Each step has an owner, an output, and a gate.",
+        ],
+      },
+      {
+        title: "The five steps",
+        bullets: [
+          "Discover: agree on goals, audience, constraints, and success metrics.",
+          "Design & Plan: decide architecture, experience, and scope before code.",
+          "Build & Execute: ship in weekly increments with visible progress.",
+          "Review & QA: test performance, security, accessibility, and edge cases.",
+          "Launch & Support: deploy calmly, hand over cleanly, support after launch.",
+        ],
+      },
+      {
+        title: "What it changes",
+        body: [
+          "You always know what happens next and what you get. Changes are priced, not absorbed silently. And nothing ships without a release candidate you have signed off.",
+          "If a project skips these steps, it usually pays for them later.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "core-web-vitals-plain-english",
+    title: "Core Web Vitals, in plain English",
+    excerpt:
+      "LCP, INP, and CLS measure what users feel: does it load, does it respond, and does it stay still?",
+    date: "2026-12-10",
+    readingTime: "5 min",
+    tags: ["SEO", "Performance"],
+    sections: [
+      {
+        body: [
+          "Core Web Vitals are three numbers Google uses to describe how a page feels to a real person. They are not abstract scores; each maps to a frustration.",
+        ],
+      },
+      {
+        title: "LCP — Largest Contentful Paint",
+        body: [
+          "How long until the main content appears. A slow LCP feels like the site is broken. Target: 2.5 seconds or less.",
+          "Common fixes: compress and size images, preload the hero asset, cut render-blocking scripts, and serve from a CDN.",
+        ],
+      },
+      {
+        title: "INP — Interaction to Next Paint",
+        body: [
+          "How quickly the page responds when you click or type. Target: 200 milliseconds or less.",
+          "Common fixes: break up long JavaScript tasks, defer heavy widgets, and avoid re-rendering large trees on every keystroke.",
+        ],
+      },
+      {
+        title: "CLS — Cumulative Layout Shift",
+        body: [
+          "How much the layout jumps while loading. Target: 0.1 or less.",
+          "Common fixes: set width and height on images, reserve space for embeds and ads, and avoid injecting banners above content.",
+        ],
+      },
+      {
+        title: "Measure, then fix",
+        body: [
+          "Use PageSpeed Insights for lab and field data, then fix the biggest offender first. A performance budget in CI keeps the gains from slipping away.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "choosing-annotation-team",
+    title: "What to check before hiring an annotation team",
+    excerpt:
+      "Accuracy claims are cheap. Ask for the QA process, the error analysis, and the security model.",
+    date: "2026-12-08",
+    readingTime: "5 min",
+    tags: ["Data Annotation", "AI"],
+    sections: [
+      {
+        body: [
+          "Every annotation vendor says they are accurate. The useful question is: how do they know?",
+        ],
+      },
+      {
+        title: "1. The QA process",
+        bullets: [
+          "Are labels reviewed by a second person?",
+          "Is there a calibration set and a target accuracy?",
+          "How are disagreements resolved?",
+        ],
+      },
+      {
+        title: "2. Error analysis, not just a score",
+        body: [
+          "A single accuracy number hides the failure modes that matter. Ask for an error breakdown by class, edge case, and annotator.",
+        ],
+      },
+      {
+        title: "3. Security and confidentiality",
+        bullets: [
+          "NDA and written data-handling terms",
+          "Private storage with restricted access",
+          "Retention period and deletion on request",
+          "No reuse of your data for other clients",
+        ],
+      },
+      {
+        title: "4. A pilot before scale",
+        body: [
+          "Run a small pilot on real data. Judge quality, communication speed, and whether the team asks good questions. Scale only after that.",
+        ],
+      },
+    ],
+  },
+];
+
 
 
 

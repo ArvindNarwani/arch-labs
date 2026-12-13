@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Manrope, Space_Grotesk } from "next/font/google";
 import JsonLd from "@/components/JsonLd";
+import ConsentBanner from "@/components/ConsentBanner";
 import { brand } from "@/lib/data";
 import "./globals.css";
 
@@ -116,6 +117,7 @@ export default function RootLayout({
       <body className="grain antialiased">
         <JsonLd data={siteSchema} />
         {children}
+        <ConsentBanner />
         {process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN ? (
           <script defer data-domain={process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN} src="https://plausible.io/js/script.js"></script>
         ) : null}
