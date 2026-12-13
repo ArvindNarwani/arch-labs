@@ -108,6 +108,12 @@ export default function Footer() {
           <p className="text-[13px] text-white/35">
           © {new Date().getFullYear()} {brand.name}. Crafted by {brand.owner}.
           </p>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[12px] text-white/35">
+            <Link href="/privacy" className="transition-colors hover:text-[var(--accent)]">Privacy</Link>
+            <Link href="/terms" className="transition-colors hover:text-[var(--accent)]">Terms</Link>
+            <Link href="/security" className="transition-colors hover:text-[var(--accent)]">Security</Link>
+            <Link href="/cookie-policy" className="transition-colors hover:text-[var(--accent)]">Cookies</Link>
+          </div>
           <p className="font-display text-[11px] tracking-[0.2em] text-white/30 uppercase">
             Build <span className="text-[var(--accent)]">•</span> Grow <span className="text-[var(--accent)]">•</span> Train
           </p>

@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Link from "next/link";
 import { ArrowUpRight, Shield, Zap, Sparkles } from "lucide-react";
 import { brand } from "@/lib/data";
 import LogoMotion from "@/components/LogoMotion";
@@ -135,8 +136,14 @@ export default function About() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.8, delay: 0.2, ease }}
-              className="mt-10"
+              className="mt-10 flex flex-wrap items-center gap-6"
             >
+              <Link
+                href="/about"
+                className="inline-flex items-center gap-2 font-display text-sm font-medium text-white/70 transition-all hover:gap-3 hover:text-white"
+              >
+                More about Arch Labs <ArrowUpRight className="h-4 w-4" />
+              </Link>
               <a
                 href={brand.socials.linkedin}
                 target="_blank"

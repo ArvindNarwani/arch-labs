@@ -140,6 +140,9 @@ export default function Process() {
               </strong>
               <p>{detail.text}</p>
             </div>
+            <a href="/process" className={styles.fullProcess}>
+              Full process ↗
+            </a>
           </div>
 
           <div className={styles.hint}>Select a node to explore ↗</div>
