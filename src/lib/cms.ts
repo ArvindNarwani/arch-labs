@@ -1,5 +1,10 @@
 import { cache } from "react";
-import { blogPosts as fallbackPosts, type BlogPost } from "@/lib/data";
+import {
+  blogPosts as fallbackPosts,
+  solutions as fallbackSolutions,
+  type BlogPost,
+  type Solution,
+} from "@/lib/data";
 import { createPublicClient } from "@/lib/supabase/public";
 
 type BlogMeta = {
@@ -70,3 +75,129 @@ export const getBlogPost = cache(
     return posts.find((post) => post.slug === slug);
   },
 );
+
+export type CmsService = {
+  id: string;
+  slug: string;
+  title: string;
+  pillar: string;
+  summary: string;
+  deliverables: string[];
+  pricingModel: string | null;
+};
+
+export const getServices = cache(async (): Promise<CmsService[]> => {
+  const supabase = createPublicClient();
+  if (!supabase) return [];
+
+  try {
+    const { data, error } = await supabase
+      .from("content_items")
+      .select("id,slug,title,excerpt,services(pillar,summary,deliverables,pricing_model)")
+      .eq("type", "service")
+      .eq("status", "published")
+      .order("sort_order", { ascending: true });
+
+    if (error || !data) return [];
+
+    return (data as unknown as {
+      id: string;
+      slug: string;
+      title: string;
+      excerpt: string | null;
+      services:
+        | { pillar: string; summary: string | null; deliverables: string[] | null; pricing_model: string | null }
+        | { pillar: string; summary: string | null; deliverables: string[] | null; pricing_model: string | null }[]
+        | null;
+    }[]).map((row) => {
+      const meta = Array.isArray(row.services) ? row.services[0] : row.services;
+      return {
+        id: row.id,
+        slug: row.slug,
+        title: row.title,
+        pillar: meta?.pillar ?? "",
+        summary: meta?.summary ?? row.excerpt ?? "",
+        deliverables: meta?.deliverables ?? [],
+        pricingModel: meta?.pricing_model ?? null,
+      };
+    });
+  } catch {
+    return [];
+  }
+});
+
+const SERVICE_KEY: Record<string, { key: Solution["service"]; label: string }> = {
+  "web-development": { key: "build", label: "Web Development" },
+  seo: { key: "grow", label: "SEO & Performance" },
+  "data-annotation": { key: "train", label: "Data Annotation" },
+};
+
+type SolutionRow = {
+  slug: string;
+  title: string;
+  excerpt: string | null;
+  body: { idealFor?: string; faqs?: { q: string; a: string }[] } | null;
+  solutions:
+    | {
+        outcome: string | null;
+        inclusions: string[] | null;
+        timeline: string | null;
+        pricing_model: string | null;
+        starting_price: number | null;
+        currency: string | null;
+        service_id: string | null;
+      }
+    | {
+        outcome: string | null;
+        inclusions: string[] | null;
+        timeline: string | null;
+        pricing_model: string | null;
+        starting_price: number | null;
+        currency: string | null;
+        service_id: string | null;
+      }[]
+    | null;
+};
+
+export const getSolutions = cache(async (): Promise<Solution[]> => {
+  const supabase = createPublicClient();
+  if (!supabase) return fallbackSolutions;
+
+  try {
+    const [servicesResult, solutionsResult] = await Promise.all([
+      getServices(),
+      supabase
+        .from("content_items")
+        .select("slug,title,excerpt,body,solutions(outcome,inclusions,timeline,pricing_model,starting_price,currency,service_id)")
+        .eq("type", "solution")
+        .eq("status", "published")
+        .order("sort_order", { ascending: true }),
+    ]);
+
+    const { data, error } = solutionsResult;
+    if (error || !data) return fallbackSolutions;
+
+    const slugById = new Map(servicesResult.map((service) => [service.id, service.slug]));
+
+    return (data as unknown as SolutionRow[]).map((row) => {
+      const meta = Array.isArray(row.solutions) ? row.solutions[0] : row.solutions;
+      const serviceSlug = meta?.service_id ? slugById.get(meta.service_id) : undefined;
+      const mapped = serviceSlug ? SERVICE_KEY[serviceSlug] : undefined;
+      return {
+        slug: row.slug,
+        name: row.title,
+        service: mapped?.key ?? "build",
+        serviceLabel: mapped?.label ?? "Web Development",
+        outcome: meta?.outcome ?? "",
+        description: row.excerpt ?? "",
+        idealFor: row.body?.idealFor ?? "",
+        includes: meta?.inclusions ?? [],
+        timeline: meta?.timeline ?? "",
+        pricing: meta?.pricing_model ?? "Custom quote",
+        faqs: row.body?.faqs ?? [],
+      };
+    });
+  } catch {
+    return fallbackSolutions;
+  }
+});

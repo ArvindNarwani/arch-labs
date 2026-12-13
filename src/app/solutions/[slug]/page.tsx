@@ -6,7 +6,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import { solutions } from "@/lib/data";
+import { getSolutions } from "@/lib/cms";
 
 type Props = { params: { slug: string } };
 
@@ -16,11 +16,13 @@ const serviceParam: Record<string, string> = {
   train: "Data Annotation",
 };
 
-export function generateStaticParams() {
+export async function generateStaticParams() {
+  const solutions = await getSolutions();
   return solutions.map((s) => ({ slug: s.slug }));
 }
 
-export function generateMetadata({ params }: Props): Metadata {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const solutions = await getSolutions();
   const solution = solutions.find((s) => s.slug === params.slug);
   if (!solution) return {};
   return {
@@ -35,7 +37,8 @@ export function generateMetadata({ params }: Props): Metadata {
   };
 }
 
-export default function SolutionPage({ params }: Props) {
+export default async function SolutionPage({ params }: Props) {
+  const solutions = await getSolutions();
   const solution = solutions.find((s) => s.slug === params.slug);
   if (!solution) notFound();
 

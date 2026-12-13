@@ -5,7 +5,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import { solutions } from "@/lib/data";
+import { getSolutions } from "@/lib/cms";
 
 export const metadata: Metadata = {
   title: "Solutions",
@@ -35,11 +35,12 @@ const filters = [
   { id: "train", label: "Train" },
 ];
 
-export default function SolutionsPage({
+export default async function SolutionsPage({
   searchParams,
 }: {
   searchParams: { service?: string };
 }) {
+  const solutions = await getSolutions();
   const active = filters.some((f) => f.id === searchParams.service)
     ? (searchParams.service as string)
     : "all";
