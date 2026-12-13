@@ -162,6 +162,10 @@ export async function transitionItem(formData: FormData) {
   const { error } = await supabase.from("content_items").update(patch).eq("id", id);
   if (error) fail(`/portal/content/${id}`, error.message);
 
+  if (item.status === "published" || rule.to === "published") {
+    revalidatePath("/", "layout");
+  }
+
   revalidatePath("/portal/content");
   revalidatePath(`/portal/content/${id}`);
   redirect(`/portal/content/${id}?status=${rule.to}`);
@@ -181,6 +185,16 @@ export async function restoreVersion(formData: FormData) {
     .maybeSingle();
 
   if (!version) fail(`/portal/content/${id}/history`, "Version not found.");
+
+  const { data: current } = await supabase
+    .from("content_items")
+    .select("status")
+    .eq("id", id)
+    .maybeSingle();
+
+  if (!current || ["in_review", "approved", "published"].includes(current.status)) {
+    fail(`/portal/content/${id}/history`, "This item is locked. Request changes or unpublish before restoring.");
+  }
 
   const snapshot = version.snapshot as Record<string, unknown>;
   const patch = {

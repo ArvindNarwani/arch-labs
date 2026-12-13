@@ -6,16 +6,19 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import { getBlogPosts } from "@/lib/cms";
 import { blogCategories, categorySlug, postsByCategory } from "@/lib/blog";
 
 type Props = { params: { slug: string } };
 
-export function generateStaticParams() {
-  return blogCategories().map((category) => ({ slug: category.slug }));
+export async function generateStaticParams() {
+  const posts = await getBlogPosts();
+  return blogCategories(posts).map((category) => ({ slug: category.slug }));
 }
 
-export function generateMetadata({ params }: Props): Metadata {
-  const category = blogCategories().find((c) => c.slug === params.slug);
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const posts = await getBlogPosts();
+  const category = blogCategories(posts).find((c) => c.slug === params.slug);
   if (!category) return {};
   return {
     title: `${category.name} posts`,
@@ -33,11 +36,12 @@ function formatDate(date: string) {
   });
 }
 
-export default function BlogCategoryPage({ params }: Props) {
-  const category = blogCategories().find((c) => c.slug === params.slug);
+export default async function BlogCategoryPage({ params }: Props) {
+  const allPosts = await getBlogPosts();
+  const category = blogCategories(allPosts).find((c) => c.slug === params.slug);
   if (!category) notFound();
 
-  const posts = postsByCategory(params.slug);
+  const posts = postsByCategory(allPosts, params.slug);
 
   const schema = {
     "@context": "https://schema.org",
@@ -110,7 +114,7 @@ export default function BlogCategoryPage({ params }: Props) {
             <Link href="/blog" className="font-display text-sm text-[var(--accent)] hover:underline">
               ← All posts
             </Link>
-            {blogCategories()
+            {blogCategories(allPosts)
               .filter((c) => c.slug !== categorySlug(category.name))
               .map((c) => (
                 <Link

@@ -98,6 +98,14 @@ export default async function EditContentPage({
           <p className="mt-2 text-[12px] text-white/35">
             {item.type.replace("_", " ")} · /{item.slug} · updated {formatDate(item.updated_at)}
           </p>
+          {item.type === "blog_post" ? (
+            <Link
+              href={`/portal/content/${item.id}/preview`}
+              className="mt-2 inline-flex font-display text-[12px] text-[var(--accent)] hover:underline"
+            >
+              Preview as published →
+            </Link>
+          ) : null}
         </div>
         <span
           className={`rounded-full border px-4 py-2 font-display text-[10px] uppercase tracking-[0.14em] ${

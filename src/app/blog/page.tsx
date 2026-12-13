@@ -5,7 +5,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import { blogPosts } from "@/lib/data";
+import { getBlogPosts } from "@/lib/cms";
 import { blogCategories } from "@/lib/blog";
 
 export const metadata: Metadata = {
@@ -43,8 +43,9 @@ function formatDate(date: string) {
   });
 }
 
-export default function BlogPage() {
-  const [featured, ...rest] = blogPosts;
+export default async function BlogPage() {
+  const posts = await getBlogPosts();
+  const [featured, ...rest] = posts;
 
   return (
     <main className="min-h-screen bg-[#07080a]">
@@ -65,7 +66,7 @@ export default function BlogPage() {
           </p>
 
           <div className="mt-8 flex flex-wrap gap-2">
-            {blogCategories().map((category) => (
+            {blogCategories(posts).map((category) => (
               <Link
                 key={category.slug}
                 href={`/blog/category/${category.slug}`}

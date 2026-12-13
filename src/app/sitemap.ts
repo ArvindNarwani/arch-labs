@@ -1,10 +1,12 @@
 import type { MetadataRoute } from "next";
-import { blogPosts, projects, solutions } from "@/lib/data";
+import { projects, solutions } from "@/lib/data";
 import { blogCategories } from "@/lib/blog";
+import { getBlogPosts } from "@/lib/cms";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = "https://arch-labs.studio";
   const now = new Date();
+  const posts = await getBlogPosts();
   const routes = [
     "",
     "/work",
@@ -12,8 +14,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/solutions",
     ...solutions.map((s) => `/solutions/${s.slug}`),
     "/blog",
-    ...blogPosts.map((p) => `/blog/${p.slug}`),
-    ...blogCategories().map((c) => `/blog/category/${c.slug}`),
+    ...posts.map((p) => `/blog/${p.slug}`),
+    ...blogCategories(posts).map((c) => `/blog/category/${c.slug}`),
     "/process",
     "/about",
     "/security",

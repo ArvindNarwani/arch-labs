@@ -1,4 +1,5 @@
-import { blogPosts, brand } from "@/lib/data";
+import { brand } from "@/lib/data";
+import { getBlogPosts } from "@/lib/cms";
 
 export const dynamic = "force-static";
 
@@ -13,7 +14,8 @@ function escapeXml(value: string): string {
 
 export async function GET() {
   const base = "https://arch-labs.studio";
-  const items = [...blogPosts]
+  const posts = await getBlogPosts();
+  const items = [...posts]
     .sort((a, b) => b.date.localeCompare(a.date))
     .map((post) => {
       const url = `${base}/blog/${post.slug}`;
