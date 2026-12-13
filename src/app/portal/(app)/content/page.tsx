@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { getSession } from "@/lib/portal/session";
 
 const STATUS_STYLE: Record<string, string> = {
@@ -38,16 +39,23 @@ export default async function ContentPage() {
 
   return (
     <div>
-      <p className="font-display text-[11px] uppercase tracking-[0.24em] text-[var(--accent)]">
-        Content
-      </p>
-      <h1 className="headline mt-3 text-[clamp(1.8rem,4vw,2.8rem)] text-white">
-        Everything editable.
-      </h1>
-      <p className="mt-3 text-[14px] text-[#a8a8ad]">
-        Services, solutions, case studies, blog posts, team, testimonials, FAQs,
-        and static pages.
-      </p>
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p className="font-display text-[11px] uppercase tracking-[0.24em] text-[var(--accent)]">
+            Content
+          </p>
+          <h1 className="headline mt-3 text-[clamp(1.8rem,4vw,2.8rem)] text-white">
+            Everything editable.
+          </h1>
+          <p className="mt-3 text-[14px] text-[#a8a8ad]">
+            Services, solutions, case studies, blog posts, team, testimonials, FAQs,
+            and static pages.
+          </p>
+        </div>
+        <Link href="/portal/content/new" className="btn-primary !px-6 !py-3 !text-[13px]">
+          New item
+        </Link>
+      </div>
 
       {items.length === 0 ? (
         <div className="mt-8 rounded-2xl border border-white/10 bg-white/[0.02] p-8">
@@ -70,9 +78,11 @@ export default async function ContentPage() {
             </thead>
             <tbody className="divide-y divide-white/5">
               {items.map((item) => (
-                <tr key={item.id} className="bg-white/[0.01]">
+                <tr key={item.id} className="bg-white/[0.01] transition-colors hover:bg-white/[0.03]">
                   <td className="px-5 py-4 text-white">
-                    {item.title}
+                    <Link href={`/portal/content/${item.id}`} className="hover:text-[var(--accent)]">
+                      {item.title}
+                    </Link>
                     <span className="ml-2 text-[11px] text-white/30">/{item.slug}</span>
                   </td>
                   <td className="px-5 py-4 text-white/50">{item.type}</td>

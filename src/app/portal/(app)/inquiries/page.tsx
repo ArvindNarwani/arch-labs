@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 import { getSession } from "@/lib/portal/session";
+import { updateInquiry } from "./actions";
 
 function formatDate(value: string) {
   return new Date(value).toLocaleString("en-US", {
@@ -30,16 +31,23 @@ type Inquiry = {
   timeline: string | null;
   message: string;
   status: string;
+  notes: string | null;
   created_at: string;
 };
 
-export default async function InquiriesPage() {
+const STATUSES = ["new", "qualified", "won", "lost", "spam"];
+
+export default async function InquiriesPage({
+  searchParams,
+}: {
+  searchParams: { saved?: string; error?: string };
+}) {
   const { supabase, profile } = await getSession();
   if (!profile || profile.role === "team_member") redirect("/portal");
 
   const { data } = await supabase
     .from("inquiries")
-    .select("id,name,email,company,phone,services,budget_range,timeline,message,status,created_at")
+    .select("id,name,email,company,phone,services,budget_range,timeline,message,status,notes,created_at")
     .order("created_at", { ascending: false })
     .limit(100);
 
@@ -56,6 +64,17 @@ export default async function InquiriesPage() {
       <p className="mt-3 text-[14px] text-[#a8a8ad]">
         Every contact and quote submission, newest first.
       </p>
+
+      {searchParams.saved ? (
+        <p className="mt-6 rounded-xl border border-[var(--accent)]/25 bg-[var(--accent)]/[0.06] px-4 py-3 text-[13px] text-white/80">
+          Inquiry updated.
+        </p>
+      ) : null}
+      {searchParams.error ? (
+        <p role="alert" className="mt-6 rounded-xl border border-red-400/25 bg-red-400/[0.06] px-4 py-3 text-[13px] text-red-100">
+          {searchParams.error}
+        </p>
+      ) : null}
 
       {inquiries.length === 0 ? (
         <div className="mt-8 rounded-2xl border border-white/10 bg-white/[0.02] p-8 text-[14px] text-white/40">
@@ -128,6 +147,34 @@ export default async function InquiriesPage() {
                 >
                   Reply by email
                 </a>
+
+                <form action={updateInquiry} className="mt-5 flex flex-wrap items-end gap-3 border-t border-white/5 pt-5">
+                  <input type="hidden" name="id" value={item.id} />
+                  <label className="block">
+                    <span className="mb-1.5 block font-display text-[10px] uppercase tracking-[0.14em] text-white/40">Status</span>
+                    <select
+                      name="status"
+                      defaultValue={item.status}
+                      className="rounded-lg border border-white/10 bg-[#0f1115] px-3 py-2 text-[13px] text-white outline-none focus:border-[var(--accent)]/50"
+                    >
+                      {STATUSES.map((status) => (
+                        <option key={status} value={status}>{status}</option>
+                      ))}
+                    </select>
+                  </label>
+                  <label className="block min-w-[220px] flex-1">
+                    <span className="mb-1.5 block font-display text-[10px] uppercase tracking-[0.14em] text-white/40">Notes</span>
+                    <input
+                      name="notes"
+                      defaultValue={item.notes ?? ""}
+                      placeholder="Call summary, next step…"
+                      className="w-full rounded-lg border border-white/10 bg-[#0f1115] px-3 py-2 text-[13px] text-white placeholder:text-white/25 outline-none focus:border-[var(--accent)]/50"
+                    />
+                  </label>
+                  <button type="submit" className="rounded-full border border-white/15 px-4 py-2 font-display text-[11px] uppercase tracking-[0.12em] text-white/65 transition-colors hover:border-[var(--accent)]/40 hover:text-[var(--accent)]">
+                    Save
+                  </button>
+                </form>
               </div>
             </details>
           ))}
