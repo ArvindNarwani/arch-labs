@@ -1,13 +1,8 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { solutions } from "@/lib/data";
+import type { Solution } from "@/lib/data";
 
-export default function RelatedSolutions({
-  service,
-}: {
-  service: "build" | "grow" | "train";
-}) {
-  const items = solutions.filter((solution) => solution.service === service);
+export default function RelatedSolutions({ items }: { items: Solution[] }) {
   if (!items.length) return null;
 
   return (

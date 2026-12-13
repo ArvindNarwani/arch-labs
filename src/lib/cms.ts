@@ -83,7 +83,15 @@ export type CmsService = {
   pillar: string;
   summary: string;
   deliverables: string[];
+  whoFor: string[];
   pricingModel: string | null;
+  body: {
+    headline?: string;
+    label?: string;
+    quoteService?: string;
+    steps?: string[];
+    faqs?: { q: string; a: string }[];
+  } | null;
 };
 
 export const getServices = cache(async (): Promise<CmsService[]> => {
@@ -93,7 +101,7 @@ export const getServices = cache(async (): Promise<CmsService[]> => {
   try {
     const { data, error } = await supabase
       .from("content_items")
-      .select("id,slug,title,excerpt,services(pillar,summary,deliverables,pricing_model)")
+      .select("id,slug,title,excerpt,body,services(pillar,summary,deliverables,who_for,pricing_model)")
       .eq("type", "service")
       .eq("status", "published")
       .order("sort_order", { ascending: true });
@@ -105,9 +113,10 @@ export const getServices = cache(async (): Promise<CmsService[]> => {
       slug: string;
       title: string;
       excerpt: string | null;
+      body: CmsService["body"];
       services:
-        | { pillar: string; summary: string | null; deliverables: string[] | null; pricing_model: string | null }
-        | { pillar: string; summary: string | null; deliverables: string[] | null; pricing_model: string | null }[]
+        | { pillar: string; summary: string | null; deliverables: string[] | null; who_for: string[] | null; pricing_model: string | null }
+        | { pillar: string; summary: string | null; deliverables: string[] | null; who_for: string[] | null; pricing_model: string | null }[]
         | null;
     }[]).map((row) => {
       const meta = Array.isArray(row.services) ? row.services[0] : row.services;
@@ -118,7 +127,9 @@ export const getServices = cache(async (): Promise<CmsService[]> => {
         pillar: meta?.pillar ?? "",
         summary: meta?.summary ?? row.excerpt ?? "",
         deliverables: meta?.deliverables ?? [],
+        whoFor: meta?.who_for ?? [],
         pricingModel: meta?.pricing_model ?? null,
+        body: row.body ?? null,
       };
     });
   } catch {
