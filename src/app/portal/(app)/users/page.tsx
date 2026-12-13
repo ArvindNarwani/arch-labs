@@ -105,70 +105,67 @@ export default async function UsersPage({
       </form>
 
       <div className="mt-8 overflow-hidden rounded-2xl border border-white/10">
-        <table className="w-full text-left text-[13px]">
-          <thead className="bg-white/[0.03] font-display text-[10px] uppercase tracking-[0.16em] text-white/40">
-            <tr>
-              <th className="px-5 py-3">Person</th>
-              <th className="px-5 py-3">Role</th>
-              <th className="px-5 py-3">Status</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-white/5">
-            {users.map((user) => (
-              <tr key={user.id} className="bg-white/[0.01] align-middle">
-                <td className="px-5 py-4">
-                  <p className="text-white">
-                    {user.name || user.email}
-                    {user.id === profile.id ? (
-                      <span className="ml-2 text-[11px] text-white/30">you</span>
-                    ) : null}
-                  </p>
-                  <p className="mt-0.5 text-[11px] text-white/35">{user.email}</p>
-                </td>
-                <td className="px-5 py-4">
-                  <form action={changeRole} className="flex items-center gap-2">
-                    <input type="hidden" name="id" value={user.id} />
-                    <select
-                      name="role"
-                      defaultValue={user.role}
-                      className="rounded-lg border border-white/10 bg-[#0f1115] px-3 py-2 text-[12px] text-white outline-none focus:border-[var(--accent)]/50"
-                    >
-                      {ROLES.map((role) => (
-                        <option key={role.value} value={role.value}>{role.label}</option>
-                      ))}
-                    </select>
-                    <button type="submit" className="rounded-full border border-white/15 px-3 py-1.5 font-display text-[10px] uppercase tracking-[0.1em] text-white/55 transition-colors hover:border-[var(--accent)]/40 hover:text-[var(--accent)]">
-                      Save
-                    </button>
-                  </form>
-                </td>
-                <td className="px-5 py-4">
-                  <div className="flex items-center gap-3">
-                    <span
-                      className={
-                        user.status === "active"
-                          ? "rounded-full border border-[var(--accent)]/25 bg-[var(--accent)]/[0.06] px-3 py-1 font-display text-[10px] uppercase tracking-[0.12em] text-[var(--accent)]"
-                          : "rounded-full border border-white/15 px-3 py-1 font-display text-[10px] uppercase tracking-[0.12em] text-white/40"
-                      }
-                    >
-                      {user.status}
-                    </span>
-                    <form action={setStatus}>
-                      <input type="hidden" name="id" value={user.id} />
-                      <input type="hidden" name="status" value={user.status === "active" ? "inactive" : "active"} />
-                      <button
-                        type="submit"
-                        className="rounded-full border border-white/15 px-3 py-1.5 font-display text-[10px] uppercase tracking-[0.1em] text-white/45 transition-colors hover:border-white/35 hover:text-white"
-                      >
-                        {user.status === "active" ? "Deactivate" : "Reactivate"}
-                      </button>
-                    </form>
-                  </div>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <div className="hidden bg-white/[0.03] px-5 py-3 font-display text-[10px] uppercase tracking-[0.16em] text-white/40 sm:grid sm:grid-cols-[1.2fr_1fr_1fr] sm:gap-4">
+          <span>Person</span>
+          <span>Role</span>
+          <span>Status</span>
+        </div>
+        <ul className="divide-y divide-white/5">
+          {users.map((user) => (
+            <li
+              key={user.id}
+              className="grid gap-4 bg-white/[0.01] px-5 py-4 sm:grid-cols-[1.2fr_1fr_1fr] sm:items-center"
+            >
+              <div className="min-w-0">
+                <p className="truncate text-white">
+                  {user.name || user.email}
+                  {user.id === profile.id ? (
+                    <span className="ml-2 text-[11px] text-white/30">you</span>
+                  ) : null}
+                </p>
+                <p className="mt-0.5 truncate text-[11px] text-white/35">{user.email}</p>
+              </div>
+
+              <form action={changeRole} className="flex flex-wrap items-center gap-2">
+                <input type="hidden" name="id" value={user.id} />
+                <select
+                  name="role"
+                  defaultValue={user.role}
+                  className="rounded-lg border border-white/10 bg-[#0f1115] px-3 py-2 text-[12px] text-white outline-none focus:border-[var(--accent)]/50"
+                >
+                  {ROLES.map((role) => (
+                    <option key={role.value} value={role.value}>{role.label}</option>
+                  ))}
+                </select>
+                <button type="submit" className="rounded-full border border-white/15 px-3 py-1.5 font-display text-[10px] uppercase tracking-[0.1em] text-white/55 transition-colors hover:border-[var(--accent)]/40 hover:text-[var(--accent)]">
+                  Save
+                </button>
+              </form>
+
+              <div className="flex flex-wrap items-center gap-3">
+                <span
+                  className={
+                    user.status === "active"
+                      ? "rounded-full border border-[var(--accent)]/25 bg-[var(--accent)]/[0.06] px-3 py-1 font-display text-[10px] uppercase tracking-[0.12em] text-[var(--accent)]"
+                      : "rounded-full border border-white/15 px-3 py-1 font-display text-[10px] uppercase tracking-[0.12em] text-white/40"
+                  }
+                >
+                  {user.status}
+                </span>
+                <form action={setStatus}>
+                  <input type="hidden" name="id" value={user.id} />
+                  <input type="hidden" name="status" value={user.status === "active" ? "inactive" : "active"} />
+                  <button
+                    type="submit"
+                    className="rounded-full border border-white/15 px-3 py-1.5 font-display text-[10px] uppercase tracking-[0.1em] text-white/45 transition-colors hover:border-white/35 hover:text-white"
+                  >
+                    {user.status === "active" ? "Deactivate" : "Reactivate"}
+                  </button>
+                </form>
+              </div>
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   );
