@@ -57,3 +57,11 @@ See `WEEK-1-PLAN.md` section “Decisions needed this week.” The critical ones
 3. `/solutions` and `/blog` scaffolds.
 4. Analytics/consent and event tracking.
 5. Reusable per-page metadata helper and remaining JSON-LD types.
+
+## Portal foundation
+
+- `src/lib/portal/domain.ts` holds the pure rules: roles, lifecycle transitions, permissions, submission checklist.
+- `npm test` runs the domain tests with Node's built-in test runner (Node 24 runs TypeScript natively).
+- `supabase/migrations/0001_init.sql` is the draft schema, validated locally against PostgreSQL 19 (DDL, RLS reads, workflow triggers, proof-permission triggers).
+- The migration is unverified against Supabase's exact extensions and auth schema until it is applied to a real project.
+

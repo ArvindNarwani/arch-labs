@@ -274,6 +274,91 @@ create table public.redirects (
 );
 
 -- ---------------------------------------------------------------------------
+-- Workflow enforcement (mirrors src/lib/portal/domain.ts)
+-- ---------------------------------------------------------------------------
+
+create or replace function public.enforce_content_workflow()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  r public.user_role;
+begin
+  if new.status = old.status then
+    return new;
+  end if;
+
+  -- Service role and migrations have no JWT: trusted.
+  r := public.current_role();
+  if r is null then
+    return new;
+  end if;
+
+  if not (
+       (old.status = 'draft'     and new.status = 'in_review')
+    or (old.status = 'in_review' and new.status in ('approved','draft'))
+    or (old.status = 'approved'  and new.status in ('published','draft'))
+    or (old.status = 'published' and new.status in ('archived','draft'))
+    or (old.status = 'archived'  and new.status = 'draft')
+  ) then
+    raise exception 'Invalid content transition: % -> %', old.status, new.status;
+  end if;
+
+  if new.status = 'approved' and r not in ('admin','reviewer') then
+    raise exception 'Only an Admin or Reviewer can approve content';
+  end if;
+
+  if new.status = 'published' and r <> 'admin' then
+    raise exception 'Only an Admin can publish content';
+  end if;
+
+  return new;
+end;
+$$;
+
+create trigger content_items_workflow
+before update of status on public.content_items
+for each row execute function public.enforce_content_workflow();
+
+create or replace function public.enforce_proof_permissions()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  ok boolean;
+begin
+  if new.status = 'approved' and old.status <> 'approved' then
+    if new.type = 'case_study' then
+      select coalesce(permission_obtained or anonymized, false)
+        into ok
+        from public.case_studies
+        where content_item_id = new.id;
+      if not coalesce(ok, false) then
+        raise exception 'Case study needs written permission or must be anonymized before approval';
+      end if;
+    elsif new.type = 'testimonial' then
+      select coalesce(permission_obtained, false)
+        into ok
+        from public.testimonials
+        where content_item_id = new.id;
+      if not coalesce(ok, false) then
+        raise exception 'Testimonial needs permission before approval';
+      end if;
+    end if;
+  end if;
+  return new;
+end;
+$$;
+
+create trigger content_items_proof_permissions
+before update of status on public.content_items
+for each row execute function public.enforce_proof_permissions();
+
+-- ---------------------------------------------------------------------------
 -- Updated-at trigger
 -- ---------------------------------------------------------------------------
 
