@@ -85,7 +85,7 @@ export default async function PortalAppLayout({
 
         <nav
           aria-label="Portal"
-          className="mx-auto flex w-full max-w-[1320px] gap-1 overflow-x-auto px-5 pb-3 sm:px-8"
+          className="mx-auto flex w-full max-w-[1320px] flex-wrap gap-1 px-5 pb-3 sm:px-8"
         >
           {items.map((item) => (
             <Link
