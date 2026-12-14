@@ -69,19 +69,19 @@ export default async function ContentHistoryPage({
     <div className="max-w-[900px]">
       <Link
         href={`/portal/content/${item.id}`}
-        className="font-display text-[11px] uppercase tracking-[0.18em] text-white/35 hover:text-white"
+        className="font-display text-[11px] uppercase tracking-[0.18em] text-white/55 hover:text-white"
       >
         ← Back to editor
       </Link>
       <h1 className="headline mt-3 text-[clamp(1.6rem,3.5vw,2.4rem)] text-white">
         History: {item.title}
       </h1>
-      <p className="mt-2 text-[13px] text-white/40">
+      <p className="mt-2 text-[13px] text-white/55">
         {versions.length} saved {versions.length === 1 ? "version" : "versions"} · restoring never deletes history
       </p>
 
       {versions.length === 0 ? (
-        <div className="mt-8 rounded-2xl border border-white/10 bg-white/[0.02] p-8 text-[14px] text-white/40">
+        <div className="mt-8 rounded-2xl border border-white/10 bg-white/[0.02] p-8 text-[14px] text-white/55">
           No versions yet. Open the editor and save.
         </div>
       ) : (
@@ -105,15 +105,15 @@ export default async function ContentHistoryPage({
                     <p className="font-display text-[13px] text-white">
                       v{version.version_number}
                       {version.author_id === profile.id ? (
-                        <span className="ml-2 text-[11px] text-white/30">you</span>
+                        <span className="ml-2 text-[11px] text-white/55">you</span>
                       ) : null}
                       {version.change_note ? (
-                        <span className="ml-3 text-[12px] font-normal text-white/40">
+                        <span className="ml-3 text-[12px] font-normal text-white/55">
                           {version.change_note}
                         </span>
                       ) : null}
                     </p>
-                    <p className="mt-1 text-[11px] text-white/30">
+                    <p className="mt-1 text-[11px] text-white/55">
                       {formatDate(version.created_at)}
                     </p>
                   </div>
@@ -130,19 +130,19 @@ export default async function ContentHistoryPage({
                 </div>
 
                 {changes.length === 0 ? (
-                  <p className="mt-4 border-t border-white/5 pt-4 text-[12px] text-white/30">
+                  <p className="mt-4 border-t border-white/5 pt-4 text-[12px] text-white/55">
                     No tracked field changes from the previous version.
                   </p>
                 ) : (
                   <dl className="mt-4 space-y-2 border-t border-white/5 pt-4">
                     {changes.map(({ field, before, after }) => (
                       <div key={field} className="grid gap-1 text-[12px] sm:grid-cols-[110px_1fr]">
-                        <dt className="font-display uppercase tracking-[0.12em] text-white/35">
+                        <dt className="font-display uppercase tracking-[0.12em] text-white/55">
                           {field.replace("_", " ")}
                         </dt>
                         <dd className="leading-[1.7] text-white/55">
                           <span className="text-red-200/60 line-through">{show(before)}</span>
-                          <span className="mx-2 text-white/20">→</span>
+                          <span className="mx-2 text-white/55">→</span>
                           <span className="text-[var(--accent)]/80">{show(after)}</span>
                         </dd>
                       </div>

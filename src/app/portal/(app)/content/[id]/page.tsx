@@ -13,11 +13,11 @@ const STATUS_LABEL: Record<string, string> = {
 };
 
 const STATUS_STYLE: Record<string, string> = {
-  draft: "border-white/15 bg-white/[0.03] text-white/50",
+  draft: "border-white/15 bg-white/[0.03] text-white/55",
   in_review: "border-amber-300/30 bg-amber-300/[0.08] text-amber-200",
   approved: "border-sky-300/30 bg-sky-300/[0.08] text-sky-200",
   published: "border-[var(--accent)]/30 bg-[var(--accent)]/[0.08] text-[var(--accent)]",
-  archived: "border-white/10 bg-white/[0.02] text-white/30",
+  archived: "border-white/10 bg-white/[0.02] text-white/55",
 };
 
 const ACTION_LABEL: Record<TransitionAction, string> = {
@@ -83,19 +83,19 @@ export default async function EditContentPage({
   const bodyText = item.body?.text ?? "";
 
   const inputClass =
-    "w-full rounded-xl border border-white/10 bg-[#0f1115] px-4 py-3 text-[14px] text-white placeholder:text-white/25 outline-none transition-colors focus:border-[var(--accent)]/50 disabled:opacity-50";
+    "w-full rounded-xl border border-white/10 bg-[#0f1115] px-4 py-3 text-[14px] text-white placeholder:text-white/55 outline-none transition-colors focus:border-[var(--accent)]/50 disabled:opacity-50";
 
   return (
     <div>
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <Link href="/portal/content" className="font-display text-[11px] uppercase tracking-[0.18em] text-white/35 hover:text-white">
+          <Link href="/portal/content" className="font-display text-[11px] uppercase tracking-[0.18em] text-white/55 hover:text-white">
             ← Content
           </Link>
           <h1 className="headline mt-3 max-w-[720px] text-[clamp(1.6rem,3.5vw,2.4rem)] text-white">
             {item.title}
           </h1>
-          <p className="mt-2 text-[12px] text-white/35">
+          <p className="mt-2 text-[12px] text-white/55">
             {item.type.replace("_", " ")} · /{item.slug} · updated {formatDate(item.updated_at)}
           </p>
           {item.type === "blog_post" ? (
@@ -192,7 +192,7 @@ export default async function EditContentPage({
               <Link href="/portal/content" className="btn-outline !px-6 !py-3 !text-[13px]">Back</Link>
             </div>
           ) : (
-            <p className="mt-7 text-[12px] leading-[1.7] text-white/35">
+            <p className="mt-7 text-[12px] leading-[1.7] text-white/55">
               Locked while {STATUS_LABEL[item.status]?.toLowerCase()}. Use the workflow actions, or request changes, to edit again.
             </p>
           )}
@@ -200,13 +200,13 @@ export default async function EditContentPage({
 
         <div className="space-y-5">
           <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-6">
-            <p className="font-display text-[10px] uppercase tracking-[0.22em] text-white/40">Workflow</p>
+            <p className="font-display text-[10px] uppercase tracking-[0.22em] text-white/55">Workflow</p>
             <p className="mt-3 text-[13px] leading-[1.7] text-white/55">
               Content only reaches the public site after approval.
             </p>
             <div className="mt-5 space-y-2.5">
               {actions.length === 0 ? (
-                <p className="text-[12px] text-white/30">No actions for your role at this stage.</p>
+                <p className="text-[12px] text-white/55">No actions for your role at this stage.</p>
               ) : (
                 actions.map((action) => (
                   <form key={action} action={transitionItem}>
@@ -230,7 +230,7 @@ export default async function EditContentPage({
 
           <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-6">
             <div className="flex items-center justify-between gap-3">
-              <p className="font-display text-[10px] uppercase tracking-[0.22em] text-white/40">Versions</p>
+              <p className="font-display text-[10px] uppercase tracking-[0.22em] text-white/55">Versions</p>
               <Link href={`/portal/content/${item.id}/history`} className="font-display text-[11px] text-[var(--accent)] hover:underline">
                 All
               </Link>
@@ -241,9 +241,9 @@ export default async function EditContentPage({
                   <li key={version.id} className="border-b border-white/5 pb-3 last:border-0 last:pb-0">
                     <p className="font-display text-[12px] text-white/70">
                       v{version.version_number}
-                      {version.author_id === profile.id ? <span className="ml-2 text-white/30">you</span> : null}
+                      {version.author_id === profile.id ? <span className="ml-2 text-white/55">you</span> : null}
                     </p>
-                    <p className="mt-1 text-[11px] text-white/35">
+                    <p className="mt-1 text-[11px] text-white/55">
                       {formatDate(version.created_at)}
                       {version.change_note ? ` · ${version.change_note}` : ""}
                     </p>
@@ -251,7 +251,7 @@ export default async function EditContentPage({
                 ))}
               </ul>
             ) : (
-              <p className="mt-4 text-[12px] text-white/30">No versions yet. Saving creates one.</p>
+              <p className="mt-4 text-[12px] text-white/55">No versions yet. Saving creates one.</p>
             )}
           </div>
         </div>

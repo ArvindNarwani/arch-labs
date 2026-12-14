@@ -2,11 +2,11 @@ import Link from "next/link";
 import { getSession } from "@/lib/portal/session";
 
 const STATUS_STYLE: Record<string, string> = {
-  draft: "border-white/15 bg-white/[0.03] text-white/50",
+  draft: "border-white/15 bg-white/[0.03] text-white/55",
   in_review: "border-amber-300/30 bg-amber-300/[0.08] text-amber-200",
   approved: "border-sky-300/30 bg-sky-300/[0.08] text-sky-200",
   published: "border-[var(--accent)]/30 bg-[var(--accent)]/[0.08] text-[var(--accent)]",
-  archived: "border-white/10 bg-white/[0.02] text-white/30",
+  archived: "border-white/10 bg-white/[0.02] text-white/55",
 };
 
 type ContentItem = {
@@ -59,8 +59,8 @@ export default async function ContentPage() {
 
       {items.length === 0 ? (
         <div className="mt-8 rounded-2xl border border-white/10 bg-white/[0.02] p-8">
-          <p className="text-[14px] text-white/50">No content items yet.</p>
-          <p className="mt-2 max-w-[620px] text-[13px] leading-[1.75] text-white/35">
+          <p className="text-[14px] text-white/55">No content items yet.</p>
+          <p className="mt-2 max-w-[620px] text-[13px] leading-[1.75] text-white/55">
             The editor with version history, preview, and approvals is the next
             build. Until then the public site keeps reading its local content.
           </p>
@@ -79,10 +79,10 @@ export default async function ContentPage() {
                 >
                   {item.title}
                 </Link>
-                <p className="mt-0.5 truncate text-[11px] text-white/30">/{item.slug}</p>
+                <p className="mt-0.5 truncate text-[11px] text-white/55">/{item.slug}</p>
               </div>
               <div className="flex flex-wrap items-center gap-2.5">
-                <span className="font-display text-[10px] uppercase tracking-[0.12em] text-white/35">
+                <span className="font-display text-[10px] uppercase tracking-[0.12em] text-white/55">
                   {item.type.replace("_", " ")}
                 </span>
                 <span
@@ -92,7 +92,7 @@ export default async function ContentPage() {
                 >
                   {item.status.replace("_", " ")}
                 </span>
-                <span className="font-display text-[11px] text-white/30">
+                <span className="font-display text-[11px] text-white/55">
                   {formatDate(item.updated_at)}
                 </span>
               </div>

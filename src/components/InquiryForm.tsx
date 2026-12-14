@@ -44,7 +44,7 @@ const EMPTY: FormState = {
 };
 
 const inputClass =
-  "w-full rounded-xl border border-white/10 bg-[#0f1115] px-4 py-3.5 text-[15px] text-white placeholder:text-white/25 outline-none transition-colors focus:border-[var(--accent)]/50";
+  "w-full rounded-xl border border-white/10 bg-[#0f1115] px-4 py-3.5 text-[15px] text-white placeholder:text-white/55 outline-none transition-colors focus:border-[var(--accent)]/50";
 
 export default function InquiryForm({ defaultService }: { defaultService?: string }) {
   const [form, setForm] = useState<FormState>(() => ({
@@ -231,7 +231,7 @@ export default function InquiryForm({ defaultService }: { defaultService?: strin
       <div className="mt-6 grid gap-5 sm:grid-cols-3">
         <Field label="Project type">
           <select className={inputClass} value={form.projectType} onChange={(e) => set("projectType", e.target.value)}>
-            <option value="">Select…</option>
+            <option value="">Selectâ€¦</option>
             {PROJECT_TYPE_OPTIONS.map((option) => (
               <option key={option}>{option}</option>
             ))}
@@ -239,7 +239,7 @@ export default function InquiryForm({ defaultService }: { defaultService?: strin
         </Field>
         <Field label="Budget">
           <select className={inputClass} value={form.budget} onChange={(e) => set("budget", e.target.value)}>
-            <option value="">Select…</option>
+            <option value="">Selectâ€¦</option>
             {BUDGET_OPTIONS.map((option) => (
               <option key={option}>{option}</option>
             ))}
@@ -247,7 +247,7 @@ export default function InquiryForm({ defaultService }: { defaultService?: strin
         </Field>
         <Field label="Timeline">
           <select className={inputClass} value={form.timeline} onChange={(e) => set("timeline", e.target.value)}>
-            <option value="">Select…</option>
+            <option value="">Selectâ€¦</option>
             {TIMELINE_OPTIONS.map((option) => (
               <option key={option}>{option}</option>
             ))}
@@ -265,7 +265,7 @@ export default function InquiryForm({ defaultService }: { defaultService?: strin
             placeholder="What are you building, what does success look like, and what timeline are you working with?"
             required
           />
-          <p className="mt-2 text-right text-[11px] text-white/30">{messageCount} / 5000</p>
+          <p className="mt-2 text-right text-[11px] text-white/55">{messageCount} / 5000</p>
         </Field>
       </div>
 
@@ -310,7 +310,7 @@ export default function InquiryForm({ defaultService }: { defaultService?: strin
       ) : null}
 
       <div className="mt-7 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <p className="max-w-[320px] text-[12px] leading-[1.7] text-white/35">
+        <p className="max-w-[320px] text-[12px] leading-[1.7] text-white/55">
           We reply within 24 hours. No spam, no list signup.
         </p>
         <button
@@ -318,7 +318,7 @@ export default function InquiryForm({ defaultService }: { defaultService?: strin
           disabled={status === "sending"}
           className="btn-primary justify-center disabled:opacity-70"
         >
-          {status === "sending" ? "Sending…" : "Send inquiry"}
+          {status === "sending" ? "Sendingâ€¦" : "Send inquiry"}
           <Send className="h-4 w-4" />
         </button>
       </div>

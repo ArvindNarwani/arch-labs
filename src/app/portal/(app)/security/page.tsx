@@ -4,7 +4,7 @@ import MfaSetup from "./MfaSetup";
 import { changePassword, disableMfa, signOutEverywhere } from "./actions";
 
 const inputClass =
-  "w-full rounded-xl border border-white/10 bg-[#0f1115] px-4 py-3 text-[14px] text-white placeholder:text-white/25 outline-none transition-colors focus:border-[var(--accent)]/50";
+  "w-full rounded-xl border border-white/10 bg-[#0f1115] px-4 py-3 text-[14px] text-white placeholder:text-white/55 outline-none transition-colors focus:border-[var(--accent)]/50";
 
 export default async function SecurityPage({
   searchParams,
@@ -57,7 +57,7 @@ export default async function SecurityPage({
             <h2 className="font-display text-lg font-semibold text-white">
               Two-factor authentication
             </h2>
-            <p className="mt-1 text-[13px] leading-[1.7] text-white/40">
+            <p className="mt-1 text-[13px] leading-[1.7] text-white/55">
               Required for Admins and Reviewers. Recommended for everyone.
             </p>
           </div>
@@ -84,15 +84,15 @@ export default async function SecurityPage({
                   <p className="text-[13px] text-white/80">
                     {factor.friendly_name ?? "Authenticator"}
                   </p>
-                  <p className="mt-0.5 text-[11px] text-white/35">
-                    {factor.factor_type} · {factor.status}
+                  <p className="mt-0.5 text-[11px] text-white/55">
+                    {factor.factor_type} Â· {factor.status}
                   </p>
                 </div>
                 <form action={disableMfa}>
                   <input type="hidden" name="factorId" value={factor.id} />
                   <button
                     type="submit"
-                    className="rounded-full border border-white/15 px-3.5 py-1.5 font-display text-[10px] uppercase tracking-[0.1em] text-white/45 transition-colors hover:border-red-400/40 hover:text-red-200"
+                    className="rounded-full border border-white/15 px-3.5 py-1.5 font-display text-[10px] uppercase tracking-[0.1em] text-white/55 transition-colors hover:border-red-400/40 hover:text-red-200"
                   >
                     Remove
                   </button>
@@ -114,7 +114,7 @@ export default async function SecurityPage({
         <h2 className="font-display text-lg font-semibold text-white">
           Change password
         </h2>
-        <p className="mt-1 text-[13px] text-white/40">
+        <p className="mt-1 text-[13px] text-white/55">
           At least 12 characters. Your current password is required.
         </p>
         <form action={changePassword} className="mt-5 grid gap-4 sm:grid-cols-2">
@@ -126,7 +126,7 @@ export default async function SecurityPage({
               <input type="password" name="current" required autoComplete="current-password" className={inputClass} />
             </label>
           ) : (
-            <p className="text-[12px] leading-[1.7] text-white/35 sm:col-span-2">
+            <p className="text-[12px] leading-[1.7] text-white/55 sm:col-span-2">
               Two-factor is enabled, so your verified session authorizes this
               change. No current password needed.
             </p>
@@ -154,7 +154,7 @@ export default async function SecurityPage({
       {/* Sessions */}
       <section className="mt-5 rounded-2xl border border-white/10 bg-white/[0.02] p-6 sm:p-8">
         <h2 className="font-display text-lg font-semibold text-white">Sessions</h2>
-        <p className="mt-1 text-[13px] text-white/40">
+        <p className="mt-1 text-[13px] text-white/55">
           Sign out of the portal on every device, including this one.
         </p>
         <form action={signOutEverywhere} className="mt-5">

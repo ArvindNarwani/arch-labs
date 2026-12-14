@@ -58,11 +58,11 @@ export default async function SolutionsPage({
           <h1 className="headline max-w-[980px] text-[clamp(2.4rem,6vw,5rem)] text-white">
             Fixed scope.
             <br />
-            <span className="text-white/35">Clear outcomes.</span>
+            <span className="text-white/55">Clear outcomes.</span>
           </h1>
           <p className="body-lg mt-6 max-w-[700px]">
             Packages for the work most teams need first. Every package has a
-            defined outcome, inclusions, timeline, and pricing model — and every
+            defined outcome, inclusions, timeline, and pricing model â€” and every
             one starts with a conversation.
           </p>
 
@@ -94,10 +94,10 @@ export default async function SolutionsPage({
                 className="group flex flex-col rounded-2xl border border-white/10 bg-gradient-to-b from-white/[0.05] to-white/[0.015] p-7 transition-all duration-500 hover:-translate-y-1 hover:border-[var(--accent)]/30"
               >
                 <div className="flex items-center justify-between gap-3">
-                  <span className="rounded-full border border-white/10 px-3 py-1.5 font-display text-[10px] uppercase tracking-[0.18em] text-white/45">
+                  <span className="rounded-full border border-white/10 px-3 py-1.5 font-display text-[10px] uppercase tracking-[0.18em] text-white/55">
                     {solution.serviceLabel}
                   </span>
-                  <ArrowUpRight className="h-4 w-4 text-white/25 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--accent)]" />
+                  <ArrowUpRight className="h-4 w-4 text-white/55 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--accent)]" />
                 </div>
                 <h2 className="mt-6 font-display text-2xl font-semibold text-white">
                   {solution.name}
@@ -109,7 +109,7 @@ export default async function SolutionsPage({
                   {solution.description}
                 </p>
                 <div className="mt-6 flex items-center justify-between border-t border-white/10 pt-5 font-display text-[12px]">
-                  <span className="text-white/45">{solution.timeline}</span>
+                  <span className="text-white/55">{solution.timeline}</span>
                   <span className="text-white">{solution.pricing}</span>
                 </div>
               </Link>

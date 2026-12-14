@@ -73,7 +73,7 @@ export default function SecurityPage() {
           <h1 className="headline text-[clamp(2.4rem,6vw,4.6rem)] text-white">
             Security &amp;
             <br />
-            <span className="text-white/35">confidentiality.</span>
+            <span className="text-white/55">confidentiality.</span>
           </h1>
           <p className="body-lg mt-6 max-w-[720px]">
             Client data is the most sensitive part of the work we do. This page
@@ -137,7 +137,7 @@ export default function SecurityPage() {
             </a>
           </div>
 
-          <div className="mt-10 flex flex-wrap gap-6 text-[13px] text-white/45">
+          <div className="mt-10 flex flex-wrap gap-6 text-[13px] text-white/55">
             <Link href="/privacy" className="hover:text-[var(--accent)]">
               Privacy Policy
             </Link>

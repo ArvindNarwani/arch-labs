@@ -73,7 +73,7 @@ export default async function ServiceDetail({ slug }: { slug: string }) {
         <div className="mt-16">
           <p className="label mb-6">How it works</p>
           <h2 className="headline text-[clamp(1.8rem,4vw,3rem)] text-white">
-            A clear process. <span className="text-white/35">No guesswork.</span>
+            A clear process. <span className="text-white/55">No guesswork.</span>
           </h2>
           <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
             {body.steps.map((step, index) => (
@@ -106,7 +106,7 @@ export default async function ServiceDetail({ slug }: { slug: string }) {
 
       <div className="mt-10">
         <Link href="/services" className="font-display text-sm text-[var(--accent)] hover:underline">
-          ← All services
+          â† All services
         </Link>
       </div>
     </>

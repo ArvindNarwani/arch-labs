@@ -32,7 +32,7 @@ export default function BlogPostView({
           { label: post.title },
         ]}
       />
-      <div className="flex flex-wrap items-center gap-3 font-display text-[10px] uppercase tracking-[0.2em] text-white/40">
+      <div className="flex flex-wrap items-center gap-3 font-display text-[10px] uppercase tracking-[0.2em] text-white/55">
         {post.tags.map((tag) => (
           <span key={tag} className="text-[var(--accent)]/80">
             {tag}
@@ -48,8 +48,8 @@ export default function BlogPostView({
       </h1>
       <p className="body-lg mt-5">{post.excerpt}</p>
 
-      <div className="mt-10 border-y border-white/10 py-4 font-display text-[12px] text-white/45">
-        By <span className="text-white/80">{brand.owner}</span> · {brand.name} ·
+      <div className="mt-10 border-y border-white/10 py-4 font-display text-[12px] text-white/55">
+        By <span className="text-white/80">{brand.owner}</span> Â· {brand.name} Â·
         Karachi, Pakistan
       </div>
 
@@ -100,7 +100,7 @@ export default function BlogPostView({
 
       {related.length ? (
         <div className="mt-14">
-          <p className="font-display text-[11px] font-semibold uppercase tracking-[0.24em] text-white/40">
+          <p className="font-display text-[11px] font-semibold uppercase tracking-[0.24em] text-white/55">
             Keep reading
           </p>
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
@@ -127,7 +127,7 @@ export default function BlogPostView({
 
       <div className="mt-12">
         <Link href="/blog" className="font-display text-sm text-[var(--accent)] hover:underline">
-          ← All posts
+          â† All posts
         </Link>
       </div>
     </>

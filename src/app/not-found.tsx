@@ -27,7 +27,7 @@ export default function NotFound() {
             <h1 className="headline text-[clamp(2.6rem,7vw,5rem)] text-white">
               This page
               <br />
-              <span className="text-white/35">went off-grid.</span>
+              <span className="text-white/55">went off-grid.</span>
             </h1>
             <p className="body-lg mx-auto mt-6 max-w-[520px]">
               The page you&apos;re looking for doesn&apos;t exist or has moved.
@@ -54,11 +54,11 @@ export default function NotFound() {
                   <span className="block font-display text-[14px] font-semibold text-white">
                     {link.label}
                   </span>
-                  <span className="mt-0.5 block text-[12px] text-white/40">
+                  <span className="mt-0.5 block text-[12px] text-white/55">
                     {link.note}
                   </span>
                 </span>
-                <ArrowUpRight className="h-4 w-4 text-white/25 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--accent)]" />
+                <ArrowUpRight className="h-4 w-4 text-white/55 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--accent)]" />
               </Link>
             ))}
           </div>

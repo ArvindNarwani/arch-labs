@@ -34,7 +34,7 @@ const values = [
   {
     icon: Sparkles,
     title: "Crafted, not templated",
-    text: "Every project gets real attention — design, detail, and polish that stands out.",
+    text: "Every project gets real attention â€” design, detail, and polish that stands out.",
   },
 ];
 
@@ -100,7 +100,7 @@ export default function AboutPage() {
           <h1 className="headline max-w-[980px] text-[clamp(2.4rem,6vw,5rem)] text-white">
             Small studio.
             <br />
-            <span className="text-white/35">Serious craft.</span>
+            <span className="text-white/55">Serious craft.</span>
           </h1>
           <p className="body-lg mt-6 max-w-[720px]">
             Arch Labs is a specialized software studio founded by{" "}
@@ -131,7 +131,7 @@ export default function AboutPage() {
                 </p>
                 <p>
                   When you work with Arch Labs, you work directly with the
-                  people building your product — clear communication, real
+                  people building your product â€” clear communication, real
                   ownership, and results you can measure.
                 </p>
               </div>
@@ -155,7 +155,7 @@ export default function AboutPage() {
 
             <div className="space-y-6">
               <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-8">
-                <p className="font-display text-[10px] font-semibold uppercase tracking-[0.24em] text-white/40">
+                <p className="font-display text-[10px] font-semibold uppercase tracking-[0.24em] text-white/55">
                   Founder
                 </p>
                 <h2 className="mt-4 font-display text-2xl font-semibold text-white">
@@ -185,7 +185,7 @@ export default function AboutPage() {
               </div>
 
               <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-8">
-                <p className="font-display text-[10px] font-semibold uppercase tracking-[0.24em] text-white/40">
+                <p className="font-display text-[10px] font-semibold uppercase tracking-[0.24em] text-white/55">
                   What we stand for
                 </p>
                 <div className="mt-5 space-y-5">

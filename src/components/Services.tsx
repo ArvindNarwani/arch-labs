@@ -32,7 +32,7 @@ export default function Services({ items }: { items: CmsService[] }) {
             >
               Three pillars.
               <br />
-              <span className="text-white/35">One standard of excellence.</span>
+              <span className="text-white/55">One standard of excellence.</span>
             </motion.h2>
           </div>
           <motion.p
@@ -42,7 +42,7 @@ export default function Services({ items }: { items: CmsService[] }) {
             transition={{ duration: 0.8, delay: 0.1, ease }}
             className="body-lg max-w-[560px] lg:justify-self-end"
           >
-            Arch Labs is built around three specialties that modern businesses actually need —
+            Arch Labs is built around three specialties that modern businesses actually need â€”
             products that work, growth that compounds, and data that trains intelligence.
           </motion.p>
         </div>
@@ -65,7 +65,7 @@ export default function Services({ items }: { items: CmsService[] }) {
                   <div className="flex h-14 w-14 items-center justify-center rounded-xl border border-[var(--accent)]/20 bg-[var(--accent)]/[0.07] text-[var(--accent)]">
                     <Icon className="h-6 w-6" />
                   </div>
-                  <span className="font-display text-[12px] tracking-[0.2em] text-white/25">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="font-display text-[12px] tracking-[0.2em] text-white/55">{String(i + 1).padStart(2, "0")}</span>
                 </div>
 
                 <p className="mt-10 font-display text-[11px] font-semibold tracking-[0.28em] text-[var(--accent)] uppercase">
@@ -87,7 +87,7 @@ export default function Services({ items }: { items: CmsService[] }) {
                   ))}
                 </ul>
 
-                <div className="mt-9 flex items-center gap-2 font-display text-[13px] font-medium text-white/50 transition-colors duration-300 group-hover:text-[var(--accent)]">
+                <div className="mt-9 flex items-center gap-2 font-display text-[13px] font-medium text-white/55 transition-colors duration-300 group-hover:text-[var(--accent)]">
                   <span>Explore service</span>
                   <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </div>

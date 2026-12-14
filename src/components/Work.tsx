@@ -32,7 +32,7 @@ export default function Work() {
             >
               Built to perform.
               <br />
-              <span className="text-white/35">Designed to be remembered.</span>
+              <span className="text-white/55">Designed to be remembered.</span>
             </motion.h2>
           </div>
           <motion.p
@@ -92,7 +92,7 @@ export default function Work() {
                     </span>
                   ))}
                 </div>
-                <div className="mt-10 flex items-center gap-4 font-display text-sm text-white/45">
+                <div className="mt-10 flex items-center gap-4 font-display text-sm text-white/55">
                   <span className="flex items-center gap-2">
                     <span className="h-px w-8 bg-[var(--accent)]/60" />
                     <span>Delivered by Arch Labs</span>

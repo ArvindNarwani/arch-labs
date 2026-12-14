@@ -44,7 +44,7 @@ export default function MfaSetup() {
               <form action={verifyAction} className="mt-4 flex flex-wrap items-end gap-3">
                 <input type="hidden" name="factorId" value={enroll.factorId} />
                 <label className="block">
-                  <span className="mb-1.5 block font-display text-[10px] uppercase tracking-[0.14em] text-white/40">
+                  <span className="mb-1.5 block font-display text-[10px] uppercase tracking-[0.14em] text-white/55">
                     6-digit code
                   </span>
                   <input
@@ -55,7 +55,7 @@ export default function MfaSetup() {
                     maxLength={6}
                     required
                     placeholder="000000"
-                    className="w-[140px] rounded-lg border border-white/10 bg-[#0f1115] px-3 py-2 font-mono text-[15px] tracking-[0.2em] text-white placeholder:text-white/20 outline-none focus:border-[var(--accent)]/50"
+                    className="w-[140px] rounded-lg border border-white/10 bg-[#0f1115] px-3 py-2 font-mono text-[15px] tracking-[0.2em] text-white placeholder:text-white/55 outline-none focus:border-[var(--accent)]/50"
                   />
                 </label>
                 <button

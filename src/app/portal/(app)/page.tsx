@@ -94,10 +94,10 @@ export default async function PortalDashboard() {
               <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--accent)]/20 bg-[var(--accent)]/[0.06] text-[var(--accent)]">
                 <Icon className="h-5 w-5" />
               </span>
-              <ArrowUpRight className="h-4 w-4 text-white/20 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--accent)]" />
+              <ArrowUpRight className="h-4 w-4 text-white/55 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--accent)]" />
             </div>
             <p className="mt-5 font-display text-3xl font-semibold text-white">{value}</p>
-            <p className="mt-1 text-[12px] uppercase tracking-[0.14em] text-white/40">{label}</p>
+            <p className="mt-1 text-[12px] uppercase tracking-[0.14em] text-white/55">{label}</p>
           </Link>
         ))}
       </div>
@@ -112,7 +112,7 @@ export default async function PortalDashboard() {
           </div>
 
           {recent.length === 0 ? (
-            <p className="mt-5 text-[14px] text-white/40">
+            <p className="mt-5 text-[14px] text-white/55">
               No inquiries yet. They appear here as soon as someone submits a form.
             </p>
           ) : (
@@ -121,13 +121,13 @@ export default async function PortalDashboard() {
                 <li key={item.id} className="flex flex-wrap items-center justify-between gap-3 py-3.5">
                   <div>
                     <p className="text-[14px] text-white">{item.name}</p>
-                    <p className="mt-0.5 text-[12px] text-white/40">{item.email}</p>
+                    <p className="mt-0.5 text-[12px] text-white/55">{item.email}</p>
                   </div>
                   <div className="flex items-center gap-3">
-                    <span className="rounded-full border border-white/10 px-3 py-1 font-display text-[10px] uppercase tracking-[0.12em] text-white/50">
+                    <span className="rounded-full border border-white/10 px-3 py-1 font-display text-[10px] uppercase tracking-[0.12em] text-white/55">
                       {item.status}
                     </span>
-                    <span className="font-display text-[11px] text-white/30">
+                    <span className="font-display text-[11px] text-white/55">
                       {formatDate(item.created_at)}
                     </span>
                   </div>

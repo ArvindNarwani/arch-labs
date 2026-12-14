@@ -18,7 +18,7 @@ export default function Page() {
         <div className="container-shell max-w-[900px]">
           <p className="label mb-6">Legal</p>
           <h1 className="headline text-[clamp(2.2rem,6vw,4rem)] text-white">Privacy Policy</h1>
-          <p className="mt-5 text-[15px] text-white/50">Last updated: December 11, 2026</p>
+          <p className="mt-5 text-[15px] text-white/55">Last updated: December 11, 2026</p>
           <div className="mt-10 rounded-2xl border border-white/10 bg-white/[0.02] p-7 sm:p-10">
             <p className="text-[15px] leading-[1.9] text-[#b8b8bd]">
               This page explains how <span className="text-white">{brand.name}</span> (&quot;we&quot;, &quot;us&quot;) handles information and the terms for using
@@ -50,7 +50,7 @@ export default function Page() {
             <p className="mt-4 text-[15px] leading-[1.9] text-[#b8b8bd]">You can request access, correction, or deletion of your personal information by emailing us. We will respond within a reasonable time.</p>
           </div>
             <div className="mt-12 border-t border-white/10 pt-6">
-              <Link href="/" className="font-display text-sm text-[var(--accent)] hover:underline">← Back to home</Link>
+              <Link href="/" className="font-display text-sm text-[var(--accent)] hover:underline">â† Back to home</Link>
             </div>
           </div>
         </div>

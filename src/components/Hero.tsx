@@ -73,7 +73,7 @@ export default function Hero() {
               variants={reveal}
               initial="hidden"
               animate="show"
-              className="headline text-[clamp(3rem,8.5vw,7.6rem)] text-white/35"
+              className="headline text-[clamp(3rem,8.5vw,7.6rem)] text-white/55"
             >
               You grow<span className="text-[var(--accent)]">.</span>
             </motion.h1>
@@ -111,14 +111,14 @@ export default function Hero() {
             variants={reveal}
             initial="hidden"
             animate="show"
-            className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 font-display text-[11px] tracking-[0.22em] text-white/45 uppercase"
+            className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 font-display text-[11px] tracking-[0.22em] text-white/55 uppercase"
           >
             <span className="text-[var(--accent)]">Build</span>
             <span className="h-px w-6 bg-white/20" />
             <span className="text-[var(--accent)]">Grow</span>
             <span className="h-px w-6 bg-white/20" />
             <span className="text-[var(--accent)]">Train</span>
-            <span className="ml-2 hidden sm:inline text-white/25 normal-case tracking-normal">— the Arch Labs way</span>
+            <span className="ml-2 hidden sm:inline text-white/55 normal-case tracking-normal">â€” the Arch Labs way</span>
           </motion.div>
         </div>
 
@@ -135,14 +135,14 @@ export default function Hero() {
                 {s.value}
                 <span className="text-[var(--accent)]">{s.suffix}</span>
               </p>
-              <p className="mt-2 text-[11px] tracking-[0.14em] text-white/45 uppercase">{s.label}</p>
+              <p className="mt-2 text-[11px] tracking-[0.14em] text-white/55 uppercase">{s.label}</p>
             </div>
           ))}
         </motion.div>
 
         <a
           href="#services"
-          className="absolute bottom-10 right-6 hidden lg:inline-flex items-center gap-3 font-display text-[11px] tracking-[0.25em] text-white/40 uppercase transition-colors hover:text-[var(--accent)]"
+          className="absolute bottom-10 right-6 hidden lg:inline-flex items-center gap-3 font-display text-[11px] tracking-[0.25em] text-white/55 uppercase transition-colors hover:text-[var(--accent)]"
         >
           <span className="flex h-12 w-12 items-center justify-center rounded-full border border-white/15">
             <ArrowDown className="h-4 w-4 animate-bounce" />

@@ -16,7 +16,7 @@ const STATUS_STYLE: Record<string, string> = {
   new: "border-[var(--accent)]/30 bg-[var(--accent)]/[0.08] text-[var(--accent)]",
   qualified: "border-sky-300/30 bg-sky-300/[0.08] text-sky-200",
   won: "border-emerald-300/30 bg-emerald-300/[0.08] text-emerald-200",
-  lost: "border-white/15 bg-white/[0.03] text-white/40",
+  lost: "border-white/15 bg-white/[0.03] text-white/55",
   spam: "border-red-400/25 bg-red-400/[0.06] text-red-200",
 };
 
@@ -77,7 +77,7 @@ export default async function InquiriesPage({
       ) : null}
 
       {inquiries.length === 0 ? (
-        <div className="mt-8 rounded-2xl border border-white/10 bg-white/[0.02] p-8 text-[14px] text-white/40">
+        <div className="mt-8 rounded-2xl border border-white/10 bg-white/[0.02] p-8 text-[14px] text-white/55">
           No inquiries yet.
         </div>
       ) : (
@@ -92,12 +92,12 @@ export default async function InquiriesPage({
                   <p className="text-[15px] font-medium text-white">
                     {item.name}
                     {item.company ? (
-                      <span className="ml-2 text-[12px] text-white/35">{item.company}</span>
+                      <span className="ml-2 text-[12px] text-white/55">{item.company}</span>
                     ) : null}
                   </p>
-                  <p className="mt-0.5 text-[12px] text-white/40">
+                  <p className="mt-0.5 text-[12px] text-white/55">
                     {item.email}
-                    {item.phone ? ` · ${item.phone}` : ""}
+                    {item.phone ? ` Â· ${item.phone}` : ""}
                   </p>
                 </div>
                 <div className="flex items-center gap-3">
@@ -108,7 +108,7 @@ export default async function InquiriesPage({
                   >
                     {item.status}
                   </span>
-                  <span className="font-display text-[11px] text-white/30">
+                  <span className="font-display text-[11px] text-white/55">
                     {formatDate(item.created_at)}
                   </span>
                   <span className="text-[var(--accent)] transition-transform group-open:rotate-45">
@@ -122,18 +122,18 @@ export default async function InquiriesPage({
                   {item.services.map((service) => (
                     <span
                       key={service}
-                      className="rounded-full border border-white/10 px-3 py-1 font-display text-[10px] uppercase tracking-[0.1em] text-white/50"
+                      className="rounded-full border border-white/10 px-3 py-1 font-display text-[10px] uppercase tracking-[0.1em] text-white/55"
                     >
                       {service}
                     </span>
                   ))}
                   {item.budget_range ? (
-                    <span className="rounded-full border border-white/10 px-3 py-1 font-display text-[10px] uppercase tracking-[0.1em] text-white/50">
+                    <span className="rounded-full border border-white/10 px-3 py-1 font-display text-[10px] uppercase tracking-[0.1em] text-white/55">
                       {item.budget_range}
                     </span>
                   ) : null}
                   {item.timeline ? (
-                    <span className="rounded-full border border-white/10 px-3 py-1 font-display text-[10px] uppercase tracking-[0.1em] text-white/50">
+                    <span className="rounded-full border border-white/10 px-3 py-1 font-display text-[10px] uppercase tracking-[0.1em] text-white/55">
                       {item.timeline}
                     </span>
                   ) : null}
@@ -151,7 +151,7 @@ export default async function InquiriesPage({
                 <form action={updateInquiry} className="mt-5 flex flex-wrap items-end gap-3 border-t border-white/5 pt-5">
                   <input type="hidden" name="id" value={item.id} />
                   <label className="block">
-                    <span className="mb-1.5 block font-display text-[10px] uppercase tracking-[0.14em] text-white/40">Status</span>
+                    <span className="mb-1.5 block font-display text-[10px] uppercase tracking-[0.14em] text-white/55">Status</span>
                     <select
                       name="status"
                       defaultValue={item.status}
@@ -163,12 +163,12 @@ export default async function InquiriesPage({
                     </select>
                   </label>
                   <label className="block min-w-[220px] flex-1">
-                    <span className="mb-1.5 block font-display text-[10px] uppercase tracking-[0.14em] text-white/40">Notes</span>
+                    <span className="mb-1.5 block font-display text-[10px] uppercase tracking-[0.14em] text-white/55">Notes</span>
                     <input
                       name="notes"
                       defaultValue={item.notes ?? ""}
-                      placeholder="Call summary, next step…"
-                      className="w-full rounded-lg border border-white/10 bg-[#0f1115] px-3 py-2 text-[13px] text-white placeholder:text-white/25 outline-none focus:border-[var(--accent)]/50"
+                      placeholder="Call summary, next stepâ€¦"
+                      className="w-full rounded-lg border border-white/10 bg-[#0f1115] px-3 py-2 text-[13px] text-white placeholder:text-white/55 outline-none focus:border-[var(--accent)]/50"
                     />
                   </label>
                   <button type="submit" className="rounded-full border border-white/15 px-4 py-2 font-display text-[11px] uppercase tracking-[0.12em] text-white/65 transition-colors hover:border-[var(--accent)]/40 hover:text-[var(--accent)]">

@@ -58,7 +58,7 @@ export default async function BlogPage() {
           <h1 className="headline max-w-[980px] text-[clamp(2.4rem,6vw,5rem)] text-white">
             Building.
             <br />
-            <span className="text-white/35">And what we learn.</span>
+            <span className="text-white/55">And what we learn.</span>
           </h1>
           <p className="body-lg mt-6 max-w-[680px]">
             Practical notes on web products, SEO, performance, and data
@@ -72,7 +72,7 @@ export default async function BlogPage() {
                 href={`/blog/category/${category.slug}`}
                 className="rounded-full border border-white/15 px-4 py-2 font-display text-[12px] text-white/60 transition-colors hover:border-[var(--accent)]/40 hover:text-[var(--accent)]"
               >
-                {category.name} <span className="text-white/30">({category.count})</span>
+                {category.name} <span className="text-white/55">({category.count})</span>
               </Link>
             ))}
           </div>
@@ -82,7 +82,7 @@ export default async function BlogPage() {
               href={`/blog/${featured.slug}`}
               className="group mt-12 block rounded-2xl border border-white/10 bg-gradient-to-b from-white/[0.06] to-white/[0.015] p-8 transition-all duration-500 hover:border-[var(--accent)]/30 sm:p-10"
             >
-              <div className="flex flex-wrap items-center gap-3 font-display text-[11px] uppercase tracking-[0.18em] text-white/40">
+              <div className="flex flex-wrap items-center gap-3 font-display text-[11px] uppercase tracking-[0.18em] text-white/55">
                 <span className="rounded-full border border-[var(--accent)]/25 bg-[var(--accent)]/[0.06] px-3 py-1.5 text-[var(--accent)]">
                   Featured
                 </span>
@@ -111,7 +111,7 @@ export default async function BlogPage() {
                 href={`/blog/${post.slug}`}
                 className="group flex flex-col rounded-2xl border border-white/10 bg-white/[0.02] p-7 transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--accent)]/25"
               >
-                <div className="flex flex-wrap items-center gap-3 font-display text-[10px] uppercase tracking-[0.18em] text-white/40">
+                <div className="flex flex-wrap items-center gap-3 font-display text-[10px] uppercase tracking-[0.18em] text-white/55">
                   {post.tags.map((tag) => (
                     <span key={tag} className="text-[var(--accent)]/80">
                       {tag}
@@ -125,16 +125,16 @@ export default async function BlogPage() {
                 <p className="mt-3 flex-1 text-[14px] leading-[1.8] text-[#a8a8ad]">
                   {post.excerpt}
                 </p>
-                <div className="mt-6 flex items-center justify-between border-t border-white/10 pt-4 font-display text-[12px] text-white/40">
+                <div className="mt-6 flex items-center justify-between border-t border-white/10 pt-4 font-display text-[12px] text-white/55">
                   <span>{formatDate(post.date)}</span>
-                  <ArrowUpRight className="h-4 w-4 text-white/30 transition-all group-hover:text-[var(--accent)]" />
+                  <ArrowUpRight className="h-4 w-4 text-white/55 transition-all group-hover:text-[var(--accent)]" />
                 </div>
               </Link>
             ))}
           </div>
 
           <div className="mt-14 rounded-2xl border border-white/10 bg-white/[0.02] p-8">
-            <p className="font-display text-[11px] font-semibold uppercase tracking-[0.24em] text-white/40">
+            <p className="font-display text-[11px] font-semibold uppercase tracking-[0.24em] text-white/55">
               More coming
             </p>
             <p className="mt-3 max-w-[620px] text-[15px] leading-[1.8] text-[#b8b8bd]">

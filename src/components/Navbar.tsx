@@ -33,15 +33,15 @@ export default function Navbar() {
       )}
     >
       <div className="container-shell flex items-center justify-between gap-6">
-        <Link href="/" className="relative z-10 flex items-center gap-3 group" aria-label="Arch Labs home">
+        <Link href="/" className="relative z-10 flex items-center gap-3 group">
           <div className="relative h-10 w-10 overflow-hidden rounded-md bg-white/95 p-0.5 ring-1 ring-white/20 transition-transform duration-300 group-hover:scale-105">
-            <Image src="/arch-logo.jpg" alt="Arch Labs logo" fill sizes="40px" className="object-contain" priority />
+            <Image src="/arch-logo.jpg" alt="" fill sizes="40px" className="object-contain" priority />
           </div>
           <div className="leading-none">
             <span className="block font-display text-[15px] font-semibold tracking-[0.18em] text-white uppercase">
               Arch <span className="text-[var(--accent)]">Labs</span>
             </span>
-            <span className="mt-1 block text-[9px] tracking-[0.28em] text-white/45 uppercase">Software Studio</span>
+            <span className="mt-1 block text-[9px] tracking-[0.28em] text-white/55 uppercase">Software Studio</span>
           </div>
         </Link>
 
@@ -96,7 +96,7 @@ export default function Navbar() {
                 <span className="text-[11px] tracking-[0.2em] text-[var(--accent)]">0{i + 1}</span>
                 {item.label}
               </span>
-              <ArrowUpRight className="h-4 w-4 text-white/30 transition-all group-hover:text-[var(--accent)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              <ArrowUpRight className="h-4 w-4 text-white/55 transition-all group-hover:text-[var(--accent)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>
           ))}
           <div className="mt-4">

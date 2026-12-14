@@ -91,7 +91,7 @@ export default async function BlogCategoryPage({ params }: Props) {
                 href={`/blog/${post.slug}`}
                 className="group flex flex-col rounded-2xl border border-white/10 bg-white/[0.02] p-7 transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--accent)]/25"
               >
-                <div className="flex flex-wrap items-center gap-3 font-display text-[10px] uppercase tracking-[0.18em] text-white/40">
+                <div className="flex flex-wrap items-center gap-3 font-display text-[10px] uppercase tracking-[0.18em] text-white/55">
                   <span className="text-[var(--accent)]/80">{post.category}</span>
                   <span>{formatDate(post.date)}</span>
                   <span>{post.readingTime} read</span>
@@ -102,9 +102,9 @@ export default async function BlogCategoryPage({ params }: Props) {
                 <p className="mt-3 flex-1 text-[14px] leading-[1.8] text-[#a8a8ad]">
                   {post.excerpt}
                 </p>
-                <div className="mt-6 flex items-center justify-between border-t border-white/10 pt-4 font-display text-[12px] text-white/40">
+                <div className="mt-6 flex items-center justify-between border-t border-white/10 pt-4 font-display text-[12px] text-white/55">
                   <span>Read post</span>
-                  <ArrowUpRight className="h-4 w-4 text-white/30 transition-all group-hover:text-[var(--accent)]" />
+                  <ArrowUpRight className="h-4 w-4 text-white/55 transition-all group-hover:text-[var(--accent)]" />
                 </div>
               </Link>
             ))}
@@ -120,7 +120,7 @@ export default async function BlogCategoryPage({ params }: Props) {
                 <Link
                   key={c.slug}
                   href={`/blog/category/${c.slug}`}
-                  className="font-display text-sm text-white/50 hover:text-white"
+                  className="font-display text-sm text-white/55 hover:text-white"
                 >
                   {c.name}
                 </Link>

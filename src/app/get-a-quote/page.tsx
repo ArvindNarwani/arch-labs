@@ -60,7 +60,7 @@ export default function GetAQuotePage({
           <h1 className="headline max-w-[900px] text-[clamp(2.4rem,6vw,5rem)] text-white">
             Tell us what
             <br />
-            <span className="text-white/35">you&apos;re building.</span>
+            <span className="text-white/55">you&apos;re building.</span>
           </h1>
           <p className="body-lg mt-6 max-w-[700px]">
             The more context you share, the more useful our first reply will be.
@@ -88,7 +88,7 @@ export default function GetAQuotePage({
               </div>
 
               <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-7">
-                <p className="font-display text-[11px] font-semibold uppercase tracking-[0.24em] text-white/40">
+                <p className="font-display text-[11px] font-semibold uppercase tracking-[0.24em] text-white/55">
                   Prefer a direct line?
                 </p>
                 <div className="mt-5 space-y-3">

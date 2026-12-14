@@ -18,7 +18,7 @@ export default function ServiceFaq({ items }: { items: ServiceFaqItem[] }) {
       <JsonLd data={schema} />
       <p className="label mb-6">FAQ</p>
       <h2 className="headline text-[clamp(1.8rem,4vw,3rem)] text-white">
-        Questions. <span className="text-white/35">Answered.</span>
+        Questions. <span className="text-white/55">Answered.</span>
       </h2>
       <div className="mt-8 space-y-3">
         {items.map((item) => (

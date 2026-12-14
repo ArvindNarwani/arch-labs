@@ -93,7 +93,7 @@ export default function Contact({ faqs }: { faqs: { q: string; a: string }[] }) 
                   <Mail className="h-5 w-5" />
                 </span>
                 <span>
-                  <span className="block font-display text-[11px] tracking-[0.2em] text-white/40 uppercase">Email</span>
+                  <span className="block font-display text-[11px] tracking-[0.2em] text-white/55 uppercase">Email</span>
                   <span className="mt-1 block text-[15px]">{brand.email}</span>
                 </span>
               </a>
@@ -102,7 +102,7 @@ export default function Contact({ faqs }: { faqs: { q: string; a: string }[] }) 
                   <MessageCircle className="h-5 w-5" />
                 </span>
                 <span>
-                  <span className="block font-display text-[11px] tracking-[0.2em] text-white/40 uppercase">WhatsApp</span>
+                  <span className="block font-display text-[11px] tracking-[0.2em] text-white/55 uppercase">WhatsApp</span>
                   <span className="mt-1 block text-[15px]">{brand.phone}</span>
                 </span>
               </a>
@@ -111,14 +111,14 @@ export default function Contact({ faqs }: { faqs: { q: string; a: string }[] }) 
                   <MapPin className="h-5 w-5" />
                 </span>
                 <span>
-                  <span className="block font-display text-[11px] tracking-[0.2em] text-white/40 uppercase">Location</span>
+                  <span className="block font-display text-[11px] tracking-[0.2em] text-white/55 uppercase">Location</span>
                   <span className="mt-1 block text-[15px]">{brand.location}</span>
                 </span>
               </div>
             </div>
 
             <div className="mt-14 space-y-4">
-              <p className="font-display text-[11px] font-semibold tracking-[0.25em] text-white/40 uppercase">Quick answers</p>
+              <p className="font-display text-[11px] font-semibold tracking-[0.25em] text-white/55 uppercase">Quick answers</p>
               {faqs.slice(0, 2).map((f) => (
                 <details key={f.q} className="group rounded-xl border border-white/10 bg-white/[0.02] p-5">
                   <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-[15px] font-medium text-white/90">
@@ -171,14 +171,14 @@ export default function Contact({ faqs }: { faqs: { q: string; a: string }[] }) 
                   required
                   rows={6}
                   placeholder="Tell us about your project, goals, and timeline..."
-                  className="w-full resize-y rounded-xl border border-white/10 bg-[#0f1115] px-4 py-3.5 text-[15px] leading-[1.7] text-white placeholder:text-white/25 outline-none transition-colors focus:border-[var(--accent)]/50"
+                  className="w-full resize-y rounded-xl border border-white/10 bg-[#0f1115] px-4 py-3.5 text-[15px] leading-[1.7] text-white placeholder:text-white/55 outline-none transition-colors focus:border-[var(--accent)]/50"
                 />
               </label>
 
               {status === "sent" && (
                 <div className="flex items-start gap-3 rounded-xl border border-[var(--accent)]/25 bg-[var(--accent)]/[0.06] px-4 py-3 text-[14px] text-white/85">
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent)]" />
-                  <span>Message sent. We’ll get back within 24 hours.</span>
+                  <span>Message sent. Weâ€™ll get back within 24 hours.</span>
                 </div>
               )}
               {status === "error" && (
@@ -189,7 +189,7 @@ export default function Contact({ faqs }: { faqs: { q: string; a: string }[] }) 
               )}
 
               <div className="flex flex-col gap-4 pt-2 sm:flex-row sm:items-center sm:justify-between">
-                <p className="text-[12px] leading-[1.7] text-white/35 max-w-[300px]">
+                <p className="text-[12px] leading-[1.7] text-white/55 max-w-[300px]">
                   By sending, you agree to our{" "}
                   <a href="/privacy" className="underline hover:text-white/60">Privacy Policy</a>.
                   No spam, ever.
@@ -241,7 +241,7 @@ function Field({
         onChange={onChange}
         placeholder={placeholder}
         required={required}
-        className="w-full rounded-xl border border-white/10 bg-[#0f1115] px-4 py-3.5 text-[15px] text-white placeholder:text-white/25 outline-none transition-colors focus:border-[var(--accent)]/50"
+        className="w-full rounded-xl border border-white/10 bg-[#0f1115] px-4 py-3.5 text-[15px] text-white placeholder:text-white/55 outline-none transition-colors focus:border-[var(--accent)]/50"
       />
     </label>
   );

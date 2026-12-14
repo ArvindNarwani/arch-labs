@@ -26,7 +26,7 @@ const STATUS_STYLE: Record<string, string> = {
 };
 
 const inputClass =
-  "w-full rounded-xl border border-white/10 bg-[#0f1115] px-4 py-3 text-[14px] text-white placeholder:text-white/25 outline-none transition-colors focus:border-[var(--accent)]/50";
+  "w-full rounded-xl border border-white/10 bg-[#0f1115] px-4 py-3 text-[14px] text-white placeholder:text-white/55 outline-none transition-colors focus:border-[var(--accent)]/50";
 
 function formatDate(value: string) {
   return new Date(value).toLocaleDateString("en-US", {
@@ -87,7 +87,7 @@ export default async function ReportsPage({
           action={uploadReport}
           className="mt-8 rounded-2xl border border-white/10 bg-white/[0.02] p-6 sm:p-8"
         >
-          <p className="font-display text-[10px] uppercase tracking-[0.22em] text-white/40">
+          <p className="font-display text-[10px] uppercase tracking-[0.22em] text-white/55">
             Upload a report
           </p>
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
@@ -122,7 +122,7 @@ export default async function ReportsPage({
           </div>
           <label className="mt-4 block">
             <span className="mb-2 block font-display text-[11px] uppercase tracking-[0.16em] text-white/55">
-              File (PDF, CSV, TXT, MD, JSON, DOCX, PNG, JPG · max 10 MB)
+              File (PDF, CSV, TXT, MD, JSON, DOCX, PNG, JPG Â· max 10 MB)
             </span>
             <input
               type="file"
@@ -140,8 +140,8 @@ export default async function ReportsPage({
 
       {reports.length === 0 ? (
         <div className="mt-6 rounded-2xl border border-white/10 bg-white/[0.02] p-8">
-          <p className="text-[14px] text-white/50">No reports yet.</p>
-          <p className="mt-2 max-w-[620px] text-[13px] leading-[1.75] text-white/35">
+          <p className="text-[14px] text-white/55">No reports yet.</p>
+          <p className="mt-2 max-w-[620px] text-[13px] leading-[1.75] text-white/55">
             Uploaded reports appear here with a private, expiring download link.
           </p>
         </div>
@@ -152,12 +152,12 @@ export default async function ReportsPage({
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <p className="text-[14px] text-white">{report.title}</p>
-                  <p className="mt-0.5 text-[12px] text-white/35">
+                  <p className="mt-0.5 text-[12px] text-white/55">
                     {TYPE_LABEL[report.type] ?? report.type}
                     {report.period_start
-                      ? ` · ${report.period_start} → ${report.period_end ?? "now"}`
+                      ? ` Â· ${report.period_start} â†’ ${report.period_end ?? "now"}`
                       : ""}
-                    {" · "}
+                    {" Â· "}
                     {formatDate(report.created_at)}
                   </p>
                 </div>

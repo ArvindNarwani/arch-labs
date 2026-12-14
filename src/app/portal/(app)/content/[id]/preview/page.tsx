@@ -40,7 +40,7 @@ export default async function PreviewContentPage({
           <BlogPostView post={toBlogPost(data as unknown as BlogRow)} />
         </div>
       ) : (
-        <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-8 text-[14px] text-white/50">
+        <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-8 text-[14px] text-white/55">
           Public preview is wired for blog posts first. {data.type.replace("_", " ")} templates
           come with the rest of the CMS integration.
         </div>

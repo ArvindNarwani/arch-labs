@@ -62,7 +62,7 @@ export default async function MfaPage({
                 required
                 autoFocus
                 placeholder="000000"
-                className="w-full rounded-xl border border-white/10 bg-[#0f1115] px-4 py-3.5 font-mono text-[18px] tracking-[0.35em] text-white placeholder:text-white/20 outline-none transition-colors focus:border-[var(--accent)]/50"
+                className="w-full rounded-xl border border-white/10 bg-[#0f1115] px-4 py-3.5 font-mono text-[18px] tracking-[0.35em] text-white placeholder:text-white/55 outline-none transition-colors focus:border-[var(--accent)]/50"
               />
             </label>
             <button type="submit" className="btn-primary w-full justify-center">
@@ -72,9 +72,9 @@ export default async function MfaPage({
 
           <Link
             href="/portal/login"
-            className="mt-5 inline-block font-display text-[11px] uppercase tracking-[0.14em] text-white/35 hover:text-white"
+            className="mt-5 inline-block font-display text-[11px] uppercase tracking-[0.14em] text-white/55 hover:text-white"
           >
-            ← Back to sign in
+            â† Back to sign in
           </Link>
         </div>
       </div>

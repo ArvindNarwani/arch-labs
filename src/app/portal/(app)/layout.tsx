@@ -62,7 +62,7 @@ export default async function PortalAppLayout({
           <div className="flex items-center gap-4">
             <Link href="/portal" className="font-display text-[14px] font-semibold uppercase tracking-[0.18em] text-white">
               Arch <span className="text-[var(--accent)]">Labs</span>
-              <span className="ml-2 font-normal normal-case tracking-normal text-white/35">Portal</span>
+              <span className="ml-2 font-normal normal-case tracking-normal text-white/55">Portal</span>
             </Link>
             <span className="rounded-full border border-[var(--accent)]/25 bg-[var(--accent)]/[0.06] px-3 py-1 font-display text-[10px] uppercase tracking-[0.14em] text-[var(--accent)]">
               {ROLE_LABEL[profile.role] ?? profile.role}
@@ -70,7 +70,7 @@ export default async function PortalAppLayout({
           </div>
 
           <div className="flex items-center gap-4">
-            <span className="hidden text-[13px] text-white/50 sm:inline">
+            <span className="hidden text-[13px] text-white/55 sm:inline">
               {profile.name || profile.email}
             </span>
             <form action={signOut}>

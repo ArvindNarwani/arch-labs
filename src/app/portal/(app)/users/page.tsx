@@ -9,7 +9,7 @@ const ROLES = [
 ];
 
 const inputClass =
-  "w-full rounded-xl border border-white/10 bg-[#0f1115] px-4 py-3 text-[14px] text-white placeholder:text-white/25 outline-none transition-colors focus:border-[var(--accent)]/50";
+  "w-full rounded-xl border border-white/10 bg-[#0f1115] px-4 py-3 text-[14px] text-white placeholder:text-white/55 outline-none transition-colors focus:border-[var(--accent)]/50";
 
 type Profile = {
   id: string;
@@ -68,7 +68,7 @@ export default async function UsersPage({
         action={createTeamMember}
         className="mt-8 rounded-2xl border border-white/10 bg-white/[0.02] p-6 sm:p-8"
       >
-        <p className="font-display text-[10px] uppercase tracking-[0.22em] text-white/40">
+        <p className="font-display text-[10px] uppercase tracking-[0.22em] text-white/55">
           Add a person
         </p>
         <div className="mt-5 grid gap-4 sm:grid-cols-2">
@@ -95,7 +95,7 @@ export default async function UsersPage({
             <input type="text" name="password" required minLength={12} placeholder="Share it privately" className={inputClass} />
           </label>
         </div>
-        <p className="mt-4 text-[12px] leading-[1.7] text-white/35">
+        <p className="mt-4 text-[12px] leading-[1.7] text-white/55">
           Email invites will replace temporary passwords once a transactional
           email sender is configured.
         </p>
@@ -105,7 +105,7 @@ export default async function UsersPage({
       </form>
 
       <div className="mt-8 overflow-hidden rounded-2xl border border-white/10">
-        <div className="hidden bg-white/[0.03] px-5 py-3 font-display text-[10px] uppercase tracking-[0.16em] text-white/40 sm:grid sm:grid-cols-[1.2fr_1fr_1fr] sm:gap-4">
+        <div className="hidden bg-white/[0.03] px-5 py-3 font-display text-[10px] uppercase tracking-[0.16em] text-white/55 sm:grid sm:grid-cols-[1.2fr_1fr_1fr] sm:gap-4">
           <span>Person</span>
           <span>Role</span>
           <span>Status</span>
@@ -120,10 +120,10 @@ export default async function UsersPage({
                 <p className="truncate text-white">
                   {user.name || user.email}
                   {user.id === profile.id ? (
-                    <span className="ml-2 text-[11px] text-white/30">you</span>
+                    <span className="ml-2 text-[11px] text-white/55">you</span>
                   ) : null}
                 </p>
-                <p className="mt-0.5 truncate text-[11px] text-white/35">{user.email}</p>
+                <p className="mt-0.5 truncate text-[11px] text-white/55">{user.email}</p>
               </div>
 
               <form action={changeRole} className="flex flex-wrap items-center gap-2">
@@ -147,7 +147,7 @@ export default async function UsersPage({
                   className={
                     user.status === "active"
                       ? "rounded-full border border-[var(--accent)]/25 bg-[var(--accent)]/[0.06] px-3 py-1 font-display text-[10px] uppercase tracking-[0.12em] text-[var(--accent)]"
-                      : "rounded-full border border-white/15 px-3 py-1 font-display text-[10px] uppercase tracking-[0.12em] text-white/40"
+                      : "rounded-full border border-white/15 px-3 py-1 font-display text-[10px] uppercase tracking-[0.12em] text-white/55"
                   }
                 >
                   {user.status}
@@ -157,7 +157,7 @@ export default async function UsersPage({
                   <input type="hidden" name="status" value={user.status === "active" ? "inactive" : "active"} />
                   <button
                     type="submit"
-                    className="rounded-full border border-white/15 px-3 py-1.5 font-display text-[10px] uppercase tracking-[0.1em] text-white/45 transition-colors hover:border-white/35 hover:text-white"
+                    className="rounded-full border border-white/15 px-3 py-1.5 font-display text-[10px] uppercase tracking-[0.1em] text-white/55 transition-colors hover:border-white/35 hover:text-white"
                   >
                     {user.status === "active" ? "Deactivate" : "Reactivate"}
                   </button>

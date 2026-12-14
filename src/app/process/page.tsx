@@ -9,7 +9,7 @@ import { process as steps } from "@/lib/data";
 export const metadata: Metadata = {
   title: "Process",
   description:
-    "How Arch Labs works — Discover, Design & Plan, Build & Execute, Review & QA, Launch & Support. Clear scope, weekly progress, and a clean handover.",
+    "How Arch Labs works â€” Discover, Design & Plan, Build & Execute, Review & QA, Launch & Support. Clear scope, weekly progress, and a clean handover.",
   alternates: { canonical: "/process" },
   openGraph: {
     title: "How Arch Labs Works | Process",
@@ -51,10 +51,10 @@ export default function ProcessPage() {
           <h1 className="headline max-w-[980px] text-[clamp(2.4rem,6vw,5rem)] text-white">
             Five steps.
             <br />
-            <span className="text-white/35">No surprises.</span>
+            <span className="text-white/55">No surprises.</span>
           </h1>
           <p className="body-lg mt-6 max-w-[720px]">
-            A clear path from first conversation to launch — with defined inputs,
+            A clear path from first conversation to launch â€” with defined inputs,
             outputs, and decision points at every step. You always know what
             happens next, who owns it, and what you get.
           </p>
@@ -84,7 +84,7 @@ export default function ProcessPage() {
                 <p className="mt-2 font-display text-sm font-semibold text-white">
                   {step.title}
                 </p>
-                <p className="mt-1 text-[12px] text-white/45">{step.duration}</p>
+                <p className="mt-1 text-[12px] text-white/55">{step.duration}</p>
               </a>
             ))}
           </div>
@@ -196,7 +196,7 @@ function StepList({
 }) {
   return (
     <div>
-      <p className="font-display text-[10px] font-semibold uppercase tracking-[0.22em] text-white/40">
+      <p className="font-display text-[10px] font-semibold uppercase tracking-[0.22em] text-white/55">
         {title}
       </p>
       <ul className="mt-4 space-y-3">
@@ -209,7 +209,7 @@ function StepList({
               className={
                 accent
                   ? "mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--accent)]"
-                  : "mt-0.5 h-3.5 w-3.5 shrink-0 text-white/30"
+                  : "mt-0.5 h-3.5 w-3.5 shrink-0 text-white/55"
               }
             />
             <span>{item}</span>

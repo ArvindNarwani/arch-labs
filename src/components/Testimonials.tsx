@@ -31,7 +31,7 @@ export default function Testimonials({ items }: { items: Item[] }) {
             >
               Built on
               <br />
-              <span className="text-white/35">standards, not hype.</span>
+              <span className="text-white/55">standards, not hype.</span>
             </motion.h2>
           </div>
           <motion.p
@@ -41,7 +41,7 @@ export default function Testimonials({ items }: { items: Item[] }) {
             transition={{ duration: 0.8, delay: 0.1, ease }}
             className="body-lg max-w-[560px] lg:justify-self-end"
           >
-            No fake hype. Just the standards we bring to every project — the same ones we used to ship real products like LifeInno.pk.
+            No fake hype. Just the standards we bring to every project â€” the same ones we used to ship real products like LifeInno.pk.
           </motion.p>
         </div>
 
@@ -61,7 +61,7 @@ export default function Testimonials({ items }: { items: Item[] }) {
               </p>
               <footer className="mt-8 border-t border-white/10 pt-6">
                 <p className="font-display text-sm font-semibold text-white">{t.name}</p>
-                <p className="mt-1 text-[12px] tracking-wide text-white/45">{t.role}</p>
+                <p className="mt-1 text-[12px] tracking-wide text-white/55">{t.role}</p>
               </footer>
             </motion.blockquote>
           ))}

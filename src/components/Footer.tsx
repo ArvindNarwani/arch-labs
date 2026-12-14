@@ -42,7 +42,7 @@ export default function Footer() {
                 <span className="block font-display text-[15px] font-semibold tracking-[0.18em] text-white uppercase">
                   Arch <span className="text-[var(--accent)]">Labs</span>
                 </span>
-                <span className="mt-1 block text-[9px] tracking-[0.28em] text-white/45 uppercase">Software Studio</span>
+                <span className="mt-1 block text-[9px] tracking-[0.28em] text-white/55 uppercase">Software Studio</span>
               </div>
             </div>
             <p className="mt-6 max-w-[340px] text-[14px] leading-[1.9] text-[#a1a1a6]">
@@ -56,7 +56,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <p className="font-display text-[11px] font-semibold tracking-[0.22em] text-white/40 uppercase">Navigate</p>
+            <p className="font-display text-[11px] font-semibold tracking-[0.22em] text-white/55 uppercase">Navigate</p>
             <ul className="mt-5 space-y-3">
               {nav.map((n) => (
                 <li key={n.href}>
@@ -69,7 +69,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <p className="font-display text-[11px] font-semibold tracking-[0.22em] text-white/40 uppercase">Services</p>
+            <p className="font-display text-[11px] font-semibold tracking-[0.22em] text-white/55 uppercase">Services</p>
             <ul className="mt-5 space-y-3 text-[14px] text-white/65">
               <li><Link href="/services/web-development" className="transition-colors hover:text-[var(--accent)]">Web Development</Link></li>
               <li><Link href="/services/seo" className="transition-colors hover:text-[var(--accent)]">SEO &amp; Performance</Link></li>
@@ -80,7 +80,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <p className="font-display text-[11px] font-semibold tracking-[0.22em] text-white/40 uppercase">Contact</p>
+            <p className="font-display text-[11px] font-semibold tracking-[0.22em] text-white/55 uppercase">Contact</p>
             <ul className="mt-5 space-y-3 text-[14px] text-white/65">
               <li>
                 <a href={`mailto:${brand.email}`} className="transition-colors hover:text-[var(--accent)] break-words">
@@ -104,10 +104,10 @@ export default function Footer() {
         </div>
 
         <div className="mt-14 flex flex-col gap-4 border-t border-white/10 pt-8 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-[13px] text-white/35">
-          © {new Date().getFullYear()} {brand.name}. Crafted by {brand.owner}.
+          <p className="text-[13px] text-white/55">
+          Â© {new Date().getFullYear()} {brand.name}. Crafted by {brand.owner}.
           </p>
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[12px] text-white/35">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[12px] text-white/55">
             <Link href="/privacy" className="transition-colors hover:text-[var(--accent)]">Privacy</Link>
             <Link href="/terms" className="transition-colors hover:text-[var(--accent)]">Terms</Link>
             <Link href="/security" className="transition-colors hover:text-[var(--accent)]">Security</Link>
@@ -115,8 +115,8 @@ export default function Footer() {
             <a href="/rss.xml" className="transition-colors hover:text-[var(--accent)]">RSS</a>
             <a href="/portal" className="transition-colors hover:text-[var(--accent)]">Team login</a>
           </div>
-          <p className="font-display text-[11px] tracking-[0.2em] text-white/30 uppercase">
-            Build <span className="text-[var(--accent)]">•</span> Grow <span className="text-[var(--accent)]">•</span> Train
+          <p className="font-display text-[11px] tracking-[0.2em] text-white/55 uppercase">
+            Build <span className="text-[var(--accent)]">â€¢</span> Grow <span className="text-[var(--accent)]">â€¢</span> Train
           </p>
         </div>
       </div>

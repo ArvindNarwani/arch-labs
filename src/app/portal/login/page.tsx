@@ -21,7 +21,7 @@ export default function LoginPage({
       <div className="w-full max-w-[420px]">
         <Link
           href="/"
-          className="mb-8 inline-flex items-center gap-2 font-display text-[12px] uppercase tracking-[0.2em] text-white/40 transition-colors hover:text-white"
+          className="mb-8 inline-flex items-center gap-2 font-display text-[12px] uppercase tracking-[0.2em] text-white/55 transition-colors hover:text-white"
         >
           <ArrowLeft className="h-4 w-4" /> arch-labs.studio
         </Link>
@@ -64,7 +64,7 @@ export default function LoginPage({
                 name="email"
                 required
                 autoComplete="email"
-                className="w-full rounded-xl border border-white/10 bg-[#0f1115] px-4 py-3.5 text-[15px] text-white outline-none transition-colors placeholder:text-white/25 focus:border-[var(--accent)]/50"
+                className="w-full rounded-xl border border-white/10 bg-[#0f1115] px-4 py-3.5 text-[15px] text-white outline-none transition-colors placeholder:text-white/55 focus:border-[var(--accent)]/50"
                 placeholder="you@arch-labs.studio"
               />
             </label>
@@ -77,8 +77,8 @@ export default function LoginPage({
                 name="password"
                 required
                 autoComplete="current-password"
-                className="w-full rounded-xl border border-white/10 bg-[#0f1115] px-4 py-3.5 text-[15px] text-white outline-none transition-colors placeholder:text-white/25 focus:border-[var(--accent)]/50"
-                placeholder="••••••••••••"
+                className="w-full rounded-xl border border-white/10 bg-[#0f1115] px-4 py-3.5 text-[15px] text-white outline-none transition-colors placeholder:text-white/55 focus:border-[var(--accent)]/50"
+                placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
               />
             </label>
             <button
@@ -90,7 +90,7 @@ export default function LoginPage({
             </button>
           </form>
 
-          <p className="mt-6 text-[12px] leading-[1.7] text-white/35">
+          <p className="mt-6 text-[12px] leading-[1.7] text-white/55">
             No account? Ask an admin to invite you. Password resets are handled
             by your portal admin.
           </p>

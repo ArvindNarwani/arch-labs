@@ -8,7 +8,7 @@ import { brand } from "@/lib/data";
 export const metadata: Metadata = {
   title: "Cookie Policy",
   description:
-    "Cookie Policy for Arch Labs (arch-labs.studio) — what cookies and similar technologies the site uses and how to control them.",
+    "Cookie Policy for Arch Labs (arch-labs.studio) â€” what cookies and similar technologies the site uses and how to control them.",
   alternates: { canonical: "/cookie-policy" },
 };
 
@@ -50,7 +50,7 @@ export default function CookiePolicyPage() {
           <h1 className="headline text-[clamp(2.2rem,6vw,4rem)] text-white">
             Cookie Policy
           </h1>
-          <p className="mt-5 text-[15px] text-white/50">
+          <p className="mt-5 text-[15px] text-white/55">
             Last updated: December 12, 2026
           </p>
 
@@ -85,7 +85,7 @@ export default function CookiePolicyPage() {
             <div className="mt-5 overflow-x-auto">
               <table className="w-full min-w-[640px] border-collapse text-left text-[13px]">
                 <thead>
-                  <tr className="border-b border-white/10 text-white/50">
+                  <tr className="border-b border-white/10 text-white/55">
                     <th className="py-3 pr-4 font-display font-semibold uppercase tracking-[0.14em]">
                       Category
                     </th>
@@ -156,7 +156,7 @@ export default function CookiePolicyPage() {
                 href="/"
                 className="font-display text-sm text-[var(--accent)] hover:underline"
               >
-                ← Back to home
+                â† Back to home
               </Link>
             </div>
           </div>

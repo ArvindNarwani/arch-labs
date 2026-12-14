@@ -24,10 +24,10 @@ export default async function ServicesPage() {
           <h1 className="headline max-w-[980px] text-[clamp(2.4rem,6vw,5rem)] text-white">
             Three specialties.
             <br />
-            <span className="text-white/35">Built for real outcomes.</span>
+            <span className="text-white/55">Built for real outcomes.</span>
           </h1>
           <p className="body-lg mt-6 max-w-[680px]">
-            We don’t do everything. We do three things exceptionally well — build powerful web products, grow them with SEO, and train AI with precise data annotation.
+            We donâ€™t do everything. We do three things exceptionally well â€” build powerful web products, grow them with SEO, and train AI with precise data annotation.
           </p>
 
           <div className="mt-14 grid gap-5 lg:grid-cols-3">
@@ -40,12 +40,12 @@ export default async function ServicesPage() {
                     <div className="flex h-14 w-14 items-center justify-center rounded-xl border border-[var(--accent)]/20 bg-[var(--accent)]/[0.07] text-[var(--accent)]">
                       <Icon className="h-6 w-6" />
                     </div>
-                    <span className="font-display text-[12px] tracking-[0.2em] text-white/25">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="font-display text-[12px] tracking-[0.2em] text-white/55">{String(i + 1).padStart(2, "0")}</span>
                   </div>
                   <p className="mt-10 font-display text-[11px] font-semibold tracking-[0.28em] text-[var(--accent)] uppercase">{s.pillar}</p>
                   <h2 className="mt-3 font-display text-2xl font-semibold tracking-tight text-white">{s.title}</h2>
                   <p className="mt-4 text-[15px] leading-[1.85] text-[#a8a8ad]">{s.summary}</p>
-                  <div className="mt-8 flex items-center gap-2 font-display text-[13px] font-medium text-white/50 transition-colors duration-300 group-hover:text-[var(--accent)]">
+                  <div className="mt-8 flex items-center gap-2 font-display text-[13px] font-medium text-white/55 transition-colors duration-300 group-hover:text-[var(--accent)]">
                     <span>Explore service</span>
                     <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </div>
@@ -57,7 +57,7 @@ export default async function ServicesPage() {
           <div className="mt-16 rounded-2xl border border-[var(--accent)]/20 bg-[var(--accent)]/[0.04] p-8 sm:p-10 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <h3 className="font-display text-2xl font-semibold text-white">Not sure what you need?</h3>
-              <p className="mt-2 text-[15px] text-[#b8b8bd]">Tell us your goal — we’ll recommend the right path within 24 hours.</p>
+              <p className="mt-2 text-[15px] text-[#b8b8bd]">Tell us your goal â€” weâ€™ll recommend the right path within 24 hours.</p>
             </div>
             <Link href="/get-a-quote" className="btn-primary self-start">Start a project <ArrowUpRight className="h-4 w-4" /></Link>
           </div>

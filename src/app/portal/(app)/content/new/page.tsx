@@ -61,7 +61,7 @@ export default function NewContentPage({
             required
             minLength={2}
             placeholder="e.g. Why we deliver in five steps"
-            className="w-full rounded-xl border border-white/10 bg-[#0f1115] px-4 py-3 text-[14px] text-white placeholder:text-white/25 outline-none focus:border-[var(--accent)]/50"
+            className="w-full rounded-xl border border-white/10 bg-[#0f1115] px-4 py-3 text-[14px] text-white placeholder:text-white/55 outline-none focus:border-[var(--accent)]/50"
           />
         </label>
 
@@ -72,7 +72,7 @@ export default function NewContentPage({
           <input
             name="slug"
             placeholder="Generated from the title"
-            className="w-full rounded-xl border border-white/10 bg-[#0f1115] px-4 py-3 text-[14px] text-white placeholder:text-white/25 outline-none focus:border-[var(--accent)]/50"
+            className="w-full rounded-xl border border-white/10 bg-[#0f1115] px-4 py-3 text-[14px] text-white placeholder:text-white/55 outline-none focus:border-[var(--accent)]/50"
           />
         </label>
 

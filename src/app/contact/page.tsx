@@ -38,6 +38,7 @@ export default async function ContactPage() {
     <main className="min-h-screen bg-[#07080a]">
       <JsonLd data={contactSchema} />
       <Navbar />
+      <h1 className="sr-only">Contact Arch Labs</h1>
       <div className="pt-16 sm:pt-20">
         <Contact faqs={faqs} />
       </div>

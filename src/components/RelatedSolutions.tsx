@@ -9,7 +9,7 @@ export default function RelatedSolutions({ items }: { items: Solution[] }) {
     <div className="mt-16">
       <p className="label mb-6">Packages</p>
       <h2 className="headline text-[clamp(1.8rem,4vw,3rem)] text-white">
-        Fixed scope. <span className="text-white/35">Clear outcomes.</span>
+        Fixed scope. <span className="text-white/55">Clear outcomes.</span>
       </h2>
       <div className="mt-8 grid gap-5 md:grid-cols-2">
         {items.map((solution) => (
@@ -22,7 +22,7 @@ export default function RelatedSolutions({ items }: { items: Solution[] }) {
               <h3 className="font-display text-xl font-semibold text-white">
                 {solution.name}
               </h3>
-              <ArrowUpRight className="h-4 w-4 text-white/25 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--accent)]" />
+              <ArrowUpRight className="h-4 w-4 text-white/55 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--accent)]" />
             </div>
             <p className="mt-2 text-[13px] font-medium text-[var(--accent)]">
               {solution.outcome}
@@ -30,7 +30,7 @@ export default function RelatedSolutions({ items }: { items: Solution[] }) {
             <p className="mt-3 flex-1 text-[13px] leading-[1.75] text-[#a8a8ad]">
               {solution.description}
             </p>
-            <div className="mt-5 flex items-center justify-between border-t border-white/10 pt-4 font-display text-[11px] text-white/45">
+            <div className="mt-5 flex items-center justify-between border-t border-white/10 pt-4 font-display text-[11px] text-white/55">
               <span>{solution.timeline}</span>
               <span className="text-white/80">{solution.pricing}</span>
             </div>
