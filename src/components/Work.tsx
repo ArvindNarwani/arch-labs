@@ -4,11 +4,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
-import { projects } from "@/lib/data";
+import type { CmsProject } from "@/lib/cms";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
-export default function Work() {
+export default function Work({ items }: { items: CmsProject[] }) {
   return (
     <section id="work" className="section-pad bg-[#0b0d10]">
       <div className="container-shell">
@@ -47,7 +47,7 @@ export default function Work() {
         </div>
 
         <div className="mt-16 space-y-6">
-          {projects.map((p, i) => (
+          {items.map((p, i) => (
             <motion.article
               key={p.name}
               initial={{ opacity: 0, y: 36 }}

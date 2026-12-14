@@ -4,7 +4,7 @@ import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { projects } from "@/lib/data";
+import { getCaseStudies } from "@/lib/cms";
 
 export const metadata: Metadata = {
   title: "Work",
@@ -12,7 +12,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/work" },
 };
 
-export default function WorkPage() {
+export default async function WorkPage() {
+  const projects = await getCaseStudies();
   return (
     <main className="min-h-screen bg-[#07080a]">
       <Navbar />

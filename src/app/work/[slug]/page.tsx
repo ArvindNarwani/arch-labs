@@ -5,15 +5,17 @@ import { notFound } from "next/navigation";
 import { ArrowUpRight, CheckCircle2 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { projects } from "@/lib/data";
+import { getCaseStudies } from "@/lib/cms";
 
 type Props = { params: { slug: string } };
 
-export function generateStaticParams() {
+export async function generateStaticParams() {
+  const projects = await getCaseStudies();
   return projects.map((p) => ({ slug: p.slug }));
 }
 
-export function generateMetadata({ params }: Props): Metadata {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const projects = await getCaseStudies();
   const p = projects.find((x) => x.slug === params.slug);
   if (!p) return {};
   return {
@@ -29,7 +31,8 @@ export function generateMetadata({ params }: Props): Metadata {
   };
 }
 
-export default function CaseStudy({ params }: Props) {
+export default async function CaseStudy({ params }: Props) {
+  const projects = await getCaseStudies();
   const p = projects.find((x) => x.slug === params.slug);
   if (!p) notFound();
 

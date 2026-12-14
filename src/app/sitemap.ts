@@ -1,13 +1,13 @@
 import type { MetadataRoute } from "next";
-import { projects } from "@/lib/data";
 import { blogCategories } from "@/lib/blog";
-import { getBlogPosts, getSolutions } from "@/lib/cms";
+import { getBlogPosts, getCaseStudies, getSolutions } from "@/lib/cms";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = "https://arch-labs.studio";
   const now = new Date();
   const posts = await getBlogPosts();
   const solutions = await getSolutions();
+  const projects = await getCaseStudies();
   const routes = [
     "",
     "/work",

@@ -8,13 +8,14 @@ import About from "@/components/About";
 import Testimonials from "@/components/Testimonials";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
-import { getFaqs, getServices, getTestimonials } from "@/lib/cms";
+import { getFaqs, getServices, getTestimonials, getCaseStudies } from "@/lib/cms";
 
 export default async function Home() {
-  const [services, testimonials, faqs] = await Promise.all([
+  const [services, testimonials, faqs, projects] = await Promise.all([
     getServices(),
     getTestimonials(),
     getFaqs(),
+    getCaseStudies(),
   ]);
 
   return (
@@ -23,7 +24,7 @@ export default async function Home() {
       <Hero />
       <Marquee />
       <Services items={services} />
-      <Work />
+      <Work items={projects} />
       <Process />
       <About />
       <Testimonials items={testimonials} />

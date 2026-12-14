@@ -2,6 +2,7 @@ import { cache } from "react";
 import {
   blogPosts as fallbackPosts,
   faqs as fallbackFaqs,
+  projects as fallbackProjects,
   solutions as fallbackSolutions,
   testimonials as fallbackTestimonials,
   type BlogPost,
@@ -289,5 +290,79 @@ export const getFaqs = cache(async (): Promise<CmsFaq[]> => {
       .filter((item) => item.a);
   } catch {
     return fallbackFaqs;
+  }
+});
+
+export type CmsProject = (typeof fallbackProjects)[number];
+
+type WorkRow = {
+  slug: string;
+  title: string;
+  excerpt: string | null;
+  case_studies:
+    | {
+        client_name: string | null;
+        anonymized: boolean | null;
+        challenge: string | null;
+        solution: unknown;
+        results: unknown;
+        tools: string[] | null;
+        category: string | null;
+        outcome: string | null;
+        live_url: string | null;
+        hero_image_url: string | null;
+      }
+    | {
+        client_name: string | null;
+        anonymized: boolean | null;
+        challenge: string | null;
+        solution: unknown;
+        results: unknown;
+        tools: string[] | null;
+        category: string | null;
+        outcome: string | null;
+        live_url: string | null;
+        hero_image_url: string | null;
+      }[]
+    | null;
+};
+
+function toStringArray(value: unknown): string[] {
+  return Array.isArray(value) ? value.filter((v): v is string => typeof v === "string") : [];
+}
+
+export const getCaseStudies = cache(async (): Promise<CmsProject[]> => {
+  const supabase = createPublicClient();
+  if (!supabase) return fallbackProjects;
+
+  try {
+    const { data, error } = await supabase
+      .from("content_items")
+      .select("slug,title,excerpt,case_studies(client_name,anonymized,challenge,solution,results,tools,category,outcome,live_url,hero_image_url)")
+      .eq("type", "case_study")
+      .eq("status", "published")
+      .order("sort_order", { ascending: true });
+
+    if (error || !data) return fallbackProjects;
+
+    return (data as unknown as WorkRow[]).map((row) => {
+      const meta = Array.isArray(row.case_studies) ? row.case_studies[0] : row.case_studies;
+      const named = meta?.client_name && !meta?.anonymized ? meta.client_name : "Confidential client";
+      return {
+        slug: row.slug,
+        name: named,
+        category: meta?.category ?? "",
+        description: row.excerpt ?? "",
+        tags: meta?.tools ?? [],
+        outcome: meta?.outcome ?? "",
+        href: meta?.live_url ?? "",
+        image: meta?.hero_image_url ?? "",
+        challenge: meta?.challenge ?? "",
+        solution: toStringArray(meta?.solution),
+        results: toStringArray(meta?.results),
+      };
+    });
+  } catch {
+    return fallbackProjects;
   }
 });
