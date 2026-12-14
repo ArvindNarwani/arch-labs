@@ -19,6 +19,8 @@
 # misc
 .DS_Store
 *.pem
+menu-checks-*.png
+tests/e2e/e2e-*.txt
 
 # debug
 npm-debug.log*
