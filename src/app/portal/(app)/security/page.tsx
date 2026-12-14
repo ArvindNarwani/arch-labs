@@ -118,12 +118,19 @@ export default async function SecurityPage({
           At least 12 characters. Your current password is required.
         </p>
         <form action={changePassword} className="mt-5 grid gap-4 sm:grid-cols-2">
-          <label className="block sm:col-span-2">
-            <span className="mb-2 block font-display text-[11px] uppercase tracking-[0.16em] text-white/55">
-              Current password
-            </span>
-            <input type="password" name="current" required autoComplete="current-password" className={inputClass} />
-          </label>
+          {verified.length === 0 ? (
+            <label className="block sm:col-span-2">
+              <span className="mb-2 block font-display text-[11px] uppercase tracking-[0.16em] text-white/55">
+                Current password
+              </span>
+              <input type="password" name="current" required autoComplete="current-password" className={inputClass} />
+            </label>
+          ) : (
+            <p className="text-[12px] leading-[1.7] text-white/35 sm:col-span-2">
+              Two-factor is enabled, so your verified session authorizes this
+              change. No current password needed.
+            </p>
+          )}
           <label className="block">
             <span className="mb-2 block font-display text-[11px] uppercase tracking-[0.16em] text-white/55">
               New password

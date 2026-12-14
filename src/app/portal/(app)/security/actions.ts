@@ -19,11 +19,19 @@ export async function changePassword(formData: FormData) {
   if (next !== confirm) fail("New passwords do not match.");
   if (next === current) fail("Choose a password different from the current one.");
 
-  const { error: reauthError } = await supabase.auth.signInWithPassword({
-    email: user.email,
-    password: current,
-  });
-  if (reauthError) fail("Current password is incorrect.");
+  const { data: factors } = await supabase.auth.mfa.listFactors();
+  const hasVerifiedFactor = (factors?.all ?? []).some((f) => f.status === "verified");
+
+  // Re-authenticating with the password would drop an MFA session back to
+  // AAL1, and Supabase requires AAL2 to change a password when MFA is on.
+  // With a verified factor, the AAL2 session is the stronger proof.
+  if (!hasVerifiedFactor) {
+    const { error: reauthError } = await supabase.auth.signInWithPassword({
+      email: user.email,
+      password: current,
+    });
+    if (reauthError) fail("Current password is incorrect.");
+  }
 
   const { error } = await supabase.auth.updateUser({ password: next });
   if (error) fail(error.message);
