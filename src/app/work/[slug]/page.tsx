@@ -17,7 +17,7 @@ export function generateMetadata({ params }: Props): Metadata {
   const p = projects.find((x) => x.slug === params.slug);
   if (!p) return {};
   return {
-    title: `${p.name} Case Study`,
+    title: `${p.name} | Project`,
     description: p.description,
     alternates: { canonical: `/work/${p.slug}` },
     openGraph: {
@@ -81,7 +81,7 @@ export default function CaseStudy({ params }: Props) {
           </div>
 
           <div className="mt-6 rounded-2xl border border-[var(--accent)]/15 bg-[var(--accent)]/[0.04] p-8">
-            <p className="font-display text-[11px] font-semibold tracking-[0.25em] text-[var(--accent)] uppercase">Results</p>
+            <p className="font-display text-[11px] font-semibold tracking-[0.25em] text-[var(--accent)] uppercase">Outcomes</p>
             <div className="mt-6 grid gap-4 sm:grid-cols-3">
               {p.results.map((r) => (
                 <div key={r} className="rounded-xl border border-white/10 bg-[#0b0d10]/40 p-5">
@@ -93,7 +93,7 @@ export default function CaseStudy({ params }: Props) {
 
           <div className="mt-16 rounded-2xl border border-white/10 bg-white/[0.02] p-8 sm:p-10 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h2 className="font-display text-2xl font-semibold text-white">Want results like this?</h2>
+              <h2 className="font-display text-2xl font-semibold text-white">Want something like this?</h2>
               <p className="mt-2 text-[15px] text-[#b8b8bd]">Tell us what you’re building. We’ll reply within 24 hours.</p>
             </div>
             <div className="flex flex-wrap gap-3">

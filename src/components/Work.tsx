@@ -98,7 +98,7 @@ export default function Work() {
                     <span>Delivered by Arch Labs</span>
                   </span>
                   <Link href={`/work/${p.slug}`} className="inline-flex items-center gap-1.5 text-[var(--accent)] hover:underline">
-                    Case study <ArrowUpRight className="h-4 w-4" />
+                    Project <ArrowUpRight className="h-4 w-4" />
                   </Link>
                   {p.href ? (
                     <a href={p.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-white/60 hover:text-white transition-colors">

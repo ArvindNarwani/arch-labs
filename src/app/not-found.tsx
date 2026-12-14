@@ -6,7 +6,7 @@ import Footer from "@/components/Footer";
 const quickLinks = [
   { label: "Services", href: "/services", note: "Build, Grow, Train" },
   { label: "Solutions", href: "/solutions", note: "Fixed-scope packages" },
-  { label: "Work", href: "/work", note: "Case studies" },
+  { label: "Work", href: "/work", note: "Selected work" },
   { label: "Process", href: "/process", note: "How we deliver" },
   { label: "Blog", href: "/blog", note: "Field notes" },
   { label: "Contact", href: "/contact", note: "Start a project" },

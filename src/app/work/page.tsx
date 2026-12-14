@@ -27,6 +27,9 @@ export default function WorkPage() {
           <p className="body-lg mt-6 max-w-[680px]">
             A look at the products we&apos;ve built and improved — focused on clarity, performance, and results that matter.
           </p>
+          <p className="mt-4 max-w-[680px] text-[13px] leading-[1.75] text-white/35">
+            These are project examples. Formal case studies with measured results are published only with client permission.
+          </p>
 
           <div className="mt-16 space-y-6">
             {projects.map((p) => (
@@ -48,7 +51,7 @@ export default function WorkPage() {
                     ))}
                   </div>
                   <div className="mt-10 flex flex-wrap items-center gap-4 font-display text-sm">
-                    <Link href={`/work/${p.slug}`} className="inline-flex items-center gap-2 text-[var(--accent)] hover:underline">View case study <ArrowUpRight className="h-4 w-4" /></Link>
+                    <Link href={`/work/${p.slug}`} className="inline-flex items-center gap-2 text-[var(--accent)] hover:underline">View project <ArrowUpRight className="h-4 w-4" /></Link>
                     {p.href ? <a href={p.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-white/60 hover:text-white">Visit live site <ArrowUpRight className="h-4 w-4" /></a> : null}
                   </div>
                 </div>
