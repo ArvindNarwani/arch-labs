@@ -49,6 +49,46 @@ export async function middleware(request: NextRequest) {
     return NextResponse.redirect(redirectUrl);
   }
 
+  // Two-factor policy: Admins and Reviewers must enroll; anyone with a
+  // verified factor must complete the challenge before using the portal.
+  if (isPortal && user) {
+    const exempt =
+      isLogin || path === "/portal/mfa" || path.startsWith("/portal/security");
+
+    if (!exempt) {
+      const { data: profile } = await supabase
+        .from("profiles")
+        .select("role,status")
+        .eq("id", user.id)
+        .maybeSingle();
+
+      if (profile && profile.status === "active") {
+        const [{ data: factors }, { data: aal }] = await Promise.all([
+          supabase.auth.mfa.listFactors(),
+          supabase.auth.mfa.getAuthenticatorAssuranceLevel(),
+        ]);
+
+        const verified = (factors?.all ?? []).filter((f) => f.status === "verified");
+
+        if (verified.length > 0 && aal?.nextLevel === "aal2" && aal.currentLevel !== "aal2") {
+          const redirectUrl = request.nextUrl.clone();
+          redirectUrl.pathname = "/portal/mfa";
+          redirectUrl.search = "";
+          redirectUrl.searchParams.set("next", path);
+          return NextResponse.redirect(redirectUrl);
+        }
+
+        if (verified.length === 0 && (profile.role === "admin" || profile.role === "reviewer")) {
+          const redirectUrl = request.nextUrl.clone();
+          redirectUrl.pathname = "/portal/security";
+          redirectUrl.search = "";
+          redirectUrl.searchParams.set("required", "1");
+          return NextResponse.redirect(redirectUrl);
+        }
+      }
+    }
+  }
+
   if (isPortal) {
     response.headers.set("X-Robots-Tag", "noindex, nofollow");
   }
