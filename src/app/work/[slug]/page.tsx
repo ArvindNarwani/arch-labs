@@ -63,7 +63,7 @@ export default function CaseStudy({ params }: Props) {
               <p className="font-display text-[11px] font-semibold tracking-[0.25em] text-[var(--accent)] uppercase">The challenge</p>
               <p className="mt-5 text-[15px] leading-[1.9] text-[#b8b8bd]">{p.challenge}</p>
               <div className="mt-8 border-t border-white/10 pt-6">
-                <p className="font-display text-[11px] tracking-[0.2em] text-white/40 uppercase">Outcome</p>
+                <p className="font-display text-[11px] tracking-[0.2em] text-white/55 uppercase">Outcome</p>
                 <p className="mt-2 font-display text-lg text-white">{p.outcome}</p>
               </div>
             </div>

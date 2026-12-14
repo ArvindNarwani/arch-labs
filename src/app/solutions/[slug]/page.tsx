@@ -140,7 +140,7 @@ export default async function SolutionPage({ params }: Props) {
 
             <div className="space-y-6">
               <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-7">
-                <p className="font-display text-[10px] font-semibold uppercase tracking-[0.24em] text-white/40">
+                <p className="font-display text-[10px] font-semibold uppercase tracking-[0.24em] text-white/55">
                   Ideal for
                 </p>
                 <p className="mt-3 text-[14px] leading-[1.8] text-[#b8b8bd]">
