@@ -158,3 +158,36 @@ Fill these before starting:
 - Services to push first: [web dev / SEO / annotation]
 - Willing to cold-call: [yes / no]
 - Existing contacts or past clients who can refer: [ ]
+
+## 11. Promoting the free site check (/audit)
+
+The audit is the easiest “yes” in outreach: it is free and specific.
+
+- **Cold email:** “I noticed [specific issue] on [company]’s site. I can send a short prioritized list for free if you want it.”
+- **LinkedIn:** “Happy to send a free 5-point check on [company]’s site. Want it?”
+- **Local WhatsApp:** “I can check your website for free and tell you what to fix first. Send me the link?”
+- **When they say yes:** ask for the URL and email, run the five checks, reply within 24 hours with **3 findings + one paid next step**. Always end with a single, small next step.
+- **Track it:** every audit goes in the tracker with `offer = Free site check`, and its UTM link is `?utm_source=[channel]&utm_medium=[medium]&utm_campaign=free-audit`.
+
+## 12. 30-day calendar
+
+| Week | Focus | Touches | Output |
+|---|---|---|---|
+| 1 | Build 75 contacts (25 per segment) + 25 first emails | 25 | 5 audits promised |
+| 2 | 100 touches + LinkedIn connects | 100 | 8–12 replies |
+| 3 | 100 touches + first posts | 100 | 2–4 calls |
+| 4 | 100 touches + follow-ups + review | 100 | 1–2 proposals |
+
+Review every Friday: reply rate by channel and segment. Double down on the best one, rewrite the worst.
+
+## 13. Discovery call script (15 minutes)
+
+1. **Context (2 min):** “Thanks for the time. What made you reply?”
+2. **Questions (5 min):**
+   - What is the goal in the next 3 months?
+   - What is broken today that made you look?
+   - Who decides, and what budget range is realistic?
+   - Is there a date you need this by?
+3. **Reflect + outline (5 min):** repeat the problem in your words, outline the smallest plan that solves it, give a rough range (never a firm price on a call).
+4. **Next step (3 min):** “I’ll send a one-page proposal by [day]. If it looks right, we start with Discover. If not, I’ll tell you what I’d do instead.”
+5. **Log it:** update the tracker the same day, while the notes are fresh.
