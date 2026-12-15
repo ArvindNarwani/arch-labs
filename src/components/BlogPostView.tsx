@@ -49,7 +49,7 @@ export default function BlogPostView({
       <p className="body-lg mt-5">{post.excerpt}</p>
 
       <div className="mt-10 border-y border-white/10 py-4 font-display text-[12px] text-white/55">
-        By <span className="text-white/80">{brand.owner}</span> Â· {brand.name} Â·
+        By <span className="text-white/80">{brand.owner}</span> · {brand.name} ·
         Karachi, Pakistan
       </div>
 
@@ -127,7 +127,7 @@ export default function BlogPostView({
 
       <div className="mt-12">
         <Link href="/blog" className="font-display text-sm text-[var(--accent)] hover:underline">
-          â† All posts
+          ← All posts
         </Link>
       </div>
     </>

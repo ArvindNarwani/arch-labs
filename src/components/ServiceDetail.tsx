@@ -106,7 +106,7 @@ export default async function ServiceDetail({ slug }: { slug: string }) {
 
       <div className="mt-10">
         <Link href="/services" className="font-display text-sm text-[var(--accent)] hover:underline">
-          â† All services
+          ← All services
         </Link>
       </div>
     </>

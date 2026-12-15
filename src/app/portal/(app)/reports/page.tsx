@@ -122,7 +122,7 @@ export default async function ReportsPage({
           </div>
           <label className="mt-4 block">
             <span className="mb-2 block font-display text-[11px] uppercase tracking-[0.16em] text-white/55">
-              File (PDF, CSV, TXT, MD, JSON, DOCX, PNG, JPG Â· max 10 MB)
+              File (PDF, CSV, TXT, MD, JSON, DOCX, PNG, JPG · max 10 MB)
             </span>
             <input
               type="file"
@@ -155,9 +155,9 @@ export default async function ReportsPage({
                   <p className="mt-0.5 text-[12px] text-white/55">
                     {TYPE_LABEL[report.type] ?? report.type}
                     {report.period_start
-                      ? ` Â· ${report.period_start} â†’ ${report.period_end ?? "now"}`
+                      ? ` · ${report.period_start} → ${report.period_end ?? "now"}`
                       : ""}
-                    {" Â· "}
+                    {" · "}
                     {formatDate(report.created_at)}
                   </p>
                 </div>

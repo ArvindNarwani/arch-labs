@@ -85,7 +85,7 @@ export default async function SecurityPage({
                     {factor.friendly_name ?? "Authenticator"}
                   </p>
                   <p className="mt-0.5 text-[11px] text-white/55">
-                    {factor.factor_type} Â· {factor.status}
+                    {factor.factor_type} · {factor.status}
                   </p>
                 </div>
                 <form action={disableMfa}>

@@ -74,7 +74,7 @@ export default async function MfaPage({
             href="/portal/login"
             className="mt-5 inline-block font-display text-[11px] uppercase tracking-[0.14em] text-white/55 hover:text-white"
           >
-            â† Back to sign in
+            ← Back to sign in
           </Link>
         </div>
       </div>
