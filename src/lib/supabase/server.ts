@@ -6,6 +6,9 @@ export function isSupabaseConfigured(): boolean {
 }
 
 export function createClient() {
+  // Resolve the request store first: in a build with no env this marks the
+  // route dynamic instead of failing page collection.
+  const cookieStore = cookies();
   const url = process.env.SUPABASE_URL;
   const key = process.env.SUPABASE_ANON_KEY;
   if (!url || !key) {
@@ -13,8 +16,6 @@ export function createClient() {
       "Supabase is not configured. Set SUPABASE_URL and SUPABASE_ANON_KEY.",
     );
   }
-
-  const cookieStore = cookies();
 
   return createServerClient(url, key, {
     cookies: {

@@ -4,6 +4,8 @@ import { ShieldCheck } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { challengeMfa } from "./actions";
 
+export const dynamic = "force-dynamic";
+
 export default async function MfaPage({
   searchParams,
 }: {

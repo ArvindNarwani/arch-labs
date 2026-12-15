@@ -4,6 +4,8 @@ import { LogOut } from "lucide-react";
 import { getSession } from "@/lib/portal/session";
 import { signOut } from "../actions";
 
+export const dynamic = "force-dynamic";
+
 const NAV = [
   { href: "/portal", label: "Dashboard" },
   { href: "/portal/content", label: "Content" },
