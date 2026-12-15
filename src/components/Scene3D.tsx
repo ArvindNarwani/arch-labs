@@ -2,7 +2,7 @@
 
 import { useRef, useMemo, useEffect, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { Float, MeshDistortMaterial, Sparkles, PerspectiveCamera } from "@react-three/drei";
+import { Float, Environment, MeshDistortMaterial, Sparkles, PerspectiveCamera } from "@react-three/drei";
 import * as THREE from "three";
 
 function ArchMonument() {
@@ -38,7 +38,7 @@ function ArchMonument() {
       {/* Core architectural form */}
       <Float speed={1.4} rotationIntensity={0.25} floatIntensity={0.6}>
         <mesh ref={core} castShadow receiveShadow>
-          <torusKnotGeometry args={[1.05, 0.28, 128, 16, 2, 5]} />
+          <torusKnotGeometry args={[1.05, 0.28, 220, 32, 2, 5]} />
           <MeshDistortMaterial
             color="#c8f06a"
             metalness={0.85}
@@ -52,13 +52,13 @@ function ArchMonument() {
 
       {/* Outer structural ring */}
       <mesh ref={ring1}>
-        <torusGeometry args={[2.1, 0.025, 16, 96]} />
+        <torusGeometry args={[2.1, 0.025, 24, 140]} />
         <meshStandardMaterial color="#f5f5f2" metalness={0.9} roughness={0.2} transparent opacity={0.55} />
       </mesh>
 
       {/* Second ring */}
       <mesh ref={ring2} rotation={[Math.PI / 2, 0, 0]}>
-        <torusGeometry args={[1.75, 0.018, 16, 96]} />
+        <torusGeometry args={[1.75, 0.018, 24, 140]} />
         <meshStandardMaterial color="#7dd3fc" metalness={0.9} roughness={0.15} transparent opacity={0.35} />
       </mesh>
 
@@ -147,38 +147,24 @@ function useMedia(query: string) {
 export default function Scene3D() {
   const reduced = useMedia("(prefers-reduced-motion: reduce)");
   const coarse = useMedia("(pointer: coarse)");
-  const wrapRef = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(true);
-
-  // Stop rendering once the hero scrolls away; the rest of the page is then free.
-  useEffect(() => {
-    const el = wrapRef.current;
-    if (!el || typeof IntersectionObserver === "undefined") return;
-    const observer = new IntersectionObserver(
-      ([entry]) => setVisible(entry.isIntersecting),
-      { rootMargin: "120px" },
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
   return (
-    <div ref={wrapRef} className="absolute inset-0 z-0" aria-hidden="true">
+    <div className="absolute inset-0 z-0" aria-hidden="true">
       <Canvas
-        dpr={reduced ? [1, 1] : coarse ? [1, 1.25] : [1, 1.5]}
+        dpr={reduced ? [1, 1] : coarse ? [1, 1.25] : [1, 1.75]}
         gl={{ antialias: !reduced, alpha: true, powerPreference: "high-performance" }}
         style={{ background: "transparent" }}
-        frameloop={reduced ? "demand" : visible ? "always" : "demand"}
+        frameloop={reduced ? "demand" : "always"}
       >
         <PerspectiveCamera makeDefault position={[0, 0, 6.5]} fov={45} />
-        <ambientLight intensity={0.6} />
-        <directionalLight position={[5, 5, 5]} intensity={1.6} color="#ffffff" />
-        <pointLight position={[-4, 2, 3]} intensity={22} color="#c8f06a" distance={12} />
-        <pointLight position={[4, -2, 2]} intensity={10} color="#7dd3fc" distance={10} />
-        <spotLight position={[0, 6, 4]} intensity={14} angle={0.5} penumbra={1} color="#ffffff" />
+        <ambientLight intensity={0.45} />
+        <directionalLight position={[5, 5, 5]} intensity={1.2} color="#ffffff" />
+        <pointLight position={[-4, 2, 3]} intensity={18} color="#c8f06a" distance={12} />
+        <pointLight position={[4, -2, 2]} intensity={8} color="#7dd3fc" distance={10} />
+        <spotLight position={[0, 6, 4]} intensity={12} angle={0.5} penumbra={1} color="#ffffff" />
         <ArchMonument />
         {!reduced && <Particles />}
         {!reduced && <Sparkles count={coarse ? 24 : 60} scale={[10, 6, 6]} size={1.5} speed={0.25} color="#c8f06a" opacity={0.35} />}
+        <Environment preset="city" />
       </Canvas>
       {/* soft vignette / blend */}
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_65%_50%,rgba(200,240,106,0.10),transparent_60%)]" />

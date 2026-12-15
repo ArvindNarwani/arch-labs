@@ -1,7 +1,6 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { brand, stats } from "@/lib/data";
@@ -27,32 +26,10 @@ const reveal = {
 };
 
 export default function Hero() {
-  const [showScene, setShowScene] = useState(false);
-
-  // The 3D hero is a desktop enhancement. Phones, reduced-motion users, and
-  // low-core devices get the lightweight backdrop instead of the three.js chunk.
-  useEffect(() => {
-    const fine = window.matchMedia("(pointer: fine)").matches;
-    const coarse = window.matchMedia("(pointer: coarse)").matches;
-    const touch = navigator.maxTouchPoints > 0;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const cores = navigator.hardwareConcurrency ?? 4;
-    if (!fine || coarse || touch || reduced || cores < 4) return;
-    const id = window.setTimeout(() => setShowScene(true), 500);
-    return () => window.clearTimeout(id);
-  }, []);
-
   return (
     <section id="home" className="relative min-h-[100svh] overflow-hidden bg-[#07080a] pt-28">
-      {/* 3D scene, or its static stand-in */}
-      {showScene ? (
-        <Scene3D />
-      ) : (
-        <div className="absolute inset-0 z-0" aria-hidden="true">
-          <div className="absolute right-[10%] top-1/2 h-[420px] w-[420px] -translate-y-1/2 rounded-full bg-[var(--accent)]/10 blur-[120px]" />
-          <div className="absolute right-[22%] top-[30%] h-[220px] w-[220px] rounded-full bg-sky-300/5 blur-[90px]" />
-        </div>
-      )}
+      {/* 3D scene */}
+      <Scene3D />
 
       {/* grid texture */}
       <div
