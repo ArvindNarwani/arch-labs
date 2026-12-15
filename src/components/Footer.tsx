@@ -28,6 +28,9 @@ export default function Footer() {
             </a>
             <div className="flex flex-wrap gap-3">
               <a href="/get-a-quote" className="btn-outline !px-5 !py-3 !text-[12px]">Get a quote</a>
+              <a href="/audit" className="inline-flex items-center gap-2 px-2 py-3 font-display text-[12px] text-white/50 transition-colors hover:text-[var(--accent)]">
+                or a free site check <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
             </div>
           </div>
         </div>
