@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, ClipboardCheck, FileText, Inbox } from "lucide-react";
+import { ArrowUpRight, ClipboardCheck, FileText, Inbox, Target } from "lucide-react";
 import { getSession } from "@/lib/portal/session";
 
 function formatDate(value: string) {
@@ -19,6 +19,7 @@ export default async function PortalDashboard() {
     .select("*", { count: "exact", head: true });
 
   let inquiryCount = 0;
+  let leadCount = 0;
   let pendingReports = 0;
   let recent: {
     id: string;
@@ -30,12 +31,16 @@ export default async function PortalDashboard() {
   }[] = [];
 
   if (profile.role !== "team_member") {
-    const [inq, rep, latest] = await Promise.all([
+    const [inq, rep, lead, latest] = await Promise.all([
       supabase.from("inquiries").select("*", { count: "exact", head: true }),
       supabase
         .from("reports")
         .select("*", { count: "exact", head: true })
         .in("status", ["submitted", "under_review"]),
+      supabase
+        .from("leads")
+        .select("*", { count: "exact", head: true })
+        .in("status", ["new", "contacted", "replied", "qualified"]),
       supabase
         .from("inquiries")
         .select("id,name,email,services,status,created_at")
@@ -43,6 +48,7 @@ export default async function PortalDashboard() {
         .limit(5),
     ]);
     inquiryCount = inq.count ?? 0;
+    leadCount = lead.count ?? 0;
     pendingReports = rep.count ?? 0;
     recent = latest.data ?? [];
   }
@@ -60,6 +66,13 @@ export default async function PortalDashboard() {
       value: inquiryCount,
       href: "/portal/inquiries",
       Icon: Inbox,
+      show: profile.role !== "team_member",
+    },
+    {
+      label: "Active leads",
+      value: leadCount,
+      href: "/portal/leads",
+      Icon: Target,
       show: profile.role !== "team_member",
     },
     {

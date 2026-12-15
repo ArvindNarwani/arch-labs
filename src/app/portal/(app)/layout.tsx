@@ -8,6 +8,7 @@ const NAV = [
   { href: "/portal", label: "Dashboard" },
   { href: "/portal/content", label: "Content" },
   { href: "/portal/inquiries", label: "Inquiries", roles: ["admin", "reviewer"] },
+  { href: "/portal/leads", label: "Leads", roles: ["admin", "reviewer"] },
   { href: "/portal/reports", label: "Reports" },
   { href: "/portal/security", label: "Security" },
   { href: "/portal/users", label: "Users", roles: ["admin"] },
