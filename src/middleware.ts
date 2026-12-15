@@ -86,20 +86,16 @@ export async function middleware(request: NextRequest) {
         .maybeSingle();
 
       if (profile && profile.status === "active") {
-        const [{ data: factors }, { data: aal }] = await Promise.all([
-          supabase.auth.mfa.listFactors(),
-          supabase.auth.mfa.getAuthenticatorAssuranceLevel(),
-        ]);
+        const { data: aal } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
 
-        const verified = (factors?.all ?? []).filter((f) => f.status === "verified");
-
-        if (verified.length > 0 && aal?.nextLevel === "aal2" && aal.currentLevel !== "aal2") {
+        // nextLevel is aal2 only when a verified factor exists.
+        if (aal?.nextLevel === "aal2" && aal.currentLevel !== "aal2") {
           const redirectUrl = portalUrl("/portal/mfa");
           redirectUrl.searchParams.set("next", effectivePath);
           return NextResponse.redirect(redirectUrl);
         }
 
-        if (verified.length === 0 && (profile.role === "admin" || profile.role === "reviewer")) {
+        if (aal?.nextLevel !== "aal2" && (profile.role === "admin" || profile.role === "reviewer")) {
           const redirectUrl = portalUrl("/portal/security");
           redirectUrl.searchParams.set("required", "1");
           return NextResponse.redirect(redirectUrl);
