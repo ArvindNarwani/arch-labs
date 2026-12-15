@@ -33,9 +33,11 @@ export default function Hero() {
   // low-core devices get the lightweight backdrop instead of the three.js chunk.
   useEffect(() => {
     const fine = window.matchMedia("(pointer: fine)").matches;
+    const coarse = window.matchMedia("(pointer: coarse)").matches;
+    const touch = navigator.maxTouchPoints > 0;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const cores = navigator.hardwareConcurrency ?? 4;
-    if (!fine || reduced || cores < 4) return;
+    if (!fine || coarse || touch || reduced || cores < 4) return;
     const id = window.setTimeout(() => setShowScene(true), 500);
     return () => window.clearTimeout(id);
   }, []);
