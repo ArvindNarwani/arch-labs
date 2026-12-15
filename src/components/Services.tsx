@@ -42,7 +42,7 @@ export default function Services({ items }: { items: CmsService[] }) {
             transition={{ duration: 0.8, delay: 0.1, ease }}
             className="body-lg max-w-[560px] lg:justify-self-end"
           >
-            Arch Labs is built around three specialties that modern businesses actually need â€”
+            Arch Labs is built around three specialties that modern businesses actually need —
             products that work, growth that compounds, and data that trains intelligence.
           </motion.p>
         </div>

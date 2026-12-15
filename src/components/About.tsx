@@ -22,7 +22,7 @@ const values = [
   {
     icon: Sparkles,
     title: "Crafted, not templated",
-    text: "Every project gets real attention â€” design, detail, and polish that stands out.",
+    text: "Every project gets real attention — design, detail, and polish that stands out.",
   },
 ];
 
@@ -92,7 +92,7 @@ export default function About() {
             >
               <p className="body-lg">
                 Arch Labs is a specialized software studio founded by{" "}
-                <span className="text-white">{brand.owner}</span> â€” a full-stack engineer who builds
+                <span className="text-white">{brand.owner}</span> — a full-stack engineer who builds
                 products that are fast, reliable, and built to last.
               </p>
               <p className="body-lg">
@@ -103,7 +103,7 @@ export default function About() {
                 That focus is our edge.
               </p>
               <p className="body-lg">
-                When you work with Arch Labs, you work directly with the people building your product â€”
+                When you work with Arch Labs, you work directly with the people building your product —
                 clear communication, real ownership, and results you can measure.
               </p>
             </motion.div>

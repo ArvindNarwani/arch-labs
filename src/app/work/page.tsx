@@ -8,7 +8,7 @@ import { getCaseStudies } from "@/lib/cms";
 
 export const metadata: Metadata = {
   title: "Work",
-  description: "Selected work by Arch Labs â€” real products built for performance, clarity, and growth.",
+  description: "Selected work by Arch Labs — real products built for performance, clarity, and growth.",
   alternates: { canonical: "/work" },
 };
 
@@ -26,7 +26,7 @@ export default async function WorkPage() {
             <span className="text-white/55">Real outcomes.</span>
           </h1>
           <p className="body-lg mt-6 max-w-[680px]">
-            A look at the products we&apos;ve built and improved â€” focused on clarity, performance, and results that matter.
+            A look at the products we&apos;ve built and improved — focused on clarity, performance, and results that matter.
           </p>
           <p className="mt-4 max-w-[680px] text-[13px] leading-[1.75] text-white/55">
             These are project examples. Formal case studies with measured results are published only with client permission.

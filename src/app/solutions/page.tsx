@@ -62,7 +62,7 @@ export default async function SolutionsPage({
           </h1>
           <p className="body-lg mt-6 max-w-[700px]">
             Packages for the work most teams need first. Every package has a
-            defined outcome, inclusions, timeline, and pricing model â€” and every
+            defined outcome, inclusions, timeline, and pricing model — and every
             one starts with a conversation.
           </p>
 

@@ -105,7 +105,7 @@ export default function Footer() {
 
         <div className="mt-14 flex flex-col gap-4 border-t border-white/10 pt-8 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-[13px] text-white/55">
-          Â© {new Date().getFullYear()} {brand.name}. Crafted by {brand.owner}.
+          © {new Date().getFullYear()} {brand.name}. Crafted by {brand.owner}.
           </p>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[12px] text-white/55">
             <Link href="/privacy" className="transition-colors hover:text-[var(--accent)]">Privacy</Link>
@@ -116,7 +116,7 @@ export default function Footer() {
             <a href="/portal" className="transition-colors hover:text-[var(--accent)]">Team login</a>
           </div>
           <p className="font-display text-[11px] tracking-[0.2em] text-white/55 uppercase">
-            Build <span className="text-[var(--accent)]">â€¢</span> Grow <span className="text-[var(--accent)]">â€¢</span> Train
+            Build <span className="text-[var(--accent)]">•</span> Grow <span className="text-[var(--accent)]">•</span> Train
           </p>
         </div>
       </div>

@@ -55,7 +55,6 @@ export const metadata: Metadata = {
       "A specialized software studio building web products, driving organic growth, and powering AI with precise data annotation.",
   },
   robots: { index: true, follow: true },
-  icons: { icon: "/arch-logo.jpg", apple: "/arch-logo.jpg" },
 };
 
 const siteSchema = {

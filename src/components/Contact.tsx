@@ -178,7 +178,7 @@ export default function Contact({ faqs }: { faqs: { q: string; a: string }[] }) 
               {status === "sent" && (
                 <div className="flex items-start gap-3 rounded-xl border border-[var(--accent)]/25 bg-[var(--accent)]/[0.06] px-4 py-3 text-[14px] text-white/85">
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent)]" />
-                  <span>Message sent. Weâ€™ll get back within 24 hours.</span>
+                  <span>Message sent. We’ll get back within 24 hours.</span>
                 </div>
               )}
               {status === "error" && (

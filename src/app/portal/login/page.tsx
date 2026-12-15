@@ -78,7 +78,7 @@ export default function LoginPage({
                 required
                 autoComplete="current-password"
                 className="w-full rounded-xl border border-white/10 bg-[#0f1115] px-4 py-3.5 text-[15px] text-white outline-none transition-colors placeholder:text-white/55 focus:border-[var(--accent)]/50"
-                placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
+                placeholder="••••••••••••"
               />
             </label>
             <button

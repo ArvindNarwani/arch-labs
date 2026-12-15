@@ -97,7 +97,7 @@ export default async function InquiriesPage({
                   </p>
                   <p className="mt-0.5 text-[12px] text-white/55">
                     {item.email}
-                    {item.phone ? ` Â· ${item.phone}` : ""}
+                    {item.phone ? ` · ${item.phone}` : ""}
                   </p>
                 </div>
                 <div className="flex items-center gap-3">
@@ -167,7 +167,7 @@ export default async function InquiriesPage({
                     <input
                       name="notes"
                       defaultValue={item.notes ?? ""}
-                      placeholder="Call summary, next stepâ€¦"
+                      placeholder="Call summary, next step…"
                       className="w-full rounded-lg border border-white/10 bg-[#0f1115] px-3 py-2 text-[13px] text-white placeholder:text-white/55 outline-none focus:border-[var(--accent)]/50"
                     />
                   </label>

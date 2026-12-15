@@ -41,7 +41,7 @@ export default function Testimonials({ items }: { items: Item[] }) {
             transition={{ duration: 0.8, delay: 0.1, ease }}
             className="body-lg max-w-[560px] lg:justify-self-end"
           >
-            No fake hype. Just the standards we bring to every project â€” the same ones we used to ship real products like LifeInno.pk.
+            No fake hype. Just the standards we bring to every project — the same ones we used to ship real products like LifeInno.pk.
           </motion.p>
         </div>
 

@@ -8,7 +8,7 @@ import { brand } from "@/lib/data";
 export const metadata: Metadata = {
   title: "Cookie Policy",
   description:
-    "Cookie Policy for Arch Labs (arch-labs.studio) â€” what cookies and similar technologies the site uses and how to control them.",
+    "Cookie Policy for Arch Labs (arch-labs.studio) — what cookies and similar technologies the site uses and how to control them.",
   alternates: { canonical: "/cookie-policy" },
 };
 
@@ -156,7 +156,7 @@ export default function CookiePolicyPage() {
                 href="/"
                 className="font-display text-sm text-[var(--accent)] hover:underline"
               >
-                â† Back to home
+                ← Back to home
               </Link>
             </div>
           </div>

@@ -118,7 +118,7 @@ export default function Hero() {
             <span className="text-[var(--accent)]">Grow</span>
             <span className="h-px w-6 bg-white/20" />
             <span className="text-[var(--accent)]">Train</span>
-            <span className="ml-2 hidden sm:inline text-white/55 normal-case tracking-normal">â€” the Arch Labs way</span>
+            <span className="ml-2 hidden sm:inline text-white/55 normal-case tracking-normal">— the Arch Labs way</span>
           </motion.div>
         </div>
 

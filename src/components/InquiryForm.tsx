@@ -231,7 +231,7 @@ export default function InquiryForm({ defaultService }: { defaultService?: strin
       <div className="mt-6 grid gap-5 sm:grid-cols-3">
         <Field label="Project type">
           <select className={inputClass} value={form.projectType} onChange={(e) => set("projectType", e.target.value)}>
-            <option value="">Selectâ€¦</option>
+            <option value="">Select…</option>
             {PROJECT_TYPE_OPTIONS.map((option) => (
               <option key={option}>{option}</option>
             ))}
@@ -239,7 +239,7 @@ export default function InquiryForm({ defaultService }: { defaultService?: strin
         </Field>
         <Field label="Budget">
           <select className={inputClass} value={form.budget} onChange={(e) => set("budget", e.target.value)}>
-            <option value="">Selectâ€¦</option>
+            <option value="">Select…</option>
             {BUDGET_OPTIONS.map((option) => (
               <option key={option}>{option}</option>
             ))}
@@ -247,7 +247,7 @@ export default function InquiryForm({ defaultService }: { defaultService?: strin
         </Field>
         <Field label="Timeline">
           <select className={inputClass} value={form.timeline} onChange={(e) => set("timeline", e.target.value)}>
-            <option value="">Selectâ€¦</option>
+            <option value="">Select…</option>
             {TIMELINE_OPTIONS.map((option) => (
               <option key={option}>{option}</option>
             ))}
@@ -318,7 +318,7 @@ export default function InquiryForm({ defaultService }: { defaultService?: strin
           disabled={status === "sending"}
           className="btn-primary justify-center disabled:opacity-70"
         >
-          {status === "sending" ? "Sendingâ€¦" : "Send inquiry"}
+          {status === "sending" ? "Sending…" : "Send inquiry"}
           <Send className="h-4 w-4" />
         </button>
       </div>

@@ -9,7 +9,7 @@ import { process as steps } from "@/lib/data";
 export const metadata: Metadata = {
   title: "Process",
   description:
-    "How Arch Labs works â€” Discover, Design & Plan, Build & Execute, Review & QA, Launch & Support. Clear scope, weekly progress, and a clean handover.",
+    "How Arch Labs works — Discover, Design & Plan, Build & Execute, Review & QA, Launch & Support. Clear scope, weekly progress, and a clean handover.",
   alternates: { canonical: "/process" },
   openGraph: {
     title: "How Arch Labs Works | Process",
@@ -54,7 +54,7 @@ export default function ProcessPage() {
             <span className="text-white/55">No surprises.</span>
           </h1>
           <p className="body-lg mt-6 max-w-[720px]">
-            A clear path from first conversation to launch â€” with defined inputs,
+            A clear path from first conversation to launch — with defined inputs,
             outputs, and decision points at every step. You always know what
             happens next, who owns it, and what you get.
           </p>
