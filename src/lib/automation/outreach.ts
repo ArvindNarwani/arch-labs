@@ -96,19 +96,26 @@ export function dedupeKey(lead: LeadInput): string {
 }
 
 export function describeIssue(audit: AuditSignals): string {
-  if (audit.reachable === false) return "the site didn't load when I checked it";
-  if (audit.https === false) return "the site isn't served over HTTPS";
+  if (audit.reachable === false) return "didn't load when I checked it";
+  if (audit.https === false) return "isn't served over HTTPS";
   if (typeof audit.performanceScore === "number" && audit.performanceScore < 50) {
-    return `the site scores ${audit.performanceScore}/100 on mobile speed`;
+    return `scores ${audit.performanceScore}/100 on mobile speed`;
   }
-  if (audit.mobileFriendly === false) return "the site is hard to use on a phone";
+  if (audit.mobileFriendly === false) return "is hard to use on a phone";
   if (typeof audit.seoScore === "number" && audit.seoScore < 80) {
-    return `the site scores ${audit.seoScore}/100 on basic SEO`;
+    return `scores ${audit.seoScore}/100 on basic SEO`;
   }
   if (typeof audit.brokenLinks === "number" && audit.brokenLinks > 0) {
-    return `the site has ${audit.brokenLinks} broken link(s)`;
+    return `has ${audit.brokenLinks} broken link(s)`;
   }
-  return "a few things on the site are worth tightening";
+  return "has a few things worth tightening";
+}
+
+function firstNameOf(contactName?: string | null): string {
+  const name = (contactName ?? "").trim();
+  if (!name) return "there";
+  if (/team|support|sales|info|admin|care|service/i.test(name)) return "there";
+  return name.split(/\s+/)[0];
 }
 
 export type OutreachDraft = { subject: string; body: string };
@@ -124,7 +131,7 @@ export function draftOutreach(
   audit: AuditSignals,
   stepIndex: number,
 ): OutreachDraft {
-  const firstName = lead.contactName?.trim().split(/\s+/)[0] || "there";
+  const firstName = firstNameOf(lead.contactName);
   const issue = describeIssue(audit);
   const offer = lead.offer || "a fast website and SEO that actually brings inquiries";
   const company = lead.company;
@@ -135,7 +142,7 @@ export function draftOutreach(
       body: [
         `Hi ${firstName},`,
         ``,
-        `I looked at ${company}'s site and ${issue}. That usually costs real inquiries.`,
+        `I looked at ${company}'s site and it ${issue}. That usually costs real inquiries.`,
         ``,
         `I'm Arvind, founder of Arch Labs. We do ${offer}. If it's useful, I'll send a short prioritized list of what I'd fix first — free, no pitch.`,
         ``,
@@ -152,7 +159,7 @@ export function draftOutreach(
       body: [
         `Hi ${firstName},`,
         ``,
-        `One example: ${issue}. Fixing the first item is usually a small job with a visible effect.`,
+        `One example: it ${issue}. Fixing the first item is usually a small job with a visible effect.`,
         ``,
         `Happy to send the full list if you want it.`,
         ``,

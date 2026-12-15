@@ -42,9 +42,16 @@ test("a reachable fast site with email is not qualified on performance alone", (
 });
 
 test("description picks the strongest issue", () => {
-  assert.equal(describeIssue({ reachable: false }), "the site didn't load when I checked it");
+  assert.equal(describeIssue({ reachable: false }), "didn't load when I checked it");
   assert.match(describeIssue({ performanceScore: 20 }), /20\/100 on mobile speed/);
   assert.match(describeIssue({ seoScore: 40 }), /40\/100 on basic SEO/);
+});
+
+test("company-style contact names fall back to a neutral greeting", () => {
+  const draft = draftOutreach({ company: "Acme", contactName: "Acme Team", email: "a@acme.com" }, {}, 0);
+  assert.match(draft.body, /^Hi there,/);
+  const person = draftOutreach({ company: "Acme", contactName: "Sajda Khan", email: "s@acme.com" }, {}, 0);
+  assert.match(person.body, /^Hi Sajda,/);
 });
 
 test("the sequence starts immediately and spaces follow-ups", () => {

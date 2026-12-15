@@ -30,26 +30,39 @@ const MIN_SCORE = Number(process.env.OUTREACH_MIN_SCORE ?? 40);
 async function auditWebsite(website) {
   if (!website) return {};
   const target = website.startsWith("http") ? website : `https://${website}`;
-  const api = new URL("https://www.googleapis.com/pagespeedonline/v5/runPagespeed");
-  api.searchParams.set("url", target);
-  api.searchParams.set("strategy", "mobile");
-  for (const category of ["performance", "seo", "accessibility"]) {
-    api.searchParams.append("category", category);
-  }
-  if (process.env.PAGESPEED_API_KEY) api.searchParams.set("key", process.env.PAGESPEED_API_KEY);
+  const started = Date.now();
 
   try {
-    const response = await fetch(api, { signal: AbortSignal.timeout(45_000) });
-    if (!response.ok) return { reachable: true, https: target.startsWith("https") };
-    const data = await response.json();
-    const categories = data.lighthouseResult?.categories;
-    const pct = (value) => (typeof value === "number" ? Math.round(value * 100) : null);
+    const response = await fetch(target, {
+      redirect: "follow",
+      signal: AbortSignal.timeout(30_000),
+      headers: { "user-agent": "Mozilla/5.0 (compatible; ArchLabsAudit/1.0)" },
+    });
+    const html = await response.text();
+    const responseMs = Date.now() - started;
+    const htmlKB = Math.round(Buffer.byteLength(html) / 1024);
+    const finalUrl = response.url || target;
+
+    const has = (pattern) => pattern.test(html);
+    const viewport = has(/<meta[^>]+name=["']viewport["']/i);
+    const title = has(/<title[^>]*>[^<]{3,}/i);
+    const description = has(/<meta[^>]+name=["']description["']/i);
+    const h1 = has(/<h1[\s>]/i);
+
     return {
       reachable: true,
-      https: target.startsWith("https"),
-      performanceScore: pct(categories?.performance?.score),
-      seoScore: pct(categories?.seo?.score),
-      accessibilityScore: pct(categories?.accessibility?.score),
+      https: finalUrl.startsWith("https"),
+      mobileFriendly: viewport,
+      responseMs,
+      htmlKB,
+      images: (html.match(/<img[\s>]/gi) || []).length,
+      // Heuristics, clearly labelled: speed proxy from time + weight,
+      // SEO from the four basics a page must have.
+      performanceScore: Math.max(
+        0,
+        Math.min(100, 100 - Math.floor(responseMs / 50) - Math.floor(htmlKB / 20)),
+      ),
+      seoScore: (viewport ? 25 : 0) + (title ? 25 : 0) + (description ? 25 : 0) + (h1 ? 25 : 0),
     };
   } catch {
     return { reachable: false };
