@@ -1,0 +1,41 @@
+# Arch Labs
+
+> Arch Labs is a specialized software studio based in Karachi, Pakistan, working worldwide. It builds high-performance web products, grows them with SEO, and delivers precise, quality-controlled data annotation for AI teams. The studio is founder-led by Arvind Narwani.
+
+## Services
+
+- [Web Development](https://arch-labs.studio/services/web-development): Company websites, custom web apps, portals and dashboards, WordPress/WooCommerce, API integrations, deployment and support.
+- [SEO & Performance](https://arch-labs.studio/services/seo): Technical SEO audits, Core Web Vitals and speed work, on-page optimization, indexing and schema, analytics, conversion recommendations.
+- [Data Annotation for AI](https://arch-labs.studio/services/data-annotation): Image, text, and document annotation; bounding boxes, classification, tagging, extraction; labeling guidelines, multi-pass QA, NDA-ready handling.
+
+## Solutions
+
+- [Solution packages](https://arch-labs.studio/solutions): Fixed-scope offers such as Website Launch, Web App MVP, Technical SEO Audit, SEO Growth Sprint, Annotation Pilot, and Managed Annotation Team. Each has inclusions, a timeline, and a pricing model.
+
+## Company
+
+- [About](https://arch-labs.studio/about): The studio, its principles, and the founder.
+- [Process](https://arch-labs.studio/process): Five steps with duration, our actions, client actions, and deliverables per step.
+- [Work](https://arch-labs.studio/work): Project examples. Formal case studies with measured results are published only with client permission.
+- [Blog](https://arch-labs.studio/blog): Notes on building web products, SEO, performance, and data annotation.
+- [Contact](https://arch-labs.studio/contact): Email, WhatsApp, location, and the inquiry form.
+- [Get a quote](https://arch-labs.studio/get-a-quote): Project brief form with services, budget, and timeline.
+
+## Policies
+
+- [Privacy Policy](https://arch-labs.studio/privacy)
+- [Terms of Service](https://arch-labs.studio/terms)
+- [Security & Confidentiality](https://arch-labs.studio/security): NDA, access control, data handling, retention, deletion.
+- [Cookie Policy](https://arch-labs.studio/cookie-policy)
+
+## Optional
+
+- [RSS feed](https://arch-labs.studio/rss.xml)
+- [Sitemap](https://arch-labs.studio/sitemap.xml)
+
+## Contact
+
+- Email: arvindnarwani.pk@gmail.com
+- Phone/WhatsApp: +92 330 6725758
+- Location: Karachi, Pakistan (working worldwide)
+- Website: https://arch-labs.studio
