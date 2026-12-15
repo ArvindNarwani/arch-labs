@@ -1,0 +1,52 @@
+[
+  {
+    "lead": {
+      "company": "Acme Home Store",
+      "contactName": "Sajda Khan",
+      "email": "sajda@acme.example",
+      "website": "https://acme.example",
+      "segment": "local-smb",
+      "offer": "a faster store and clean SEO"
+    },
+    "audit": { "reachable": true, "https": true, "performanceScore": 34, "seoScore": 71, "mobileFriendly": false },
+    "sentCount": 0,
+    "lastSentAt": null
+  },
+  {
+    "lead": {
+      "company": "Fast SaaS Co",
+      "contactName": "Dan Lee",
+      "email": "dan@fastsaas.example",
+      "website": "https://fastsaas.example",
+      "segment": "ecommerce-saas"
+    },
+    "audit": { "reachable": true, "https": true, "performanceScore": 96, "seoScore": 94 },
+    "sentCount": 0,
+    "lastSentAt": null
+  },
+  {
+    "lead": {
+      "company": "Vision AI Lab",
+      "contactName": "Mira Patel",
+      "email": "mira@vision.example",
+      "website": "http://vision.example",
+      "segment": "ai-ml",
+      "offer": "a measured annotation pilot"
+    },
+    "audit": { "reachable": true, "https": false, "performanceScore": 61, "seoScore": 68, "brokenLinks": 2 },
+    "sentCount": 1,
+    "lastSentAt": "2026-12-10T09:00:00Z"
+  },
+  {
+    "lead": {
+      "company": "Acme Home Store",
+      "contactName": "Sajda Khan",
+      "email": "sajda@acme.example",
+      "website": "https://acme.example",
+      "segment": "local-smb"
+    },
+    "audit": {},
+    "sentCount": 0,
+    "lastSentAt": null
+  }
+]

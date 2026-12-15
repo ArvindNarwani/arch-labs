@@ -1,0 +1,28 @@
+name: Lead outreach
+
+on:
+  schedule:
+    # Weekdays at 07:00 UTC
+    - cron: "0 7 * * 1-5"
+  workflow_dispatch:
+
+jobs:
+  outreach:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Draft and queue outreach
+        run: node scripts/automation/outreach.mjs
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          INQUIRY_FROM_EMAIL: ${{ secrets.INQUIRY_FROM_EMAIL }}
+          # Human approval stays on until the owner explicitly changes it.
+          OUTREACH_AUTO_SEND: "false"
