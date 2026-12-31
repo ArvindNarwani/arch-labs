@@ -1,5 +1,7 @@
 # Arch Labs — Week 1 Baseline Pack
 
+> **Status note (2026-12-31):** This is the historical Week 1 baseline pack. The public site, inquiry pipeline, solutions/blog, analytics/consent, and Supabase-backed portal are now built and live at `arch-labs.studio` / `portal.arch-labs.studio`. For current setup and env vars see `docs/ENVIRONMENT.md` and `NEXT-STEPS.md`.
+
 **Status:** In progress  
 **Date:** 12 December 2026  
 **Owner:** Arvind Narwani  

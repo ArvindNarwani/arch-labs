@@ -54,7 +54,7 @@ export type InquiryInput = {
 };
 
 export type InquiryField = keyof InquiryInput;
-export type InquiryErrors = Partial<Record<InquiryField, string>>;
+export type InquiryErrors = Partial<Record<InquiryField | "captcha", string>>;
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 

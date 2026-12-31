@@ -14,6 +14,7 @@ import {
 } from "@/lib/inquiry";
 import { brand } from "@/lib/data";
 import { trackEvent } from "@/lib/analytics";
+import TurnstileField from "@/components/TurnstileField";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -57,6 +58,7 @@ export default function InquiryForm({ defaultService }: { defaultService?: strin
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [error, setError] = useState("");
   const [errors, setErrors] = useState<InquiryErrors>({});
+  const [captchaToken, setCaptchaToken] = useState("");
   const [meta, setMeta] = useState<{ utm: UtmFields; referrer: string; packageSlug: string }>({
     utm: {},
     referrer: "",
@@ -107,6 +109,7 @@ export default function InquiryForm({ defaultService }: { defaultService?: strin
           utm: meta.utm,
           packageSlug: meta.packageSlug,
           website: (document.getElementById("company-website") as HTMLInputElement | null)?.value || "",
+          "cf-turnstile-response": captchaToken,
         }),
       });
 
@@ -295,6 +298,9 @@ export default function InquiryForm({ defaultService }: { defaultService?: strin
         </span>
       </label>
       {errors.consent ? <ErrorText>{errors.consent}</ErrorText> : null}
+
+      <TurnstileField onToken={setCaptchaToken} />
+      {errors.captcha ? <ErrorText>{errors.captcha}</ErrorText> : null}
 
       {status === "error" ? (
         <div className="mt-5 flex items-start gap-3 rounded-xl border border-red-400/25 bg-red-400/[0.06] px-4 py-3 text-[14px] text-red-100">

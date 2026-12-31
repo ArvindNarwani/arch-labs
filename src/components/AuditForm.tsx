@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { AlertCircle, ArrowRight, CheckCircle2 } from "lucide-react";
+import TurnstileField from "@/components/TurnstileField";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
@@ -11,6 +12,7 @@ const inputClass =
 export default function AuditForm() {
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
+  const [captchaToken, setCaptchaToken] = useState("");
 
   const onSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -36,6 +38,7 @@ export default function AuditForm() {
           source: "free-audit",
           referrer: typeof document !== "undefined" ? document.referrer : "",
           website: String(fd.get("company-website") ?? ""),
+          "cf-turnstile-response": captchaToken,
         }),
       });
 
@@ -130,6 +133,8 @@ export default function AuditForm() {
           <a href="/privacy" className="text-[var(--accent)] underline">Privacy Policy</a>.
         </span>
       </label>
+
+      <TurnstileField onToken={setCaptchaToken} />
 
       {status === "error" ? (
         <div className="mt-4 flex items-start gap-3 rounded-xl border border-red-400/25 bg-red-400/[0.06] px-4 py-3 text-[13px] text-red-100">

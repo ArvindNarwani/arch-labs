@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { brand } from "@/lib/data";
 import { validateInquiry, type InquiryInput } from "@/lib/inquiry";
+import { verifyTurnstileToken } from "@/lib/turnstile";
 
 export const runtime = "nodejs";
 
@@ -148,6 +149,21 @@ export async function POST(request: Request) {
   if (typeof (body as Record<string, unknown>).website === "string" &&
       ((body as Record<string, unknown>).website as string).length > 0) {
     return NextResponse.json({ ok: true });
+  }
+
+  // Fail closed when TURNSTILE_SECRET_KEY is configured; skip until provisioned.
+  const captchaOk = await verifyTurnstileToken(
+    (body as Record<string, unknown>)["cf-turnstile-response"],
+    ip,
+  );
+  if (!captchaOk) {
+    return NextResponse.json(
+      {
+        error: "Please complete the verification challenge.",
+        errors: { captcha: "Verification expired or failed. Please try again." },
+      },
+      { status: 400 },
+    );
   }
 
   const { ok, errors, value } = validateInquiry(body);

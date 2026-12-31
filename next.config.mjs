@@ -1,3 +1,37 @@
+const isProd = process.env.NODE_ENV === "production";
+
+// Next.js App Router requires inline scripts/styles for hydration, and the
+// consent-gated analytics + Turnstile widget load from these origins.
+// Keep this list in sync with docs/ENVIRONMENT.md when adding integrations.
+const contentSecurityPolicy = [
+  "default-src 'self'",
+  [
+    "script-src 'self'",
+    "'unsafe-inline'",
+    ...(isProd ? [] : ["'unsafe-eval'"]),
+    "https://challenges.cloudflare.com",
+    "https://www.googletagmanager.com",
+    "https://plausible.io",
+  ].join(" "),
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob: https://images.unsplash.com https://www.googletagmanager.com https://www.google-analytics.com",
+  "font-src 'self' data:",
+  [
+    "connect-src 'self'",
+    "https://challenges.cloudflare.com",
+    "https://plausible.io",
+    "https://www.google-analytics.com",
+    "https://region1.google-analytics.com",
+    ...(isProd ? [] : ["ws:", "wss:", "http://localhost:*"]),
+  ].join(" "),
+  "frame-src https://challenges.cloudflare.com",
+  "worker-src 'self' blob:",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+].join("; ");
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
@@ -16,6 +50,7 @@ const nextConfig = {
       {
         source: "/(.*)",
         headers: [
+          { key: "Content-Security-Policy", value: contentSecurityPolicy },
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "X-Frame-Options", value: "DENY" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },

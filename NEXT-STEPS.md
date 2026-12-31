@@ -2,11 +2,22 @@
 
 **Owner:** Arvind Narwani  
 **Brand:** Arch Labs - *Connect. Create. Conquer.*  
-**Date:** 2026-12-11  
+**Date:** 2026-12-11 (updated 2026-12-31)  
 **Project (source):** `C:\Users\Arvind Narwani\OneDrive\Documents\Default Project\arch-labs`  
 **Build-verified mirror (has node_modules + passed build):** `C:\Users\Arvind Narwani\AppData\Local\Temp\opencode\arch-work`
 
 > Direction (CEO decision): Ship the **3D-animated public site to launch-ready quality first** (credibility + leads + SEO). Build the **Portal (PRD Option B)** as Sprint 3 on the same foundation. Do **not** add the portal before the public site captures leads reliably.
+
+---
+
+## Live status (verified 2026-12-31)
+
+- **Public site:** live at `https://arch-labs.studio` — all public pages, legal pages, sitemap/robots/RSS/llms.txt return 200.
+- **Portal:** live at `https://arch-labs.studio/portal` and `https://portal.arch-labs.studio` — Supabase Auth, invite-only profiles, RBAC, 2FA enforcement, `noindex`, and protected routes verified.
+- **Backend:** Supabase migrations `0001`–`0005` (RLS on every table), `/api/inquiry` with validation/honeypot/rate limit/Cloudflare Turnstile (when configured)/Supabase persistence/Resend + Formspree delivery, server actions for content workflow, inquiries, leads, reports, users, and security.
+- **Security:** CSP + HSTS + framing/sniffing/referrer/permissions headers; `robots.txt` disallows `/api/`, `/portal`, `/staging`.
+- **Tests:** 26/26 domain unit tests pass (`node --test "src/**/*.test.ts"`); Playwright E2E scripts in `tests/e2e/` require Supabase credentials in `.env.local`.
+- **Still open:** real permissioned case studies/testimonials (`docs/PROOF-CHECKLIST.md`), provisioning Turnstile keys for production, and measuring Lighthouse/CWV on the live site.
 
 ---
 
@@ -15,16 +26,16 @@
 - [x] Next.js 14 (App Router, TypeScript, Tailwind) scaffolded.
 - [x] Premium 3D hero (Three.js / React Three Fiber / Drei) + Framer Motion + Lenis smooth scroll.
 - [x] Full landing page: Navbar, Hero, Marquee, Services (Build/Grow/Train), Selected Work, Process, About, Testimonials, Contact, Footer.
-- [x] Real brand/content: Arch Labs, Arvind Narwani, `arvindnarwani.pk@gmail.com`, Karachi, Pakistan * Working worldwide, socials (GitHub/LinkedIn/Twitter).
+- [x] Real brand/content: Arch Labs, Arvind Narwani, `info@arch-labs.studio`, Karachi, Pakistan * Working worldwide, socials (GitHub/LinkedIn/Twitter).
 - [x] Tagline locked to logo: **Connect. Create. Conquer.** (motto) - pillars remain **Build / Grow / Train** (services).
 - [x] Logo assets prepared in `public/` (original + cropped/white/icon variants).
 - [x] Production build passes (`next build` green, `/` static). Lint fix applied (`Contact.tsx`).
-- [ ] Full PRD scope NOT done yet (multi-page public site, real lead capture, SEO/legal/analytics, portal/backend).
+- [x] Multi-page public site, real lead capture, SEO/legal/analytics, portal/backend — built and live at `arch-labs.studio` (see "Live status" above).
 
 **Known issues to keep in mind**
 - OneDrive can corrupt/lock `node_modules`. Install/build/run from a **local** folder (the mirror) or a repo outside OneDrive.
-- Contact form is **mailto-only** (no stored inquiries) - must become a real form in Sprint 1.
-- Work/testimonials include representative/placeholder proof - replace with real, permissioned proof before launch.
+- Work/testimonials include representative/placeholder value statements, not named client proof — replace with real, permissioned proof (`docs/PROOF-CHECKLIST.md`).
+- On this Windows machine `npm.ps1` is blocked by PowerShell execution policy; use `npm.cmd` or `node "C:\Program Files\nodejs\node_modules\npm\bin\npm-cli.js"`.
 
 ---
 
@@ -78,7 +89,7 @@ Goal: a credible, conversion-ready site on a real domain that actually captures 
 ### C. Lead capture (real, not mailto)
 - [ ] Replace mailto with a real submission flow: server action or API route -> store inquiry -> send notification email.
 - [ ] Fields: name, email, company, service, budget, message, source/UTM, timestamp.
-- [ ] Spam protection: honeypot + rate limit + CAPTCHA (Cloudflare Turnstile / hCaptcha).
+- [x] Spam protection: honeypot + rate limit + Cloudflare Turnstile (`src/lib/turnstile.ts`, `src/components/TurnstileField.tsx`; enable by setting `TURNSTILE_SECRET_KEY` and `NEXT_PUBLIC_TURNSTILE_SITE_KEY` in Vercel).
 - [ ] Success/failure states + basic validation (and "reply within 24h" promise).
 - [ ] (Sprint 2) persist to DB (Postgres/Supabase) so portal can read it later.
 
@@ -116,9 +127,9 @@ Goal: a credible, conversion-ready site on a real domain that actually captures 
 
 ---
 
-## 4) Sprint 3 - Portal MVP (per PRD, Option B)
+## 4) Sprint 3 - Portal MVP (per PRD, Option B) — delivered / live
 
-> Build on a shared backend. Public site stays static/fast; portal is app-like and auth-gated.
+> Build on a shared backend. Public site stays static/fast; portal is app-like and auth-gated. Implemented with Next.js + Supabase (Auth/Postgres/Storage) and live at `https://arch-labs.studio/portal` and `https://portal.arch-labs.studio`. See `docs/ADR-001-PORTAL-APPROACH.md`, `docs/ENVIRONMENT.md`, and `tests/e2e/README.md`.
 
 - [ ] **Backend foundation:** Postgres (Supabase/Neon) + Prisma/Drizzle, S3-compatible storage, transactional email (Resend/Postmark).
 - [ ] **Auth/RBAC:** invite-only, roles (Admin/Reviewer/Member), 2FA for Admin/Reviewer, session rules (per PRD).
@@ -135,7 +146,7 @@ Portal MVP definition of done: an admin can log in, edit a service/case study, s
 ## 5) Decisions locked (so we don't re-litigate)
 
 - Brand: **Arch Labs** (owner **Arvind Narwani**). Motto: **Connect. Create. Conquer.** Pillars: **Build. Grow. Train.**
-- Contact: **arvindnarwani.pk@gmail.com** * **Karachi, Pakistan * Working worldwide**.
+- Contact: **info@arch-labs.studio** * **Karachi, Pakistan * Working worldwide**.
 - 3D scope: **public site hero (premium)**; portal stays clean/fast.
 - Priority: **public launch-ready -> then portal MVP**.
 - Stack: Next.js + TS + Tailwind + R3F/Three + Framer Motion (public). Portal/backend: Postgres + auth + storage + email (Sprint 3).
