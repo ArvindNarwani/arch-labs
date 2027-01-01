@@ -1,21 +1,23 @@
 import type { Metadata } from "next";
-import { Manrope, Space_Grotesk } from "next/font/google";
+import localFont from "next/font/local";
 import JsonLd from "@/components/JsonLd";
 import ConsentBanner from "@/components/ConsentBanner";
 import SmoothScroll from "@/components/SmoothScroll";
 import { brand } from "@/lib/data";
 import "./globals.css";
 
-const display = Space_Grotesk({
-  subsets: ["latin"],
+const display = localFont({
+  src: "./fonts/SpaceGrotesk-Variable.woff2",
   variable: "--font-display",
-  weight: ["400", "500", "600", "700"],
+  weight: "300 700",
+  display: "swap",
 });
 
-const body = Manrope({
-  subsets: ["latin"],
+const body = localFont({
+  src: "./fonts/Manrope-Variable.woff2",
   variable: "--font-body",
-  weight: ["400", "500", "600", "700"],
+  weight: "200 800",
+  display: "swap",
 });
 
 export const metadata: Metadata = {

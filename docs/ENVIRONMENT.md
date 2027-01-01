@@ -55,7 +55,7 @@ Behavior when variables are missing:
 
 ## Security headers
 
-`next.config.mjs` sets HSTS, `Content-Security-Policy`, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, and `Permissions-Policy` on all routes. The CSP allowlists only the origins used by this app (Next.js, Unsplash, the Drei HDRI at `raw.githack.com` and its redirect target `raw.githubusercontent.com`, Turnstile, GA4, Plausible). Update `contentSecurityPolicy` in `next.config.mjs` whenever a new third-party script, font, image, or analytics origin is added.
+`next.config.mjs` sets HSTS, `Content-Security-Policy`, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, and `Permissions-Policy` on all routes. The CSP allowlists only the origins used by this app (Next.js, Unsplash, the Drei HDRI at `raw.githack.com` and its redirect target `raw.githubusercontent.com`, Turnstile, GA4, Plausible). Fonts are self-hosted in `src/app/fonts/`, so builds do not depend on Google Fonts being reachable. Update `contentSecurityPolicy` in `next.config.mjs` whenever a new third-party script, font, image, or analytics origin is added.
 
 ## Local development
 
