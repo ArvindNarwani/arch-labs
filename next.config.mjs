@@ -19,6 +19,7 @@ const contentSecurityPolicy = [
   [
     "connect-src 'self'",
     "https://raw.githack.com",
+    "https://raw.githubusercontent.com",
     "https://challenges.cloudflare.com",
     "https://plausible.io",
     "https://www.google-analytics.com",
