@@ -6,7 +6,7 @@ Regression scripts for the public site and the team portal. Each script is a sta
 
 - Node 24 (`npm test` uses native TypeScript for the domain unit tests).
 - A running app: `npm run dev`, or `npm run build && npm start`.
-- `.env.local` with the Supabase values (`vercel env pull .env.local`).
+- `.env.local` with the Supabase values (`vercel env pull .env.local`). The preview flow also requires `PORTAL_TEST_EMAIL` and `PORTAL_TEST_PASSWORD` for an active portal account with permission to preview drafts; do not hardcode credentials in test files.
 - Test tooling (not shipped as dependencies):
 
 ```powershell

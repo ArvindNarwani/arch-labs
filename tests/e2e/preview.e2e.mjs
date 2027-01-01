@@ -7,6 +7,13 @@ const admin = createClient(
   { auth: { persistSession: false } },
 );
 
+const portalEmail = process.env.PORTAL_TEST_EMAIL;
+const portalPassword = process.env.PORTAL_TEST_PASSWORD;
+if (!portalEmail || !portalPassword) {
+  console.error("Missing PORTAL_TEST_EMAIL or PORTAL_TEST_PASSWORD.");
+  process.exit(1);
+}
+
 const stamp = Date.now();
 const title = `E2E Draft Preview ${stamp}`;
 const { data: item, error } = await admin
@@ -36,8 +43,8 @@ try {
   const base = "http://localhost:3000";
 
   await page.goto(`${base}/portal/login`, { waitUntil: "domcontentloaded" });
-  await page.fill('input[name="email"]', "arvindnarwani.pk@gmail.com");
-  await page.fill('input[name="password"]', "ArchLabs-juhjc1-5TPG!");
+  await page.fill('input[name="email"]', portalEmail);
+  await page.fill('input[name="password"]', portalPassword);
   await page.click('button[type="submit"]');
   await page.waitForURL((u) => u.pathname === "/portal", { timeout: 25000 });
 

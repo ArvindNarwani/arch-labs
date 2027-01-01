@@ -3,7 +3,7 @@ export const brand = {
   tagline: "Connect. Create. Conquer.",
   owner: "Arvind Narwani",
   role: "Founder & Lead Engineer",
-  email: "arvindnarwani.pk@gmail.com",
+  email: "info@arch-labs.studio",
   phone: "+92 330 6725758",
   whatsapp: "https://wa.me/923306725758?text=" + encodeURIComponent("Hi Arch Labs, I\u2019d like to discuss a project."),
   booking: "https://cal.com/arvind-narwani-dkh9xq/30min",

@@ -18,6 +18,7 @@ const contentSecurityPolicy = [
   "font-src 'self' data:",
   [
     "connect-src 'self'",
+    "https://raw.githack.com",
     "https://challenges.cloudflare.com",
     "https://plausible.io",
     "https://www.google-analytics.com",
